@@ -31,6 +31,10 @@
         <nimbus-jose-jwt.version>10.2</nimbus-jose-jwt.version>
         <bouncycastle.version>1.80</bouncycastle.version>
         <caffeine.version>3.2.0</caffeine.version>
+        <pdfbox.version>3.0.4</pdfbox.version>
+        <owasp-sanitizer.version>20240325.1</owasp-sanitizer.version>
+        <thumbnailator.version>0.4.20</thumbnailator.version>
+        <twelvemonkeys.version>3.12.0</twelvemonkeys.version>
         <license-maven-plugin.version>2.4.0</license-maven-plugin.version>
         <frontend-maven-plugin.version>1.15.1</frontend-maven-plugin.version>
         <codegen.db.path>${project.build.directory}/codegen/yolk-codegen.db</codegen.db.path>
@@ -108,6 +112,28 @@
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-api</artifactId>
             <version>${springdoc.version}</version>
+        </dependency>
+
+        <!-- Phase 1 Media, PDF, Cover & HTML Safety (100% Apache-2.0 / MIT / BSD) -->
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>${pdfbox.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.googlecode.owasp-java-html-sanitizer</groupId>
+            <artifactId>owasp-java-html-sanitizer</artifactId>
+            <version>${owasp-sanitizer.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>net.coobird</groupId>
+            <artifactId>thumbnailator</artifactId>
+            <version>${thumbnailator.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.twelvemonkeys.imageio</groupId>
+            <artifactId>imageio-webp</artifactId>
+            <version>${twelvemonkeys.version}</version>
         </dependency>
 
         <!-- Testing -->
