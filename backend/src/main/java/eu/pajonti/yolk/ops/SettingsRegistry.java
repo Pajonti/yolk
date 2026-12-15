@@ -112,10 +112,35 @@ public class SettingsRegistry {
         register("metadata.audible_region", "METADATA", SettingType.ENUM, "fr", "Default Audible catalog region", false,
                 Set.of("com", "fr", "co.uk", "de", "ca", "com.au", "it", "es", "co.jp", "in"), null, null);
 
-        register("acquisition.enabled", "ACQUISITION", SettingType.BOOLEAN, "true", "Enable *arr acquisition module (indexers, download clients, requests)", true, Set.of(), null, null);
+        register("acquisition.enabled", "ACQUISITION", SettingType.BOOLEAN, "true", "Enable *arr acquisition module (indexers, download clients, calendar, requests)", true, Set.of(), null, null);
         register("acquisition.auto_grab_enabled", "ACQUISITION", SettingType.BOOLEAN, "false", "Allow automated grabs from monitored authors and series", false, Set.of(), null, null);
-        register("requests.max_pending_per_user", "ACQUISITION", SettingType.INTEGER, "25", "Maximum pending requests per requester user", false, Set.of(), 1, 500);
-        register("requests.auto_approve_default", "ACQUISITION", SettingType.BOOLEAN, "false", "Auto-approve user requests by default", false, Set.of(), null, null);
+        register("acquisition.placement_mode", "ACQUISITION", SettingType.ENUM, "auto", "How completed downloads are placed into libraries (auto=hardlink torrent/move usenet)", false,
+                Set.of("auto", "hardlink", "copy", "move", "external"), null, null);
+        register("acquisition.external_drop_dir", "ACQUISITION", SettingType.STRING, "", "External drop folder path when placement_mode=external (e.g. Storyteller)", false, Set.of(), null, null);
+        register("acquisition.pair_gating_enabled", "ACQUISITION", SettingType.BOOLEAN, "false", "Hold external placement until both Ebook and Audiobook slots are ready (Pair Gating)", false, Set.of(), null, null);
+        register("acquisition.pair_gating_timeout_hours", "ACQUISITION", SettingType.INTEGER, "72", "Hours before releasing an importHeld Pair Gating download", false, Set.of(), 1, 720);
+        register("acquisition.content_check_mode", "ACQUISITION", SettingType.ENUM, "warn", "Post-download embedded title/author validation mode (forced block on slskd & upgrades)", false,
+                Set.of("off", "warn", "block"), null, null);
+        register("acquisition.reject_words", "ACQUISITION", SettingType.STRING, "summary,study guide,coloring book,workbook,sample", "Comma-separated global words rejecting noisy releases", false, Set.of(), null, null);
+        register("acquisition.stall_timeout_minutes", "ACQUISITION", SettingType.INTEGER, "120", "Minutes without progress before flagging a download as stalled", false, Set.of(), 10, 4320);
+        register("acquisition.author_discovery_interval_hours", "ACQUISITION", SettingType.INTEGER, "24", "Interval in hours between monitored author new-release discovery runs", false, Set.of(), 1, 720);
+        register("acquisition.search_wanted_interval_minutes", "ACQUISITION", SettingType.INTEGER, "60", "Interval in minutes between automated wanted searches", false, Set.of(), 5, 1440);
+
+        register("requests.enabled", "REQUESTS", SettingType.BOOLEAN, "true", "Enable user book/author request workflow", true, Set.of(), null, null);
+        register("requests.max_pending_per_user", "REQUESTS", SettingType.INTEGER, "25", "Maximum pending requests per requester user", false, Set.of(), 1, 500);
+        register("requests.auto_approve_default", "REQUESTS", SettingType.BOOLEAN, "false", "Auto-approve user requests globally by default", false, Set.of(), null, null);
+        register("requests.default_daily_auto_approve_limit", "REQUESTS", SettingType.INTEGER, "5", "Default UTC daily quota for auto-approved requests per user", false, Set.of(), 1, 200);
+
+        register("notifications.max_retries", "NOTIFICATIONS", SettingType.INTEGER, "5", "Maximum delivery retry attempts for persistent SQLite outbox", false, Set.of(), 1, 20);
+        register("notifications.auto_disable_after_failures", "NOTIFICATIONS", SettingType.INTEGER, "10", "Consecutive failures before automatically disabling a notification channel", false, Set.of(), 1, 100);
+
+        register("smtp.host", "NOTIFICATIONS", SettingType.STRING, "", "SMTP server hostname for email notifications and Send-to-eReader", false, Set.of(), null, null);
+        register("smtp.port", "NOTIFICATIONS", SettingType.INTEGER, "587", "SMTP server port (587 STARTTLS, 465 SSL, 25 plain)", false, Set.of(), 1, 65535);
+        register("smtp.username", "NOTIFICATIONS", SettingType.STRING, "", "SMTP authentication username", false, Set.of(), null, null);
+        register("smtp.password", "NOTIFICATIONS", SettingType.SECRET, "", "SMTP authentication password (encrypted AES-256-GCM)", false, Set.of(), null, null);
+        register("smtp.from", "NOTIFICATIONS", SettingType.STRING, "yolk@localhost", "Sender From address for outgoing emails", false, Set.of(), null, null);
+        register("smtp.starttls", "NOTIFICATIONS", SettingType.BOOLEAN, "true", "Enable STARTTLS encryption for SMTP", false, Set.of(), null, null);
+        register("smtp.ssl", "NOTIFICATIONS", SettingType.BOOLEAN, "false", "Enable implicit SMTPS (TLS/SSL) encryption", false, Set.of(), null, null);
 
         register("backup.enabled", "BACKUP", SettingType.BOOLEAN, "true", "Enable scheduled online SQLite VACUUM INTO backups", false, Set.of(), null, null);
         register("backup.retention_count", "BACKUP", SettingType.INTEGER, "7", "Number of scheduled backup files retained before pruning", false, Set.of(), 1, 100);
