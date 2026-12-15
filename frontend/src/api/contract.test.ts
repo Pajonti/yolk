@@ -50,6 +50,46 @@ const VERIFIED_PATHS: RequiredPathKeys[] = [
   '/api/v1/system/logs',
   '/api/v1/system/logs/level',
   '/api/v1/audit-logs',
+  // Phase 1: Libraries, Ingestion, Drop, Metadata, Catalog, Shelves, Readers & Notebook
+  '/api/v1/libraries',
+  '/api/v1/libraries/{id}/scan',
+  '/api/v1/fs/browse',
+  '/api/v1/upload',
+  '/api/v1/drop/files',
+  '/api/v1/drop/scan',
+  '/api/v1/drop/regex/preview',
+  '/api/v1/drop/files/{id}/finalize',
+  '/api/v1/drop/files/finalize-bulk',
+  '/api/v1/metadata/search',
+  '/api/v1/metadata/search/stream',
+  '/api/v1/metadata/custom-providers',
+  '/api/v1/works',
+  '/api/v1/works/facets',
+  '/api/v1/works/{id}',
+  '/api/v1/works/bulk',
+  '/api/v1/works/bulk/download-zip',
+  '/api/v1/works/physical',
+  '/api/v1/works/import-isbn',
+  '/api/v1/search',
+  '/api/v1/covers/{workId}',
+  '/api/v1/series',
+  '/api/v1/contributors',
+  '/api/v1/shelves',
+  '/api/v1/shelves/{id}/order',
+  '/api/v1/magic-shelves',
+  '/api/v1/magic-shelves/preview',
+  '/api/v1/dashboard',
+  '/api/v1/dashboard/layout',
+  '/api/v1/reader/epub/{fileId}/info',
+  '/api/v1/reader/cbx/{fileId}/manifest',
+  '/api/v1/reader/cbx/{fileId}/page/{index}',
+  '/api/v1/reader/pdf/{fileId}',
+  '/api/v1/fonts',
+  '/api/v1/works/{workId}/progress',
+  '/api/v1/files/{fileId}/progress',
+  '/api/v1/reader-preferences',
+  '/api/v1/notebook',
+  '/api/v1/notebook/export',
 ];
 
 // Compile-time structural key-compatibility checks against OpenAPI component schemas
@@ -74,8 +114,8 @@ const _schemaKeyChecks: [
 ] = [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true];
 
 describe('OpenAPI ↔ TypeScript BFF contract', () => {
-  it('verifies all Phase 0 BFF endpoints and DTO schemas are aligned', () => {
-    expect(VERIFIED_PATHS.length).toBeGreaterThanOrEqual(27);
+  it('verifies all Phase 0 & Phase 1 BFF endpoints and DTO schemas are aligned', () => {
+    expect(VERIFIED_PATHS.length).toBeGreaterThanOrEqual(60);
     expect(_schemaKeyChecks.every(Boolean)).toBe(true);
   });
 });

@@ -533,7 +533,6 @@ export interface DashboardResponse {
 
 export interface DropFileView {
   id: string;
-  filePath: string;
   fileName: string;
   extension: string;
   detectedFormat: string;
@@ -541,8 +540,8 @@ export interface DropFileView {
   status: string;
   targetUserId: string | null;
   targetLibraryId: string | null;
-  originalMetaJson: string;
-  fetchedMetaJson: string | null;
+  originalMeta: Record<string, unknown>;
+  fetchedMeta: Record<string, unknown> | null;
   finalWorkId: string | null;
   errorMessage: string | null;
   createdAt: string;

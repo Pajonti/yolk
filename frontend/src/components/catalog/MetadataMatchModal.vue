@@ -69,11 +69,8 @@ async function runStreamSearch(): Promise<void> {
       signal: abortCtrl.signal,
     });
     if (!res.ok || !res.body) {
-      // Fallback to JSON POST search
-      const list = await apiRequest<MetadataCandidate[]>('/api/v1/metadata/search', {
-        method: 'POST',
-        body: { title: title.value, author: author.value, isbn: isbn.value },
-      });
+      // Fallback to JSON GET search
+      const list = await apiRequest<MetadataCandidate[]>(`/api/v1/metadata/search?${params.toString()}`);
       candidates.value = list;
       return;
     }
@@ -129,7 +126,7 @@ async function applySelected(): Promise<void> {
       method: 'POST',
       body: {
         candidate,
-        mode: applyMode.value,
+        applyMode: applyMode.value,
         selectedFields: [],
       },
     });

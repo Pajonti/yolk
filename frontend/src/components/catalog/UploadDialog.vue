@@ -68,19 +68,19 @@ async function submitUpload(): Promise<void> {
   try {
     const fd = new FormData();
     for (const f of files.value) {
-      fd.append('files', f, f.webkitRelativePath || f.name);
+      fd.append('files', f, f.name);
+      if (f.webkitRelativePath) fd.append('relativePaths', f.webkitRelativePath);
     }
     const params = new URLSearchParams();
-    if (targetMode.value === 'drop') {
-      params.set('toDrop', 'true');
-    } else if (effectiveLibraryId.value) {
+    params.set('target', targetMode.value);
+    if (targetMode.value === 'library' && effectiveLibraryId.value) {
       params.set('libraryId', effectiveLibraryId.value);
     }
     if (overwrite.value) {
       params.set('overwrite', 'true');
     }
 
-    const res = await apiRequest<{ uploaded: Array<{ fileName: string; status: string }> }>(
+    const res = await apiRequest<{ uploaded: Array<{ fileName: string; format: string }> }>(
       `/api/v1/upload?${params.toString()}`,
       { method: 'POST', body: fd },
     );
@@ -88,7 +88,7 @@ async function submitUpload(): Promise<void> {
     results.value = (res.uploaded ?? []).map((u) => ({
       name: u.fileName,
       status: 'ok',
-      message: u.status,
+      message: u.format,
     }));
     files.value = [];
     toast.push(t('common.saved'), 'success');

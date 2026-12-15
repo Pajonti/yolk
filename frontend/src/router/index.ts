@@ -16,6 +16,28 @@ export const router = createRouter({
       component: () => import('@/views/LoginView.vue'),
       meta: { public: true },
     },
+    // Isolated COOP/COEP PDFium WASM iframe route (ADR-06)
+    {
+      path: '/pdf-reader-frame',
+      name: 'pdf-reader-frame',
+      component: () => import('@/views/readers/PdfReaderFrameView.vue'),
+    },
+    // Fullscreen Web Readers (outside AppShell chrome)
+    {
+      path: '/read/ebook/:fileId',
+      name: 'reader-ebook',
+      component: () => import('@/views/readers/EbookReaderView.vue'),
+    },
+    {
+      path: '/read/pdf/:fileId',
+      name: 'reader-pdf',
+      component: () => import('@/views/readers/PdfReaderView.vue'),
+    },
+    {
+      path: '/read/comic/:fileId',
+      name: 'reader-comic',
+      component: () => import('@/views/readers/ComicReaderView.vue'),
+    },
     {
       path: '/',
       component: () => import('@/layouts/AppShell.vue'),

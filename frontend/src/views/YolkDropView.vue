@@ -21,13 +21,14 @@ const selectedIds = ref<Set<string>>(new Set());
 
 // ReDoS-safe filename regex extractor
 const regexPattern = ref('^(?<author>.+?)\\s*-\\s*(?<title>.+?)(?:\\s*\\((?<year>\\d{4})\\))?$');
-const regexPreview = ref<Array<{ fileName: string; matched: boolean; groups: Record<string, string>; error?: string }>>([]);
+const regexPreview = ref<Array<{ fileName: string; matched: boolean; extractedGroups: Record<string, string>; error?: string }>>([]);
 
 async function loadDrop(): Promise<void> {
   loading.value = true;
   try {
-    const q = statusFilter.value ? `?status=${encodeURIComponent(statusFilter.value)}` : '';
-    items.value = await apiRequest<DropFileView[]>(`/api/v1/drop/files${q}`);
+    const q = statusFilter.value ? `?status=${encodeURIComponent(statusFilter.value)}` : '?status=ALL';
+    const res = await apiRequest<{ pendingCount: number; items: DropFileView[] }>(`/api/v1/drop/files${q}`);
+    items.value = res.items ?? [];
     if (!targetLibId.value && libraryStore.libraries[0]) {
       targetLibId.value = libraryStore.libraries[0].id;
     }
@@ -43,22 +44,17 @@ async function scanNow(): Promise<void> {
   await libraryStore.refreshDropCount();
 }
 
-function parseMeta(raw: string | null): Record<string, unknown> {
-  if (!raw) return {};
-  try {
-    return JSON.parse(raw) as Record<string, unknown>;
-  } catch {
-    return {};
-  }
+function readMeta(raw: Record<string, unknown> | null | undefined): Record<string, unknown> {
+  return raw ?? {};
 }
 
 async function previewRegex(): Promise<void> {
   const ids = selectedIds.value.size > 0 ? Array.from(selectedIds.value) : items.value.slice(0, 5).map((i) => i.id);
-  const res = await apiRequest<{ results: typeof regexPreview.value }>('/api/v1/drop/regex/preview', {
+  const res = await apiRequest<typeof regexPreview.value>('/api/v1/drop/regex/preview', {
     method: 'POST',
-    body: { pattern: regexPattern.value, fileIds: ids },
+    body: { regex: regexPattern.value, ids },
   });
-  regexPreview.value = res.results ?? [];
+  regexPreview.value = Array.isArray(res) ? res : [];
 }
 
 async function applyRegex(): Promise<void> {
@@ -66,7 +62,7 @@ async function applyRegex(): Promise<void> {
   if (ids.length === 0) return;
   await apiRequest('/api/v1/drop/regex/apply', {
     method: 'POST',
-    body: { pattern: regexPattern.value, fileIds: ids },
+    body: { regex: regexPattern.value, ids },
   });
   toast.push('Regex appliquée au lot', 'success');
   await loadDrop();
@@ -78,9 +74,9 @@ async function finalizeOne(id: string): Promise<void> {
     toast.push('Créez d\'abord une bibliothèque cible', 'warning');
     return;
   }
-  await apiRequest('/api/v1/drop/finalize', {
+  await apiRequest(`/api/v1/drop/files/${id}/finalize`, {
     method: 'POST',
-    body: { fileIds: [id], targetLibraryId: libId },
+    body: { libraryId: libId },
   });
   toast.push('Fichier importé dans le catalogue', 'success');
   await loadDrop();
@@ -91,9 +87,9 @@ async function finalizeSelected(): Promise<void> {
   const ids = Array.from(selectedIds.value);
   const libId = targetLibId.value || libraryStore.libraries[0]?.id;
   if (!ids.length || !libId) return;
-  await apiRequest('/api/v1/drop/finalize', {
+  await apiRequest('/api/v1/drop/files/finalize-bulk', {
     method: 'POST',
-    body: { fileIds: ids, targetLibraryId: libId },
+    body: { ids, libraryId: libId },
   });
   selectedIds.value = new Set();
   toast.push(`${ids.length} fichier(s) finalisé(s)`, 'success');
@@ -168,7 +164,7 @@ onMounted(() => void loadDrop());
         <li v-for="(p, i) in regexPreview" :key="i" class="flex flex-wrap items-center justify-between gap-2 py-1.5">
           <span class="font-mono truncate">{{ p.fileName }}</span>
           <span v-if="p.error" class="text-[var(--yolk-danger-text)]">{{ p.error }}</span>
-          <span v-else-if="p.matched" class="font-mono text-[var(--yolk-success-text)]">{{ JSON.stringify(p.groups) }}</span>
+          <span v-else-if="p.matched" class="font-mono text-[var(--yolk-success-text)]">{{ JSON.stringify(p.extractedGroups) }}</span>
           <span v-else class="text-[var(--yolk-fg-muted)]">Aucune correspondance</span>
         </li>
       </ul>
@@ -201,12 +197,12 @@ onMounted(() => void loadDrop());
               </YBadge>
             </div>
             <div class="text-[var(--yolk-fg-muted)]">
-              Original : <span class="text-[var(--yolk-fg)]">{{ String(parseMeta(item.originalMetaJson).title ?? '—') }}</span>
-              · {{ Array.isArray(parseMeta(item.originalMetaJson).authors) ? (parseMeta(item.originalMetaJson).authors as string[]).join(', ') : '—' }}
+              Original : <span class="text-[var(--yolk-fg)]">{{ String(readMeta(item.originalMeta).title ?? '—') }}</span>
+              · {{ Array.isArray(readMeta(item.originalMeta).authors) ? (readMeta(item.originalMeta).authors as string[]).join(', ') : '—' }}
             </div>
-            <div v-if="item.fetchedMetaJson" class="text-[var(--yolk-accent-text)]">
-              Révisé : {{ String(parseMeta(item.fetchedMetaJson).title ?? '—') }}
-              · {{ Array.isArray(parseMeta(item.fetchedMetaJson).authors) ? (parseMeta(item.fetchedMetaJson).authors as string[]).join(', ') : '—' }}
+            <div v-if="item.fetchedMeta" class="text-[var(--yolk-accent-text)]">
+              Révisé : {{ String(readMeta(item.fetchedMeta).title ?? '—') }}
+              · {{ Array.isArray(readMeta(item.fetchedMeta).authors) ? (readMeta(item.fetchedMeta).authors as string[]).join(', ') : '—' }}
             </div>
             <div v-if="item.errorMessage" class="text-[var(--yolk-danger-text)]">{{ item.errorMessage }}</div>
           </div>

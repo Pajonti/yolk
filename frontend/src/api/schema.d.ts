@@ -4,6 +4,22 @@
  */
 
 export interface paths {
+    "/api/v1/works/{workId}/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getWorkProgress"];
+        put: operations["updateWorkProgress"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/{id}/restrictions": {
         parameters: {
             query?: never;
@@ -52,6 +68,246 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/shelves/{id}/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["reorder"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reader/pdf/{fileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["streamPdf"];
+        put: operations["saveAnnotatedPdf"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reader-preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getReaderPreferences"];
+        put: operations["saveReaderPreferences"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/libraries/{id}/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["assignUsers"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{fileId}/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["updateFileProgress"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dashboard/layout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["saveLayout"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/works/{workId}/metadata/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["applyMetadata"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/works/{workId}/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["uploadWorkFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/works/{workId}/cover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["uploadCover"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/works/{workId}/cover-url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["importCoverFromUrl"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/works/physical": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["createPhysicalBook"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/works/import-isbn": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["importIsbns"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/works/bulk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["bulkAction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/works/bulk/download-zip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["bulkDownloadZip"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/watcher/notify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["watcherNotify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users": {
         parameters: {
             query?: never;
@@ -62,6 +318,38 @@ export interface paths {
         get: operations["listUsers"];
         put?: never;
         post: operations["createUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["uploadFiles"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/system/tasks/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancelTask"];
         delete?: never;
         options?: never;
         head?: never;
@@ -111,6 +399,38 @@ export interface paths {
         put?: never;
         post: operations["uploadBackup"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shelves": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list"];
+        put?: never;
+        post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shelves/{id}/works/{workId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addWork"];
+        delete: operations["removeWork"];
         options?: never;
         head?: never;
         patch?: never;
@@ -180,6 +500,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/series/{seriesId}/hide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["hideSeries"];
+        delete: operations["unhideSeries"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notebook": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_1"];
+        put?: never;
+        post: operations["create_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/metadata/review-queue/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["resolveReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/metadata/custom-providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listCustomProviders"];
+        put?: never;
+        post: operations["createCustomProvider"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/password": {
         parameters: {
             query?: never;
@@ -190,6 +574,182 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["changePassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/magic-shelves": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_2"];
+        put?: never;
+        post: operations["create_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/magic-shelves/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["preview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/libraries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listLibraries"];
+        put?: never;
+        post: operations["createLibrary"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/libraries/{id}/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scanLibrary"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fonts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listFonts"];
+        put?: never;
+        post: operations["uploadFont"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drop/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scanNow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drop/regex/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["previewRegex"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drop/regex/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["applyRegex"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drop/files/{id}/finalize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["finalizeFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drop/files/finalize-bulk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["finalizeBulk"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drop/files/bulk-edit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["bulkEdit"];
         delete?: never;
         options?: never;
         head?: never;
@@ -267,13 +827,29 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list"];
+        get: operations["list_3"];
         put?: never;
-        post: operations["create"];
+        post: operations["create_3"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/works/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getWork"];
+        put?: never;
+        post?: never;
+        delete: operations["deleteWork"];
+        options?: never;
+        head?: never;
+        patch: operations["updateWork"];
         trace?: never;
     };
     "/api/v1/users/{id}": {
@@ -292,6 +868,22 @@ export interface paths {
         patch: operations["updateUser"];
         trace?: never;
     };
+    "/api/v1/shelves/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["delete"];
+        options?: never;
+        head?: never;
+        patch: operations["update"];
+        trace?: never;
+    };
     "/api/v1/settings": {
         parameters: {
             query?: never;
@@ -306,6 +898,22 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["patchSettings"];
+        trace?: never;
+    };
+    "/api/v1/notebook/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["delete_1"];
+        options?: never;
+        head?: never;
+        patch: operations["update_1"];
         trace?: never;
     };
     "/api/v1/me": {
@@ -324,6 +932,54 @@ export interface paths {
         patch: operations["updateMe"];
         trace?: never;
     };
+    "/api/v1/magic-shelves/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["delete_2"];
+        options?: never;
+        head?: never;
+        patch: operations["update_2"];
+        trace?: never;
+    };
+    "/api/v1/libraries/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getLibrary"];
+        put?: never;
+        post?: never;
+        delete: operations["deleteLibrary"];
+        options?: never;
+        head?: never;
+        patch: operations["updateLibrary"];
+        trace?: never;
+    };
+    "/api/v1/drop/files/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["rejectFile"];
+        options?: never;
+        head?: never;
+        patch: operations["updateFile"];
+        trace?: never;
+    };
     "/api/v1/api-keys/{id}": {
         parameters: {
             query?: never;
@@ -334,7 +990,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["delete"];
+        delete: operations["delete_3"];
         options?: never;
         head?: never;
         patch: operations["toggle"];
@@ -372,6 +1028,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/works": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listWorks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/works/facets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["facets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/{id}/delete-impact": {
         parameters: {
             query?: never;
@@ -380,6 +1068,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["previewDelete"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/system/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listTasks"];
         put?: never;
         post?: never;
         delete?: never;
@@ -468,6 +1172,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/shelves/{id}/works": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["works"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/settings/oidc": {
         parameters: {
             query?: never;
@@ -476,6 +1196,134 @@ export interface paths {
             cookie?: never;
         };
         get: operations["getOidcConfig"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/series": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listSeries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/series/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSeries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["unifiedSearch"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reader/epub/{fileId}/info": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getEpubInfo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reader/epub/{fileId}/file/{entryPath}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["streamEpubEntry"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reader/ebook/{fileId}/raw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["streamRawEbook"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reader/cbx/{fileId}/page/{index}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reader/cbx/{fileId}/manifest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getManifest"];
         put?: never;
         post?: never;
         delete?: never;
@@ -500,6 +1348,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/notebook/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["export"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/metadata/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["searchMetadata"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/metadata/search/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["streamMetadataSearch"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/metadata/review-queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listReviewQueue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/metadata/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listProviders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/sessions": {
         parameters: {
             query?: never;
@@ -508,6 +1436,150 @@ export interface paths {
             cookie?: never;
         };
         get: operations["listMySessions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/magic-shelves/{id}/works": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["works_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fs/browse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["browseDirectories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fonts/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["streamFont"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/drop/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listFiles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getDashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/covers/{workId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getCover"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/covers/series/{seriesId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSeriesMosaic"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contributors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listContributors"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contributors/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getContributor"];
         put?: never;
         post?: never;
         delete?: never;
@@ -571,7 +1643,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_1"];
+        get: operations["list_4"];
         put?: never;
         post?: never;
         delete?: never;
@@ -612,6 +1684,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/metadata/custom-providers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteCustomProvider"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/sessions/{sessionId}": {
         parameters: {
             query?: never;
@@ -628,10 +1716,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/fonts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteFont"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        UpdateWorkProgressInput: {
+            readStatus?: string;
+            isArchived?: boolean;
+            hideFromContinue?: boolean;
+            /** Format: double */
+            personalRating?: number;
+            /** Format: double */
+            progressPercent?: number;
+            dateStarted?: string;
+            dateFinished?: string;
+            resetProgress?: boolean;
+        };
+        FileProgressView: {
+            mediaFileId?: string;
+            positionData?: string;
+            positionHref?: string;
+            /** Format: double */
+            progressPercent?: number;
+            /** Format: double */
+            currentTimeSeconds?: number;
+            /** Format: double */
+            durationSeconds?: number;
+            /** Format: int32 */
+            trackIndex?: number;
+            source?: string;
+            deviceName?: string;
+            updatedAt?: string;
+        };
+        WorkProgressView: {
+            workId?: string;
+            readStatus?: string;
+            isArchived?: boolean;
+            hideFromContinue?: boolean;
+            /** Format: double */
+            personalRating?: number;
+            /** Format: double */
+            progressPercent?: number;
+            dateStarted?: string;
+            dateFinished?: string;
+            /** Format: int32 */
+            timesStarted?: number;
+            lastReadAt?: string;
+            files?: components["schemas"]["FileProgressView"][];
+        };
         RestrictionRule: {
             id?: string;
             /** @enum {string} */
@@ -666,6 +1814,162 @@ export interface components {
         SetLogLevelRequest: {
             level?: string;
         };
+        ReorderShelfRequest: {
+            workIds?: string[];
+        };
+        SaveReaderPrefsRequest: {
+            readerKind?: string;
+            scopeType?: string;
+            workId?: string;
+            prefsJson?: string;
+        };
+        AssignUsersRequest: {
+            userIds?: string[];
+        };
+        UpdateFileProgressInput: {
+            positionData?: string;
+            positionHref?: string;
+            /** Format: double */
+            progressPercent?: number;
+            /** Format: double */
+            currentTimeSeconds?: number;
+            /** Format: double */
+            durationSeconds?: number;
+            /** Format: int32 */
+            trackIndex?: number;
+            source?: string;
+            deviceName?: string;
+            /** Format: int32 */
+            sessionDurationSeconds?: number;
+            startPosition?: string;
+        };
+        DashboardLayoutRequest: {
+            rails?: string[];
+        };
+        ApplyMetadataRequest: {
+            candidate?: components["schemas"]["MetadataCandidate"];
+            /** @enum {string} */
+            applyMode?: "REPLACE_MISSING" | "REPLACE_ALL" | "REPLACE_WHEN_PROVIDED" | "SMART";
+            selectedFields?: string[];
+        };
+        MetadataCandidate: {
+            provider?: string;
+            externalId?: string;
+            /** Format: double */
+            confidence?: number;
+            title?: string;
+            subtitle?: string;
+            description?: string;
+            authors?: string[];
+            narrators?: string[];
+            comicCreatorsByRole?: {
+                [key: string]: string[];
+            };
+            publisher?: string;
+            publishedDate?: string;
+            /** Format: int32 */
+            publishedYear?: number;
+            language?: string;
+            /** Format: int32 */
+            pageCount?: number;
+            isbn10?: string;
+            isbn13?: string;
+            asin?: string;
+            seriesName?: string;
+            seriesPosition?: string;
+            categories?: string[];
+            tags?: string[];
+            moods?: string[];
+            comicCharacters?: string[];
+            comicTeams?: string[];
+            comicLocations?: string[];
+            /** Format: double */
+            rating?: number;
+            /** Format: int32 */
+            reviewCount?: number;
+            coverUrl?: string;
+            /** Format: double */
+            durationSeconds?: number;
+        };
+        CoverUrlRequest: {
+            url?: string;
+            slot?: string;
+        };
+        CreatePhysicalBookInput: {
+            libraryId?: string;
+            title?: string;
+            subtitle?: string;
+            authors?: string[];
+            publisher?: string;
+            /** Format: int32 */
+            publishedYear?: number;
+            language?: string;
+            /** Format: int32 */
+            pageCount?: number;
+            isbn10?: string;
+            isbn13?: string;
+            seriesName?: string;
+            seriesPosition?: string;
+            description?: string;
+        };
+        BulkIsbnImportRequest: {
+            libraryId?: string;
+            rawText?: string;
+            enrichOnline?: boolean;
+        };
+        IsbnImportReport: {
+            /** Format: int32 */
+            totalParsed?: number;
+            /** Format: int32 */
+            validIsbns?: number;
+            /** Format: int32 */
+            created?: number;
+            /** Format: int32 */
+            skippedDuplicates?: number;
+            invalidEntries?: string[];
+            createdWorkIds?: string[];
+        };
+        BulkWorksRequest: {
+            workIds?: string[];
+            action?: string;
+            mergeMode?: string;
+            metadata?: components["schemas"]["UpdateWorkInput"];
+            readStatus?: string;
+            shelfId?: string;
+            fields?: string[];
+            deleteDisk?: boolean;
+        };
+        UpdateWorkInput: {
+            title?: string;
+            subtitle?: string;
+            description?: string;
+            publisher?: string;
+            publishedDate?: string;
+            /** Format: int32 */
+            publishedYear?: number;
+            language?: string;
+            /** Format: int32 */
+            pageCount?: number;
+            /** Format: int32 */
+            ageRating?: number;
+            explicit?: boolean;
+            authors?: string[];
+            narrators?: string[];
+            seriesName?: string;
+            seriesPosition?: string;
+            categories?: string[];
+            tags?: string[];
+            moods?: string[];
+            lockedFields?: string[];
+        };
+        BulkZipRequest: {
+            workIds?: string[];
+        };
+        WatcherNotification: {
+            path?: string;
+            eventType?: string;
+            libraryId?: string;
+        };
         CreateUserRequest: {
             username: string;
             displayName?: string;
@@ -688,6 +1992,27 @@ export interface components {
             staged?: boolean;
             pendingFile?: string;
             message?: string;
+        };
+        UpsertShelfInput: {
+            name?: string;
+            description?: string;
+            icon?: string;
+            isPublic?: boolean;
+            koboSync?: boolean;
+            opdsExposed?: boolean;
+        };
+        ShelfView: {
+            id?: string;
+            userId?: string;
+            name?: string;
+            description?: string;
+            icon?: string;
+            isPublic?: boolean;
+            koboSync?: boolean;
+            opdsExposed?: boolean;
+            /** Format: int64 */
+            bookCount?: number;
+            createdAt?: string;
         };
         SetupRequest: {
             username: string;
@@ -723,9 +2048,215 @@ export interface components {
             permissionsJson?: string;
             libraryIdsJson?: string;
         };
+        CreateNotebookEntryInput: {
+            workId?: string;
+            mediaFileId?: string;
+            entryType?: string;
+            anchorType?: string;
+            anchorValue?: string;
+            /** Format: int32 */
+            trackIndex?: number;
+            selectedText?: string;
+            noteContent?: string;
+            title?: string;
+            style?: string;
+            color?: string;
+            chapterTitle?: string;
+            /** Format: int32 */
+            priority?: number;
+        };
+        NotebookEntryView: {
+            id?: string;
+            workId?: string;
+            workTitle?: string;
+            workAuthors?: string;
+            mediaFileId?: string;
+            entryType?: string;
+            anchorType?: string;
+            anchorValue?: string;
+            /** Format: int32 */
+            trackIndex?: number;
+            selectedText?: string;
+            noteContent?: string;
+            title?: string;
+            style?: string;
+            color?: string;
+            chapterTitle?: string;
+            /** Format: int32 */
+            priority?: number;
+            /** Format: int32 */
+            version?: number;
+            createdAt?: string;
+            updatedAt?: string;
+        };
+        ResolveReviewRequest: {
+            approve?: boolean;
+            /** Format: int32 */
+            candidateIndex?: number;
+            selectedFields?: string[];
+        };
+        UpsertCustomProviderInput: {
+            name?: string;
+            mediaType?: string;
+            baseUrl?: string;
+            authHeader?: string;
+            enabled?: boolean;
+            /** Format: int32 */
+            priority?: number;
+        };
+        CustomProviderView: {
+            id?: string;
+            name?: string;
+            mediaType?: string;
+            baseUrl?: string;
+            hasAuthHeader?: boolean;
+            enabled?: boolean;
+            /** Format: int32 */
+            priority?: number;
+        };
         ChangePasswordRequest: {
             currentPassword?: string;
             newPassword: string;
+        };
+        UpsertMagicShelfInput: {
+            name?: string;
+            description?: string;
+            icon?: string;
+            isPublic?: boolean;
+            filterJson?: string;
+            koboSync?: boolean;
+            opdsExposed?: boolean;
+        };
+        MagicShelfView: {
+            id?: string;
+            userId?: string;
+            name?: string;
+            description?: string;
+            icon?: string;
+            isPublic?: boolean;
+            isSystem?: boolean;
+            templateKey?: string;
+            filterJson?: string;
+            koboSync?: boolean;
+            opdsExposed?: boolean;
+            /** Format: int32 */
+            bookCount?: number;
+        };
+        PreviewRuleRequest: {
+            filterJson?: string;
+            /** Format: int32 */
+            limit?: number;
+        };
+        CreateLibraryInput: {
+            name?: string;
+            mediaType?: string;
+            organizationMode?: string;
+            storagePolicy?: string;
+            icon?: string;
+            coverAspectRatio?: string;
+            watchEnabled?: boolean;
+            autoScanCron?: string;
+            fileNamingPattern?: string;
+            allowedFormats?: string[];
+            formatPriority?: string[];
+            metadataPrecedence?: string[];
+            roots?: components["schemas"]["CreateRootInput"][];
+            assignedUserIds?: string[];
+        };
+        CreateRootInput: {
+            path?: string;
+            mediaSlot?: string;
+            isDefault?: boolean;
+        };
+        LibraryRootView: {
+            id?: string;
+            path?: string;
+            mediaSlot?: string;
+            isDefault?: boolean;
+            lastHealthStatus?: string;
+        };
+        LibraryView: {
+            id?: string;
+            name?: string;
+            mediaType?: string;
+            organizationMode?: string;
+            storagePolicy?: string;
+            icon?: string;
+            iconType?: string;
+            /** Format: int32 */
+            displayOrder?: number;
+            coverAspectRatio?: string;
+            watchEnabled?: boolean;
+            autoScanCron?: string;
+            fileNamingPattern?: string;
+            allowedFormats?: string[];
+            formatPriority?: string[];
+            metadataPrecedence?: string[];
+            lastScanAt?: string;
+            /** Format: int64 */
+            workCount?: number;
+            roots?: components["schemas"]["LibraryRootView"][];
+            assignedUserIds?: string[];
+        };
+        CustomFontView: {
+            id?: string;
+            familyName?: string;
+            fileName?: string;
+            mimeType?: string;
+            /** Format: int64 */
+            sizeBytes?: number;
+            createdAt?: string;
+        };
+        RegexPatternRequest: {
+            regex?: string;
+            ids?: string[];
+        };
+        RegexPreviewItem: {
+            dropFileId?: string;
+            fileName?: string;
+            matched?: boolean;
+            extractedGroups?: {
+                [key: string]: string;
+            };
+            error?: string;
+        };
+        FinalizeDropRequest: {
+            libraryId?: string;
+            metadata?: {
+                [key: string]: unknown;
+            };
+        };
+        DropFileView: {
+            id?: string;
+            fileName?: string;
+            extension?: string;
+            detectedFormat?: string;
+            /** Format: int64 */
+            sizeBytes?: number;
+            status?: string;
+            targetUserId?: string;
+            targetLibraryId?: string;
+            originalMeta?: {
+                [key: string]: unknown;
+            };
+            fetchedMeta?: {
+                [key: string]: unknown;
+            };
+            finalWorkId?: string;
+            errorMessage?: string;
+            createdAt?: string;
+            updatedAt?: string;
+        };
+        FinalizeBulkRequest: {
+            ids?: string[];
+            libraryId?: string;
+        };
+        BulkEditDropRequest: {
+            ids?: string[];
+            targetLibraryId?: string;
+            metadata?: {
+                [key: string]: unknown;
+            };
         };
         LoginRequest: {
             username: string;
@@ -753,6 +2284,137 @@ export interface components {
             key?: components["schemas"]["ApiKeyView"];
             rawSecret?: string;
         };
+        ComicMetadataView: {
+            issueNumber?: string;
+            volumeName?: string;
+            /** Format: int32 */
+            volumeNumber?: number;
+            storyArc?: string;
+            storyArcNumber?: string;
+            imprint?: string;
+            comicFormat?: string;
+            blackAndWhite?: boolean;
+            manga?: boolean;
+            readingDirection?: string;
+            webLink?: string;
+            notes?: string;
+        };
+        ContributorLinkView: {
+            id?: string;
+            name?: string;
+            kind?: string;
+            role?: string;
+        };
+        EditionView: {
+            id?: string;
+            provider?: string;
+            title?: string;
+            isbn10?: string;
+            isbn13?: string;
+            asin?: string;
+            publisher?: string;
+            publishDate?: string;
+            /** Format: int32 */
+            pageCount?: number;
+            language?: string;
+            format?: string;
+            narrator?: string;
+            /** Format: double */
+            durationSeconds?: number;
+            primary?: boolean;
+        };
+        IdentifierView: {
+            providerType?: string;
+            externalId?: string;
+            /** Format: double */
+            rating?: number;
+            /** Format: int32 */
+            reviewCount?: number;
+        };
+        MediaFileView: {
+            id?: string;
+            slot?: string;
+            role?: string;
+            folderBased?: boolean;
+            fileType?: string;
+            extension?: string;
+            fixedLayout?: boolean;
+            fileName?: string;
+            /** Format: int64 */
+            sizeBytes?: number;
+            /** Format: double */
+            durationSeconds?: number;
+            /** Format: int32 */
+            chapterCount?: number;
+            missing?: boolean;
+        };
+        SeriesLinkView: {
+            id?: string;
+            title?: string;
+            positionStr?: string;
+            /** Format: double */
+            positionNum?: number;
+        };
+        WorkCardView: {
+            id?: string;
+            libraryId?: string;
+            mediaMode?: string;
+            isPhysical?: boolean;
+            title?: string;
+            sortTitle?: string;
+            subtitle?: string;
+            authors?: string[];
+            seriesId?: string;
+            seriesName?: string;
+            seriesPosition?: string;
+            /** Format: int32 */
+            publishedYear?: number;
+            language?: string;
+            /** Format: int32 */
+            pageCount?: number;
+            primaryFormat?: string;
+            primaryFileId?: string;
+            bookCoverHash?: string;
+            audioCoverHash?: string;
+            readStatus?: string;
+            /** Format: double */
+            progressPercent?: number;
+            /** Format: double */
+            personalRating?: number;
+            isMissing?: boolean;
+            addedAt?: string;
+        };
+        WorkDetailView: {
+            card?: components["schemas"]["WorkCardView"];
+            description?: string;
+            publisher?: string;
+            publishedDate?: string;
+            /** Format: int32 */
+            ageRating?: number;
+            contentRating?: string;
+            explicit?: boolean;
+            abridged?: boolean;
+            /** Format: double */
+            durationSeconds?: number;
+            /** Format: double */
+            metadataMatchScore?: number;
+            lockedFields?: string[];
+            editions?: components["schemas"]["EditionView"][];
+            files?: components["schemas"]["MediaFileView"][];
+            identifiers?: components["schemas"]["IdentifierView"][];
+            contributors?: components["schemas"]["ContributorLinkView"][];
+            series?: components["schemas"]["SeriesLinkView"][];
+            categories?: string[];
+            tags?: string[];
+            moods?: string[];
+            comicCharacters?: string[];
+            comicTeams?: string[];
+            comicLocations?: string[];
+            comicMetadata?: components["schemas"]["ComicMetadataView"];
+            shelfIds?: string[];
+            /** Format: int64 */
+            notebookCount?: number;
+        };
         AdminUpdateUserRequest: {
             displayName?: string;
             email?: string;
@@ -779,6 +2441,16 @@ export interface components {
             /** Format: int32 */
             maxValue?: number;
         };
+        UpdateNotebookEntryInput: {
+            selectedText?: string;
+            noteContent?: string;
+            title?: string;
+            style?: string;
+            color?: string;
+            chapterTitle?: string;
+            /** Format: int32 */
+            priority?: number;
+        };
         UpdateProfileRequest: {
             displayName?: string;
             email?: string;
@@ -788,8 +2460,37 @@ export interface components {
             oledDark?: boolean;
             uiFont?: string;
         };
+        UpdateDropRequest: {
+            targetLibraryId?: string;
+            metadata?: {
+                [key: string]: unknown;
+            };
+        };
         ToggleApiKeyRequest: {
             active?: boolean;
+        };
+        CursorPageWorkCardView: {
+            items?: components["schemas"]["WorkCardView"][];
+            nextCursor?: string;
+            hasMore?: boolean;
+            /** Format: int64 */
+            totalEstimate?: number;
+        };
+        CatalogFacets: {
+            languages?: components["schemas"]["FacetBucket"][];
+            formats?: components["schemas"]["FacetBucket"][];
+            mediaModes?: components["schemas"]["FacetBucket"][];
+            readStatuses?: components["schemas"]["FacetBucket"][];
+            categories?: components["schemas"]["FacetBucket"][];
+            tags?: components["schemas"]["FacetBucket"][];
+            missingCounts?: {
+                [key: string]: number;
+            };
+        };
+        FacetBucket: {
+            value?: string;
+            /** Format: int64 */
+            count?: number;
         };
         DeleteImpact: {
             /** Format: int64 */
@@ -798,6 +2499,18 @@ export interface components {
             apiKeys?: number;
             /** Format: int64 */
             restrictions?: number;
+        };
+        TaskView: {
+            id?: string;
+            taskType?: string;
+            status?: string;
+            /** Format: int32 */
+            progressPercent?: number;
+            message?: string;
+            errorDetails?: string;
+            triggeredBy?: string;
+            startedAt?: string;
+            finishedAt?: string;
         };
         LogEntry: {
             timestamp?: string;
@@ -872,6 +2585,91 @@ export interface components {
             adminGroup?: string;
             groupClaim?: string;
         };
+        SeriesSummaryView: {
+            id?: string;
+            title?: string;
+            /** Format: int64 */
+            bookCount?: number;
+            sampleWorkIds?: string[];
+        };
+        ResourceRegion: {
+            /** Format: binary */
+            resource?: string;
+            /** Format: int64 */
+            position?: number;
+            /** Format: int64 */
+            count?: number;
+        };
+        EpubInfoResponse: {
+            fileId?: string;
+            workId?: string;
+            fileName?: string;
+            fileType?: string;
+            opfPath?: string;
+            opfDir?: string;
+            fixedLayout?: boolean;
+            pageProgressionDirection?: string;
+            manifest?: components["schemas"]["EpubManifestItem"][];
+            spine?: string[];
+            entries?: string[];
+        };
+        EpubManifestItem: {
+            id?: string;
+            href?: string;
+            mediaType?: string;
+            properties?: string;
+        };
+        ComicManifestResponse: {
+            fileId?: string;
+            workId?: string;
+            title?: string;
+            /** Format: int32 */
+            pageCount?: number;
+            manga?: boolean;
+            readingDirection?: string;
+            pages?: components["schemas"]["ComicPageInfo"][];
+            comicInfo?: {
+                [key: string]: unknown;
+            };
+            prevVolume?: components["schemas"]["SeriesNeighbor"];
+            nextVolume?: components["schemas"]["SeriesNeighbor"];
+        };
+        ComicPageInfo: {
+            /** Format: int32 */
+            index?: number;
+            name?: string;
+            /** Format: int32 */
+            width?: number;
+            /** Format: int32 */
+            height?: number;
+            panoramic?: boolean;
+            mimeType?: string;
+        };
+        SeriesNeighbor: {
+            workId?: string;
+            fileId?: string;
+            positionStr?: string;
+        };
+        SseEmitter: {
+            /** Format: int64 */
+            timeout?: number;
+        };
+        ReviewProposalView: {
+            id?: string;
+            workId?: string;
+            provider?: string;
+            /** Format: double */
+            confidence?: number;
+            candidates?: components["schemas"]["MetadataCandidate"][];
+            status?: string;
+            createdAt?: string;
+        };
+        ProviderInfo: {
+            id?: string;
+            displayName?: string;
+            builtIn?: boolean;
+            enabled?: boolean;
+        };
         SessionView: {
             id?: string;
             deviceLabel?: string;
@@ -882,6 +2680,20 @@ export interface components {
             lastUsedAt?: string;
             expiresAt?: string;
             createdAt?: string;
+        };
+        DirectoryEntry: {
+            name?: string;
+            path?: string;
+            directory?: boolean;
+            readable?: boolean;
+        };
+        ContributorSummaryView: {
+            id?: string;
+            name?: string;
+            sortName?: string;
+            kind?: string;
+            /** Format: int64 */
+            bookCount?: number;
         };
         AuthStatusResponse: {
             initialized?: boolean;
@@ -919,6 +2731,54 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    getWorkProgress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkProgressView"];
+                };
+            };
+        };
+    };
+    updateWorkProgress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateWorkProgressInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkProgressView"];
+                };
+            };
+        };
+    };
     listRestrictions: {
         parameters: {
             query?: never;
@@ -1019,6 +2879,455 @@ export interface operations {
             };
         };
     };
+    reorder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderShelfRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    streamPdf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResourceRegion"];
+                };
+            };
+        };
+    };
+    saveAnnotatedPdf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/pdf": string;
+                "application/octet-stream": string;
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    getReaderPreferences: {
+        parameters: {
+            query?: {
+                readerKind?: string;
+                workId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    saveReaderPreferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveReaderPrefsRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assignUsers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignUsersRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateFileProgress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateFileProgressInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkProgressView"];
+                };
+            };
+        };
+    };
+    saveLayout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DashboardLayoutRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    applyMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApplyMetadataRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    uploadWorkFile: {
+        parameters: {
+            query?: {
+                role?: string;
+                replaceFileId?: string;
+            };
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    uploadCover: {
+        parameters: {
+            query?: {
+                slot?: string;
+            };
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
+    };
+    importCoverFromUrl: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CoverUrlRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
+    };
+    createPhysicalBook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePhysicalBookInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    importIsbns: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkIsbnImportRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["IsbnImportReport"];
+                };
+            };
+        };
+    };
+    bulkAction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkWorksRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    bulkDownloadZip: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkZipRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    watcherNotify: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WatcherNotification"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     listUsers: {
         parameters: {
             query?: never;
@@ -1059,6 +3368,63 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["UserSummary"];
+                };
+            };
+        };
+    };
+    uploadFiles: {
+        parameters: {
+            query?: {
+                relativePaths?: string[];
+                target?: string;
+                libraryId?: string;
+                overwrite?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    files: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    cancelTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };
@@ -1157,6 +3523,92 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["BackupInfo"];
                 };
+            };
+        };
+    };
+    list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShelfView"][];
+                };
+            };
+        };
+    };
+    create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertShelfInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShelfView"];
+                };
+            };
+        };
+    };
+    addWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    removeWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -1272,6 +3724,166 @@ export interface operations {
             };
         };
     };
+    hideSeries: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                seriesId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    unhideSeries: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                seriesId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    list_1: {
+        parameters: {
+            query?: {
+                workId?: string;
+                entryType?: string;
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NotebookEntryView"][];
+                };
+            };
+        };
+    };
+    create_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateNotebookEntryInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NotebookEntryView"];
+                };
+            };
+        };
+    };
+    resolveReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveReviewRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    listCustomProviders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CustomProviderView"][];
+                };
+            };
+        };
+    };
+    createCustomProvider: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertCustomProviderInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CustomProviderView"];
+                };
+            };
+        };
+    };
     changePassword: {
         parameters: {
             query?: never;
@@ -1294,6 +3906,342 @@ export interface operations {
                     "*/*": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    list_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MagicShelfView"][];
+                };
+            };
+        };
+    };
+    create_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertMagicShelfInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MagicShelfView"];
+                };
+            };
+        };
+    };
+    preview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewRuleRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    listLibraries: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LibraryView"][];
+                };
+            };
+        };
+    };
+    createLibrary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLibraryInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LibraryView"];
+                };
+            };
+        };
+    };
+    scanLibrary: {
+        parameters: {
+            query?: {
+                force?: boolean;
+                sync?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    listFonts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CustomFontView"][];
+                };
+            };
+        };
+    };
+    uploadFont: {
+        parameters: {
+            query?: {
+                familyName?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CustomFontView"];
+                };
+            };
+        };
+    };
+    scanNow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    previewRegex: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegexPatternRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RegexPreviewItem"][];
+                };
+            };
+        };
+    };
+    applyRegex: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegexPatternRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    finalizeFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["FinalizeDropRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DropFileView"];
+                };
+            };
+        };
+    };
+    finalizeBulk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FinalizeBulkRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DropFileView"][];
+                };
+            };
+        };
+    };
+    bulkEdit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkEditDropRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DropFileView"][];
                 };
             };
         };
@@ -1392,7 +4340,7 @@ export interface operations {
             };
         };
     };
-    list: {
+    list_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1412,7 +4360,7 @@ export interface operations {
             };
         };
     };
-    create: {
+    create_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1432,6 +4380,77 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CreatedApiKey"];
+                };
+            };
+        };
+    };
+    getWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkDetailView"];
+                };
+            };
+        };
+    };
+    deleteWork: {
+        parameters: {
+            query?: {
+                hard?: boolean;
+                deleteDisk?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateWorkInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkDetailView"];
                 };
             };
         };
@@ -1507,6 +4526,52 @@ export interface operations {
             };
         };
     };
+    delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertShelfInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShelfView"];
+                };
+            };
+        };
+    };
     listSettings: {
         parameters: {
             query?: {
@@ -1555,6 +4620,52 @@ export interface operations {
             };
         };
     };
+    delete_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    update_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateNotebookEntryInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NotebookEntryView"];
+                };
+            };
+        };
+    };
     me: {
         parameters: {
             query?: never;
@@ -1599,7 +4710,169 @@ export interface operations {
             };
         };
     };
-    delete: {
+    delete_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    update_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertMagicShelfInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MagicShelfView"];
+                };
+            };
+        };
+    };
+    getLibrary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LibraryView"];
+                };
+            };
+        };
+    };
+    deleteLibrary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateLibrary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLibraryInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LibraryView"];
+                };
+            };
+        };
+    };
+    rejectFile: {
+        parameters: {
+            query?: {
+                deleteFromDisk?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDropRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DropFileView"];
+                };
+            };
+        };
+    };
+    delete_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1687,6 +4960,70 @@ export interface operations {
             };
         };
     };
+    listWorks: {
+        parameters: {
+            query?: {
+                q?: string;
+                libraryId?: string;
+                mediaMode?: string;
+                format?: string;
+                language?: string;
+                category?: string;
+                excludeCategory?: string;
+                tag?: string;
+                excludeTag?: string;
+                mood?: string;
+                authorId?: string;
+                seriesId?: string;
+                readStatus?: string;
+                unshelved?: boolean;
+                missingOnly?: boolean;
+                missingField?: string;
+                sortBy?: string;
+                sortDir?: string;
+                randomSeed?: string;
+                cursor?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CursorPageWorkCardView"];
+                };
+            };
+        };
+    };
+    facets: {
+        parameters: {
+            query?: {
+                libraryId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CatalogFacets"];
+                };
+            };
+        };
+    };
     previewDelete: {
         parameters: {
             query?: never;
@@ -1705,6 +5042,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["DeleteImpact"];
+                };
+            };
+        };
+    };
+    listTasks: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TaskView"][];
                 };
             };
         };
@@ -1819,6 +5178,28 @@ export interface operations {
             };
         };
     };
+    works: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkCardView"][];
+                };
+            };
+        };
+    };
     getOidcConfig: {
         parameters: {
             query?: never;
@@ -1835,6 +5216,186 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["OidcConfigView"];
+                };
+            };
+        };
+    };
+    listSeries: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SeriesSummaryView"][];
+                };
+            };
+        };
+    };
+    getSeries: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    unifiedSearch: {
+        parameters: {
+            query: {
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    getEpubInfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EpubInfoResponse"];
+                };
+            };
+        };
+    };
+    streamEpubEntry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileId: string;
+                entryPath: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    streamRawEbook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResourceRegion"];
+                };
+            };
+        };
+    };
+    getPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileId: string;
+                index: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    getManifest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ComicManifestResponse"];
                 };
             };
         };
@@ -1861,6 +5422,127 @@ export interface operations {
             };
         };
     };
+    export: {
+        parameters: {
+            query?: {
+                format?: string;
+                workId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    searchMetadata: {
+        parameters: {
+            query?: {
+                title?: string;
+                author?: string;
+                isbn?: string;
+                asin?: string;
+                mediaType?: string;
+                language?: string;
+                durationSeconds?: number;
+                providers?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MetadataCandidate"][];
+                };
+            };
+        };
+    };
+    streamMetadataSearch: {
+        parameters: {
+            query?: {
+                title?: string;
+                author?: string;
+                isbn?: string;
+                asin?: string;
+                mediaType?: string;
+                providers?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["SseEmitter"];
+                };
+            };
+        };
+    };
+    listReviewQueue: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ReviewProposalView"][];
+                };
+            };
+        };
+    };
+    listProviders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProviderInfo"][];
+                };
+            };
+        };
+    };
     listMySessions: {
         parameters: {
             query?: never;
@@ -1877,6 +5559,213 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["SessionView"][];
+                };
+            };
+        };
+    };
+    works_1: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkCardView"][];
+                };
+            };
+        };
+    };
+    browseDirectories: {
+        parameters: {
+            query?: {
+                path?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DirectoryEntry"][];
+                };
+            };
+        };
+    };
+    streamFont: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    listFiles: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    getDashboard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    getCover: {
+        parameters: {
+            query?: {
+                slot?: string;
+                size?: string;
+            };
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    getSeriesMosaic: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                seriesId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    listContributors: {
+        parameters: {
+            query?: {
+                kind?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContributorSummaryView"][];
+                };
+            };
+        };
+    };
+    getContributor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };
@@ -1940,7 +5829,7 @@ export interface operations {
             };
         };
     };
-    list_1: {
+    list_4: {
         parameters: {
             query?: {
                 action?: string;
@@ -2006,12 +5895,52 @@ export interface operations {
             };
         };
     };
+    deleteCustomProvider: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     revokeMySession: {
         parameters: {
             query?: never;
             header?: never;
             path: {
                 sessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deleteFont: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
             };
             cookie?: never;
         };

@@ -77,7 +77,7 @@ describe('Phase 1 frontend catalog, Magic Shelf AST & library store', () => {
       'fetch',
       vi.fn().mockImplementation((url: string) =>
         Promise.resolve(
-          new Response(url.includes('pending-count') ? '{"count":0}' : '[]', {
+          new Response(url.includes('/drop/files') ? '{"pendingCount":0,"items":[]}' : '[]', {
             status: 200,
             headers: { 'Content-Type': 'application/json' },
           }),

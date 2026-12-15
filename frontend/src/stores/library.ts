@@ -23,18 +23,18 @@ export const useLibraryStore = defineStore('library', () => {
       apiRequest<LibraryView[]>('/api/v1/libraries').catch(() => []),
       apiRequest<ShelfView[]>('/api/v1/shelves').catch(() => []),
       apiRequest<MagicShelfView[]>('/api/v1/magic-shelves').catch(() => []),
-      apiRequest<{ count: number }>('/api/v1/drop/pending-count').catch(() => ({ count: 0 })),
+      apiRequest<{ pendingCount: number }>('/api/v1/drop/files?status=PENDING_REVIEW').catch(() => ({ pendingCount: 0 })),
     ]);
     libraries.value = Array.isArray(libs) ? libs : [];
     shelves.value = Array.isArray(sh) ? sh : [];
     magicShelves.value = Array.isArray(ms) ? ms : [];
-    dropPendingCount.value = dropRes?.count ?? 0;
+    dropPendingCount.value = dropRes?.pendingCount ?? 0;
     loaded.value = true;
   }
 
   async function refreshDropCount(): Promise<void> {
-    const res = await apiRequest<{ count: number }>('/api/v1/drop/pending-count').catch(() => ({ count: 0 }));
-    dropPendingCount.value = res.count ?? 0;
+    const res = await apiRequest<{ pendingCount: number }>('/api/v1/drop/files?status=PENDING_REVIEW').catch(() => ({ pendingCount: 0 }));
+    dropPendingCount.value = res?.pendingCount ?? 0;
   }
 
   function handleRealtimeEvent(type: string, payload: Record<string, unknown>): void {

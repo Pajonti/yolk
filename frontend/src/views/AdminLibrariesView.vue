@@ -133,7 +133,7 @@ async function createPhysical(): Promise<void> {
 async function submitBulkIsbn(): Promise<void> {
   isbnReport.value = await apiRequest('/api/v1/works/import-isbn', {
     method: 'POST',
-    body: { libraryId: isbnTargetLibraryId.value, rawInput: isbnBatchText.value, enrichOnline: true },
+    body: { libraryId: isbnTargetLibraryId.value, rawText: isbnBatchText.value, enrichOnline: true },
   });
   toast.push(`${isbnReport.value?.created ?? 0} livre(s) créé(s)`, 'success');
   await libraryStore.refreshAll();
