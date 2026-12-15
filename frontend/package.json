@@ -1,0 +1,37 @@
+{
+  "name": "yolk-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "generate:api": "openapi-typescript ../backend/target/openapi/yolk-openapi.json -o src/api/schema.d.ts"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.1.0",
+    "@tanstack/vue-query": "^5.66.0",
+    "lucide-vue-next": "^0.475.0",
+    "pinia": "^3.0.1",
+    "reka-ui": "^2.2.0",
+    "vue": "^3.5.13",
+    "vue-i18n": "^11.1.2",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.14",
+    "@types/node": "^22.13.10",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/test-utils": "^2.4.6",
+    "jsdom": "^26.0.0",
+    "openapi-typescript": "^7.6.1",
+    "tailwindcss": "^4.0.14",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.9",
+    "vue-tsc": "^2.2.8"
+  }
+}

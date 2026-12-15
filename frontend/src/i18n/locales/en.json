@@ -1,0 +1,187 @@
+{
+  "app": {
+    "name": "Yolk",
+    "tagline": "Unified self-hosted library",
+    "commandPalette": "Quick jump",
+    "commandHint": "Search a page or action…",
+    "noResults": "No results",
+    "audioSlotPlaceholder": "Persistent audio player — ready for Phase 3",
+    "wsConnected": "Realtime connected",
+    "wsDisconnected": "Realtime offline",
+    "sessionRevoked": "Your session has been revoked. Please sign in again."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "account": "My Account",
+    "adminUsers": "Users",
+    "adminSettings": "Administration",
+    "apiDocs": "Scalar API",
+    "logout": "Sign out"
+  },
+  "common": {
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "create": "Create",
+    "refresh": "Refresh",
+    "search": "Search…",
+    "loading": "Loading…",
+    "active": "Active",
+    "inactive": "Inactive",
+    "yes": "Yes",
+    "no": "No",
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
+    "download": "Download",
+    "upload": "Upload",
+    "saved": "Changes saved"
+  },
+  "theme": {
+    "mode": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "oled": "OLED Pure Black",
+    "accent": "Accent color",
+    "accents": {
+      "emerald": "Emerald",
+      "blue": "Blue",
+      "violet": "Violet",
+      "amber": "Amber"
+    },
+    "font": "Interface font",
+    "fontDefault": "System default",
+    "fontAtkinson": "Atkinson Hyperlegible (accessibility)"
+  },
+  "setup": {
+    "title": "Set up your Yolk instance",
+    "subtitle": "Create the root administrator account to lock and initialize your server.",
+    "username": "Username",
+    "displayName": "Display name",
+    "email": "Email address (optional)",
+    "password": "Password (min 8 chars)",
+    "confirmPassword": "Confirm password",
+    "passwordMismatch": "Passwords do not match.",
+    "submit": "Create administrator account"
+  },
+  "login": {
+    "title": "Sign in to Yolk",
+    "subtitle": "Access your media library and administration tools.",
+    "username": "Username",
+    "password": "Password",
+    "rememberMe": "Keep me signed in on this device (30 days)",
+    "submit": "Sign in",
+    "or": "or",
+    "ssoOnlyNotice": "Local password login is disabled by your administrator."
+  },
+  "dashboard": {
+    "welcome": "Welcome back, {name}",
+    "subtitle": "Phase 0 operational foundation ready for catalog, acquisition, and audio.",
+    "onboardingTitle": "Quick onboarding checklist",
+    "onboardingSteps": {
+      "rootCreated": "Root administrator account created and secured with Argon2id",
+      "themeConfigured": "Customize theme, OLED mode, language, and accessibility font",
+      "oidcOrUsers": "Configure users, granular permissions, or OIDC SSO",
+      "backupVerified": "Create your first online SQLite backup (VACUUM INTO)"
+    },
+    "healthSummary": "Server status",
+    "database": "SQLite WAL Database",
+    "binaries": "Bundled CLI tools",
+    "storage": "Mounted volumes",
+    "uptime": "Uptime",
+    "heap": "JVM Heap",
+    "websockets": "Realtime sockets",
+    "restorePendingBanner": "A SQLite cold restore is staged. Restart Yolk to apply it."
+  },
+  "account": {
+    "title": "My Account & Preferences",
+    "profileSection": "Profile",
+    "appearanceSection": "Theme, language and readability",
+    "passwordSection": "Security & Password",
+    "sessionsSection": "Devices & Active sessions",
+    "displayName": "Display name",
+    "email": "Email address",
+    "locale": "Interface language",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "changePassword": "Change password",
+    "passwordChanged": "Password updated. Other device sessions were revoked.",
+    "currentDevice": "Current session",
+    "revoke": "Revoke",
+    "revokeAll": "Sign out all devices",
+    "noSessions": "No active sessions found."
+  },
+  "users": {
+    "title": "User management",
+    "newUser": "New user",
+    "role": "Role",
+    "status": "Status",
+    "provisioning": "Origin",
+    "permissions": "Granular permissions",
+    "restrictions": "Content restrictions",
+    "deleteTitle": "Delete user {username}",
+    "deleteImpact": "Impact preview: {sessions} session(s), {keys} API key(s), {restrictions} restriction(s).",
+    "strategyPurge": "Purge associated data",
+    "strategyReassign": "Reassign data to another account",
+    "reassignTarget": "Target account",
+    "addRestriction": "Add rule",
+    "savePermissions": "Save permissions",
+    "saveRestrictions": "Save restrictions",
+    "locked": "Locked"
+  },
+  "admin": {
+    "title": "System administration",
+    "searchSettings": "Filter all settings by key, category, or description…",
+    "tabs": {
+      "settings": "Settings",
+      "oidc": "OIDC / SSO",
+      "apiKeys": "API Keys",
+      "backups": "Backups",
+      "logs": "Live Logs",
+      "health": "Health & DB",
+      "audit": "Audit Log"
+    },
+    "oidc": {
+      "testButton": "Test OIDC Discovery",
+      "testSuccess": "Discovery succeeded ({count} JWKS key(s) found)",
+      "testFailed": "OIDC Discovery failed",
+      "groupMappings": "OIDC Group Mappings",
+      "addMapping": "Add mapping",
+      "emergencyOverride": "Emergency switch YOLK_FORCE_DISABLE_OIDC is active: OIDC is temporarily bypassed."
+    },
+    "apiKeys": {
+      "create": "Generate API key",
+      "name": "Key name",
+      "description": "Description",
+      "secretOnce": "Copy this secret now — it will never be shown again.",
+      "empty": "No API keys created yet."
+    },
+    "backups": {
+      "create": "Create backup",
+      "labelPlaceholder": "Label (e.g. pre-upgrade)",
+      "stageRestore": "Stage cold restore",
+      "confirmRestore": "This stages a cold restore (yolk.db.restore-pending) for the next restart. Continue?",
+      "restoreStaged": "Restore staged: restart the container to complete it.",
+      "empty": "No backups available."
+    },
+    "logs": {
+      "level": "Application log level",
+      "liveStream": "WebSocket live stream",
+      "filterPlaceholder": "Filter logs…",
+      "empty": "No log entries match this filter."
+    },
+    "health": {
+      "runDbCheck": "Run SQLite integrity check",
+      "integrityOk": "B-Tree integrity OK",
+      "integrityFail": "Integrity issue detected",
+      "fkOk": "Foreign keys clean",
+      "fkFail": "{count} foreign key violation(s)"
+    },
+    "audit": {
+      "searchPlaceholder": "Full-text search (FTS5) across audit logs…",
+      "empty": "No audit events recorded."
+    }
+  }
+}

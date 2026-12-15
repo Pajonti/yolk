@@ -1,0 +1,187 @@
+{
+  "app": {
+    "name": "Yolk",
+    "tagline": "Bibliothèque unifiée auto-hébergée",
+    "commandPalette": "Recherche rapide",
+    "commandHint": "Rechercher une page ou action…",
+    "noResults": "Aucun résultat",
+    "audioSlotPlaceholder": "Lecteur audio persistant — prêt pour la Phase 3",
+    "wsConnected": "Temps réel connecté",
+    "wsDisconnected": "Temps réel hors ligne",
+    "sessionRevoked": "Votre session a été révoquée. Veuillez vous reconnecter."
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "account": "Mon compte",
+    "adminUsers": "Utilisateurs",
+    "adminSettings": "Administration",
+    "apiDocs": "API Scalar",
+    "logout": "Déconnexion"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "create": "Créer",
+    "refresh": "Actualiser",
+    "search": "Rechercher…",
+    "loading": "Chargement…",
+    "active": "Actif",
+    "inactive": "Inactif",
+    "yes": "Oui",
+    "no": "Non",
+    "close": "Fermer",
+    "copy": "Copier",
+    "copied": "Copié",
+    "download": "Télécharger",
+    "upload": "Importer",
+    "saved": "Modifications enregistrées"
+  },
+  "theme": {
+    "mode": "Apparence",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système",
+    "oled": "Noir pur OLED",
+    "accent": "Couleur d'accentuation",
+    "accents": {
+      "emerald": "Émeraude",
+      "blue": "Bleu",
+      "violet": "Violet",
+      "amber": "Ambre"
+    },
+    "font": "Police d'interface",
+    "fontDefault": "Système par défaut",
+    "fontAtkinson": "Atkinson Hyperlegible (accessibilité)"
+  },
+  "setup": {
+    "title": "Configurer votre instance Yolk",
+    "subtitle": "Créez le compte administrateur principal pour verrouiller et démarrer votre serveur.",
+    "username": "Nom d'utilisateur",
+    "displayName": "Nom affiché",
+    "email": "Adresse e-mail (optionnel)",
+    "password": "Mot de passe (8 caractères min.)",
+    "confirmPassword": "Confirmer le mot de passe",
+    "passwordMismatch": "Les mots de passe ne correspondent pas.",
+    "submit": "Créer le compte administrateur"
+  },
+  "login": {
+    "title": "Connexion à Yolk",
+    "subtitle": "Accédez à votre médiathèque et à vos outils.",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "rememberMe": "Rester connecté sur cet appareil (30 jours)",
+    "submit": "Se connecter",
+    "or": "ou",
+    "ssoOnlyNotice": "La connexion locale par mot de passe est désactivée par l'administrateur."
+  },
+  "dashboard": {
+    "welcome": "Bonjour, {name}",
+    "subtitle": "Socle opérationnel Phase 0 prêt pour le catalogue, l'acquisition et l'audio.",
+    "onboardingTitle": "Mise en route rapide",
+    "onboardingSteps": {
+      "rootCreated": "Compte administrateur créé et protégé par Argon2id",
+      "themeConfigured": "Personnaliser le thème, la langue et la police d'accessibilité",
+      "oidcOrUsers": "Configurer les utilisateurs, permissions ou le SSO OIDC",
+      "backupVerified": "Créer une première sauvegarde SQLite en ligne (VACUUM INTO)"
+    },
+    "healthSummary": "État du serveur",
+    "database": "Base SQLite WAL",
+    "binaries": "Outils CLI embarqués",
+    "storage": "Volumes montés",
+    "uptime": "Disponibilité",
+    "heap": "Mémoire JVM",
+    "websockets": "Connexions temps réel",
+    "restorePendingBanner": "Une restauration SQLite est programmée. Redémarrez Yolk pour l'appliquer."
+  },
+  "account": {
+    "title": "Mon compte & Préférences",
+    "profileSection": "Profil",
+    "appearanceSection": "Thème, langue et lisibilité",
+    "passwordSection": "Sécurité & Mot de passe",
+    "sessionsSection": "Appareils & Sessions actives",
+    "displayName": "Nom affiché",
+    "email": "Adresse e-mail",
+    "locale": "Langue de l'interface",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "changePassword": "Changer le mot de passe",
+    "passwordChanged": "Mot de passe mis à jour. Les autres sessions ont été révoquées.",
+    "currentDevice": "Session actuelle",
+    "revoke": "Révoquer",
+    "revokeAll": "Déconnecter tous les appareils",
+    "noSessions": "Aucune session active enregistrée."
+  },
+  "users": {
+    "title": "Gestion des utilisateurs",
+    "newUser": "Nouvel utilisateur",
+    "role": "Rôle",
+    "status": "Statut",
+    "provisioning": "Origine",
+    "permissions": "Permissions granulaires",
+    "restrictions": "Restrictions de contenu",
+    "deleteTitle": "Supprimer l'utilisateur {username}",
+    "deleteImpact": "Impact détecté : {sessions} session(s), {keys} clé(s) API, {restrictions} restriction(s).",
+    "strategyPurge": "Purger les données associées",
+    "strategyReassign": "Réassigner les données à un autre compte",
+    "reassignTarget": "Compte destinataire",
+    "addRestriction": "Ajouter une règle",
+    "savePermissions": "Enregistrer les permissions",
+    "saveRestrictions": "Enregistrer les restrictions",
+    "locked": "Verrouillé"
+  },
+  "admin": {
+    "title": "Administration système",
+    "searchSettings": "Filtrer tous les paramètres par nom, catégorie ou description…",
+    "tabs": {
+      "settings": "Paramètres",
+      "oidc": "OIDC / SSO",
+      "apiKeys": "Clés API",
+      "backups": "Sauvegardes",
+      "logs": "Logs temps réel",
+      "health": "Santé & DB",
+      "audit": "Journal d'audit"
+    },
+    "oidc": {
+      "testButton": "Tester la découverte OIDC",
+      "testSuccess": "Découverte réussie ({count} clé(s) JWKS détectées)",
+      "testFailed": "Échec de la découverte OIDC",
+      "groupMappings": "Correspondance des groupes OIDC",
+      "addMapping": "Ajouter une correspondance",
+      "emergencyOverride": "Coupe-circuit YOLK_FORCE_DISABLE_OIDC actif : OIDC est temporairement forcé hors ligne."
+    },
+    "apiKeys": {
+      "create": "Générer une clé API",
+      "name": "Nom de la clé",
+      "description": "Description",
+      "secretOnce": "Copiez cette clé maintenant : elle ne sera plus jamais affichée.",
+      "empty": "Aucune clé API créée."
+    },
+    "backups": {
+      "create": "Créer une sauvegarde",
+      "labelPlaceholder": "Étiquette (ex. avant-mise-a-jour)",
+      "stageRestore": "Programmer la restauration",
+      "confirmRestore": "Cette action programme une restauration à froid (yolk.db.restore-pending) au prochain redémarrage. Continuer ?",
+      "restoreStaged": "Restauration programmée : redémarrez le conteneur pour l'appliquer.",
+      "empty": "Aucune sauvegarde disponible."
+    },
+    "logs": {
+      "level": "Niveau applicatif",
+      "liveStream": "Flux WebSocket actif",
+      "filterPlaceholder": "Filtrer les logs…",
+      "empty": "Aucune entrée de log pour ce filtre."
+    },
+    "health": {
+      "runDbCheck": "Lancer la vérification d'intégrité SQLite",
+      "integrityOk": "Intégrité B-Tree OK",
+      "integrityFail": "Anomalie détectée",
+      "fkOk": "Clés étrangères intègres",
+      "fkFail": "{count} violation(s) de clé étrangère"
+    },
+    "audit": {
+      "searchPlaceholder": "Recherche plein texte (FTS5) dans le journal d'audit…",
+      "empty": "Aucun événement d'audit."
+    }
+  }
+}

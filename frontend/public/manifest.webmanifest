@@ -1,0 +1,17 @@
+{
+  "name": "Yolk",
+  "short_name": "Yolk",
+  "description": "Self-hosted library for ebooks, comics, audiobooks and podcasts",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121316",
+  "theme_color": "#047857",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
