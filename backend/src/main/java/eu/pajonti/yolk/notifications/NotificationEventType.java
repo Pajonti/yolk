@@ -1,0 +1,19 @@
+package eu.pajonti.yolk.notifications;
+
+public enum NotificationEventType {
+    GRABBED,
+    BOOK_IMPORTED,
+    BOOK_UPGRADED,
+    DOWNLOAD_FAILED,
+    BOOK_ANNOUNCED,
+    REQUEST_CREATED,
+    REQUEST_RESOLVED,
+    PODCAST_EPISODE_DOWNLOADED,
+    RSS_FEED_FAILED,
+    RSS_FEED_DISABLED,
+    BACKUP_COMPLETED,
+    BACKUP_FAILED,
+    SYSTEM_HEALTH_ALERT,
+    SECURITY_ALERT,
+    TEST
+}
