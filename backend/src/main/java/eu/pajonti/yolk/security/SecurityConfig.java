@@ -113,6 +113,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
+                .headers(headers -> headers.frameOptions(frame -> frame.disable()))
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .logout(AbstractHttpConfigurer::disable)
@@ -125,6 +126,9 @@ public class SecurityConfig {
                                 "/api/v1/auth/oidc/backchannel-logout",
                                 "/api/v1/public-settings", "/api/docs", "/api/openapi.json", "/scalar.html").permitAll()
                         .requestMatchers("/", "/setup", "/login", "/account/**", "/admin/**",
+                                "/catalog", "/libraries/**", "/works/**", "/series/**", "/authors/**",
+                                "/shelves/**", "/magic-shelves/**", "/unshelved", "/drop", "/notebook",
+                                "/read/**", "/pdf-reader-frame", "/pdf-reader-frame/**",
                                 "/index.html", "/assets/**", "/theme-bootstrap.js", "/manifest.webmanifest",
                                 "/favicon.ico", "/favicon.svg", "/ws").permitAll()
                         .requestMatchers("/api/**").authenticated()
@@ -150,18 +154,25 @@ public class SecurityConfig {
             resp.setHeader("X-Content-Type-Options", "nosniff");
             resp.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
             String path = relativePath(req);
-            if (!path.startsWith("/pdf-reader-frame")) {
+            if (path.startsWith("/pdf-reader-frame")) {
+                // ADR-06: Isolated COOP/COEP context strictly for @embedpdf/pdfium WASM
+                resp.setHeader("Cross-Origin-Opener-Policy", "same-origin");
+                resp.setHeader("Cross-Origin-Embedder-Policy", "credentialless");
+                resp.setHeader("X-Frame-Options", "SAMEORIGIN");
+                resp.setHeader("Content-Security-Policy",
+                        "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'");
+            } else {
                 resp.setHeader("X-Frame-Options", "DENY");
+                if (path.startsWith("/api/docs") || path.equals("/scalar.html")) {
+                    resp.setHeader("Content-Security-Policy",
+                            "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: https:; font-src 'self' data: https://cdn.jsdelivr.net;");
+                } else {
+                    resp.setHeader("Content-Security-Policy",
+                            "default-src 'self'; img-src 'self' data: blob:; font-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' blob:; worker-src 'self' blob:; frame-src 'self' blob:; connect-src 'self' blob: ws: wss:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+                }
             }
             if (req.isSecure()) {
                 resp.setHeader("Strict-Transport-Security", "max-age=63072000; includeSubDomains");
-            }
-            if (path.startsWith("/api/docs") || path.equals("/scalar.html")) {
-                resp.setHeader("Content-Security-Policy",
-                        "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: https:; font-src 'self' data: https://cdn.jsdelivr.net;");
-            } else {
-                resp.setHeader("Content-Security-Policy",
-                        "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ws: wss:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
             }
             chain.doFilter(req, resp);
         }
