@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
-    "generate:api": "openapi-typescript ../backend/target/openapi/yolk-openapi.json -o src/api/schema.d.ts"
+    "generate:api": "openapi-typescript ../backend/target/openapi/yolk-openapi.json -o src/api/schema.d.ts",
+    "check:api": "openapi-typescript ../backend/target/openapi/yolk-openapi.json -o src/api/schema.d.ts && git diff --exit-code src/api/schema.d.ts"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.1.0",
