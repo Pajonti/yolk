@@ -3,7 +3,7 @@
 > Ce document traduit la spécification fonctionnelle ([02-specifications-fonctionnelles.md](02-specifications-fonctionnelles.md)) en architecture logicielle et matérielle adaptée aux contraintes retenues pour **Yolk** :
 > - **Déploiement** : Image Docker unique (~780 Mo, Debian/Ubuntu glibc, Calibre CLI + FFmpeg + Kepubify + PDFium + libarchive embarqués, zéro BDD externe)
 > - **Backend / BFF** : **Java 25** + **Spring Boot 4** + **Maven** (packages métier clairs, **sans Spring Modulith** / Virtual Threads / ShenandoahGC)
-> - **Frontend** : **Vue.js 3** (TypeScript, `pnpm`/Vite, SPA servie par le BFF, mode léger e-ink)
+> - **Frontend** : **Vue.js 3** (TypeScript, `npm`/Vite, SPA servie par le BFF, mode léger e-ink)
 > - **Base de données** : **SQLite embarqué** (fichier unique `/config/yolk.db`, mode WAL, double pool HikariCP, **Flyway + jOOQ OSS**, FTS5)
 > - **Licence** : **Apache-2.0 / MIT clean-room** (zéro dépendance copyleft liée, outils externes isolés en CLI)
 
@@ -90,8 +90,8 @@ flowchart TB
 
 ### Principes Structurants & Organisation Monorepo (ADR-13)
 1. **Monorepo propre à 2 dossiers racines (sans Spring Modulith)** :
-   - `backend/` : projet **Maven** Java 25 / Spring Boot 4 structuré en packages métier lisibles (`catalog`, `ingestion`, `metadata`, `readers`, `audio`, `podcasts`, `acquisition`, `protocols`, `security`, `ops`, `shared`), avec `flyway-maven-plugin` + `jooq-codegen-maven` en phase `generate-sources`, et un profil optionnel `-Pbundle-frontend` (`frontend-maven-plugin`) pour empaqueter hors Docker.
-   - `frontend/` : projet **`pnpm` + Vite + Vue 3 + TypeScript** (HMR local sur `:5173` proxifié vers `:8080`, types API générés depuis OpenAPI via `openapi-typescript`).
+   - `backend/` : projet **Maven** (`groupId: eu.pajonti.yolk`) Java 25 / Spring Boot 4 structuré en packages métier lisibles (`catalog`, `ingestion`, `metadata`, `readers`, `audio`, `podcasts`, `acquisition`, `protocols`, `security`, `ops`, `shared`), avec `flyway-maven-plugin` + `jooq-codegen-maven` en phase `generate-sources`, et un profil optionnel `-Pbundle-frontend` (`frontend-maven-plugin`) pour empaqueter hors Docker.
+   - `frontend/` : projet **`npm` + Vite + Vue 3 + TypeScript** (HMR local sur `:5173` proxifié vers `:8080`, types API générés depuis OpenAPI via `openapi-typescript`).
    - `Dockerfile` multi-stage à la racine empaquetant le build `frontend/dist/` dans `classpath:/static/` du Fat JAR Maven.
 2. **Séparation stricte `/config` (local) vs `/libraries` (local ou NAS)** : la base SQLite `/config/yolk.db` **doit toujours résider sur un système de fichiers local** (pour garantir le verrouillage POSIX WAL sans corruption), tandis que `/libraries`, `/ingest` et `/downloads` peuvent être montés en NFS/SMB (mode `YOLK_STORAGE_MODE=NETWORK` activant automatiquement le polling + webhook watcher).
 3. **Zero-Copy & Flux Réactifs** :
@@ -319,7 +319,7 @@ erDiagram
 ## 5. Stratégie de Packaging Docker Unique (Validée — ADR-01 & ADR-11)
 
 ### Topologie Multi-Stage du `Dockerfile` Unique (~780 Mo)
-1. **Stage 1 (`frontend-build`)** : `node:24-slim` + `pnpm` → compile l'application Vue 3 (`frontend/dist/`) + assets Foliate / `@embedpdf/pdfium`.
+1. **Stage 1 (`frontend-build`)** : `node:24-slim` + `npm` → compile l'application Vue 3 (`frontend/dist/`) + assets Foliate / `@embedpdf/pdfium`.
 2. **Stage 2 (`backend-build`)** : `maven:3.9-eclipse-temurin-25` → copie `frontend/dist/` dans `backend/src/main/resources/static/`, exécute `flyway` + `jooq-codegen` + audit licences + `mvn package` produisant le Fat JAR Spring Boot.
 3. **Stage 3 (`runtime`)** : `eclipse-temurin:25-jre-noble` (Debian/Ubuntu **glibc** requis par Calibre CLI & `pdfium4j`) :
    - Embarque systématiquement :

@@ -1,0 +1,42 @@
+# Build outputs
+backend/target/
+frontend/dist/
+frontend/node_modules/
+frontend/coverage/
+frontend/.vite/
+backend/src/main/resources/static/assets/
+backend/src/main/resources/static/index.html
+backend/src/main/resources/static/manifest.webmanifest
+backend/src/main/resources/static/theme-bootstrap.js
+
+# Local SQLite databases & runtime config
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.restore-pending
+*.pre-migration.bak
+/config/
+/libraries/
+/ingest/
+/downloads/
+
+# Secrets & environment overrides
+.env
+.env.local
+.env.*.local
+.secret.key
+
+# Logs
+*.log
+logs/
+
+# IDEs & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
