@@ -20,6 +20,7 @@ backend/src/main/resources/static/theme-bootstrap.js
 *.restore-pending
 *.pre-migration.bak
 /config/
+/data/
 /libraries/
 /ingest/
 /downloads/
