@@ -258,3 +258,429 @@ export interface AuditQueryResult {
   items: AuditLogEntry[];
   total: number;
 }
+
+// ============================================================================
+// Phase 1: Libraries, Catalog, Drop, Metadata, Shelves, Readers & Notebook
+// ============================================================================
+
+export type ReadStatus =
+  | 'UNSET'
+  | 'UNREAD'
+  | 'READING'
+  | 'RE_READING'
+  | 'READ'
+  | 'PARTIALLY_READ'
+  | 'PAUSED'
+  | 'WONT_READ'
+  | 'ABANDONED';
+
+export const ALL_READ_STATUSES: ReadStatus[] = [
+  'UNSET',
+  'UNREAD',
+  'READING',
+  'RE_READING',
+  'READ',
+  'PARTIALLY_READ',
+  'PAUSED',
+  'WONT_READ',
+  'ABANDONED',
+];
+
+export interface LibraryRootView {
+  id: string;
+  path: string;
+  mediaSlot: string;
+  isDefault: boolean;
+}
+
+export interface LibraryView {
+  id: string;
+  name: string;
+  mediaType: string;
+  organizationMode: string;
+  storagePolicy: string;
+  icon: string;
+  coverAspectRatio: string;
+  displayOrder: number;
+  watchEnabled: boolean;
+  autoScanCron: string | null;
+  fileNamingPattern: string | null;
+  allowedFormats: string[];
+  formatPriority: string[];
+  metadataPrecedence: string[];
+  lastScanAt: string | null;
+  workCount: number;
+  roots: LibraryRootView[];
+  assignedUserIds: string[];
+}
+
+export interface DirectoryEntry {
+  name: string;
+  path: string;
+  directory: boolean;
+  readable: boolean;
+}
+
+export interface WorkCardView {
+  id: string;
+  libraryId: string;
+  mediaMode: string;
+  isPhysical: boolean;
+  title: string;
+  sortTitle: string;
+  subtitle: string | null;
+  authors: string[];
+  seriesId: string | null;
+  seriesName: string | null;
+  seriesPosition: string | null;
+  publishedYear: number | null;
+  language: string | null;
+  pageCount: number | null;
+  primaryFormat: string | null;
+  primaryFileId: string | null;
+  bookCoverHash: string | null;
+  audioCoverHash: string | null;
+  readStatus: ReadStatus;
+  progressPercent: number;
+  personalRating: number | null;
+  isMissing: boolean;
+  addedAt: string;
+}
+
+export interface CursorPage<T> {
+  items: T[];
+  nextCursor: string | null;
+  hasMore: boolean;
+  totalCount: number;
+}
+
+export interface MediaFileView {
+  id: string;
+  slot: string;
+  role: string;
+  folderBased: boolean;
+  fileType: string;
+  extension: string;
+  fixedLayout: boolean;
+  fileName: string;
+  sizeBytes: number;
+  durationSeconds: number | null;
+  chapterCount: number;
+  missing: boolean;
+}
+
+export interface EditionView {
+  id: string;
+  provider: string;
+  title: string | null;
+  isbn10: string | null;
+  isbn13: string | null;
+  asin: string | null;
+  publisher: string | null;
+  publishDate: string | null;
+  pageCount: number | null;
+  language: string | null;
+  format: string | null;
+  narrator: string | null;
+  durationSeconds: number | null;
+  primary: boolean;
+}
+
+export interface ContributorLinkView {
+  id: string;
+  name: string;
+  kind: string;
+  role: string;
+}
+
+export interface SeriesLinkView {
+  id: string;
+  title: string;
+  positionStr: string | null;
+  positionNum: number | null;
+}
+
+export interface IdentifierView {
+  providerType: string;
+  externalId: string;
+  rating: number | null;
+  reviewCount: number | null;
+}
+
+export interface ComicMetadataView {
+  issueNumber: string | null;
+  volumeName: string | null;
+  volumeNumber: number | null;
+  storyArc: string | null;
+  storyArcNumber: string | null;
+  imprint: string | null;
+  comicFormat: string | null;
+  blackAndWhite: boolean;
+  manga: boolean;
+  readingDirection: string | null;
+  webLink: string | null;
+  notes: string | null;
+}
+
+export interface WorkDetailView {
+  card: WorkCardView;
+  description: string | null;
+  publisher: string | null;
+  publishedDate: string | null;
+  ageRating: number | null;
+  contentRating: string | null;
+  explicit: boolean;
+  abridged: boolean;
+  durationSeconds: number | null;
+  metadataMatchScore: number;
+  lockedFields: string[];
+  editions: EditionView[];
+  files: MediaFileView[];
+  identifiers: IdentifierView[];
+  contributors: ContributorLinkView[];
+  series: SeriesLinkView[];
+  categories: string[];
+  tags: string[];
+  moods: string[];
+  comicCharacters: string[];
+  comicTeams: string[];
+  comicLocations: string[];
+  comicMetadata: ComicMetadataView | null;
+  shelfIds: string[];
+  notebookCount: number;
+}
+
+export interface FacetBucket {
+  value: string;
+  count: number;
+}
+
+export interface CatalogFacets {
+  languages: FacetBucket[];
+  formats: FacetBucket[];
+  mediaModes: FacetBucket[];
+  readStatuses: FacetBucket[];
+  categories: FacetBucket[];
+  tags: FacetBucket[];
+  missingCounts: Record<string, number>;
+}
+
+export interface SeriesSummaryView {
+  id: string;
+  title: string;
+  bookCount: number;
+  sampleWorkIds: string[];
+}
+
+export interface ContributorSummaryView {
+  id: string;
+  name: string;
+  sortName: string;
+  kind: string;
+  bookCount: number;
+}
+
+export interface ShelfView {
+  id: string;
+  userId: string;
+  name: string;
+  description: string | null;
+  icon: string;
+  isPublic: boolean;
+  koboSync: boolean;
+  opdsExposed: boolean;
+  bookCount: number;
+  createdAt: string;
+}
+
+export interface MagicShelfView {
+  id: string;
+  userId: string | null;
+  name: string;
+  description: string | null;
+  icon: string;
+  isPublic: boolean;
+  isSystem: boolean;
+  templateKey: string | null;
+  filterJson: string;
+  koboSync: boolean;
+  opdsExposed: boolean;
+  bookCount: number;
+}
+
+export interface MagicShelfRuleLeaf {
+  field: string;
+  operator: string;
+  value: string | number | boolean | string[];
+}
+
+export interface MagicShelfRuleGroup {
+  op: 'AND' | 'OR';
+  rules: Array<MagicShelfRuleLeaf | MagicShelfRuleGroup>;
+}
+
+export interface DashboardRail {
+  id: string;
+  titleKey: string;
+  items: WorkCardView[];
+}
+
+export interface DashboardResponse {
+  layout: string[];
+  totalWorks: number;
+  rails: DashboardRail[];
+}
+
+export interface DropFileView {
+  id: string;
+  filePath: string;
+  fileName: string;
+  extension: string;
+  detectedFormat: string;
+  sizeBytes: number;
+  status: string;
+  targetUserId: string | null;
+  targetLibraryId: string | null;
+  originalMetaJson: string;
+  fetchedMetaJson: string | null;
+  finalWorkId: string | null;
+  errorMessage: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MetadataCandidate {
+  provider: string;
+  externalId: string;
+  confidence: number;
+  title: string | null;
+  subtitle: string | null;
+  description: string | null;
+  authors: string[];
+  narrators: string[];
+  publisher: string | null;
+  publishedDate: string | null;
+  publishedYear: number | null;
+  language: string | null;
+  pageCount: number | null;
+  seriesName: string | null;
+  seriesPosition: string | null;
+  isbn10: string | null;
+  isbn13: string | null;
+  asin: string | null;
+  categories: string[];
+  tags: string[];
+  moods: string[];
+  coverUrl: string | null;
+}
+
+export interface CustomProviderView {
+  id: string;
+  name: string;
+  mediaType: string;
+  baseUrl: string;
+  hasAuthHeader: boolean;
+  enabled: boolean;
+  priority: number;
+  createdAt: string;
+}
+
+export interface FileProgressView {
+  mediaFileId: string;
+  positionData: string | null;
+  positionHref: string | null;
+  progressPercent: number;
+  currentTimeSeconds: number | null;
+  durationSeconds: number | null;
+  trackIndex: number | null;
+  source: string;
+  deviceName: string | null;
+  updatedAt: string;
+}
+
+export interface WorkProgressView {
+  workId: string;
+  readStatus: ReadStatus;
+  isArchived: boolean;
+  hideFromContinue: boolean;
+  personalRating: number | null;
+  progressPercent: number;
+  dateStarted: string | null;
+  dateFinished: string | null;
+  timesStarted: number;
+  lastReadAt: string | null;
+  files: FileProgressView[];
+}
+
+export interface NotebookEntryView {
+  id: string;
+  workId: string;
+  workTitle: string;
+  workAuthors: string;
+  mediaFileId: string | null;
+  entryType: 'HIGHLIGHT' | 'NOTE' | 'BOOKMARK' | 'PDF_ANNOTATION';
+  anchorType: 'CFI' | 'PAGE' | 'AUDIO_MS' | 'PDF_JSON';
+  anchorValue: string;
+  trackIndex: number | null;
+  selectedText: string | null;
+  noteContent: string | null;
+  title: string | null;
+  style: string;
+  color: string;
+  chapterTitle: string | null;
+  priority: number;
+  version: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CustomFontView {
+  id: string;
+  familyName: string;
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  createdAt: string;
+}
+
+export interface ComicPageInfo {
+  index: number;
+  name: string;
+  width: number;
+  height: number;
+  panoramic: boolean;
+  mimeType: string;
+}
+
+export interface SeriesNeighbor {
+  workId: string;
+  fileId: string | null;
+  positionStr: string | null;
+}
+
+export interface ComicManifestResponse {
+  fileId: string;
+  workId: string;
+  title: string;
+  pageCount: number;
+  manga: boolean;
+  readingDirection: string;
+  pages: ComicPageInfo[];
+  comicInfo: Record<string, unknown>;
+  prevVolume: SeriesNeighbor | null;
+  nextVolume: SeriesNeighbor | null;
+}
+
+export interface EpubInfoResponse {
+  fileId: string;
+  workId: string;
+  fileName: string;
+  fileType: string;
+  opfPath: string | null;
+  opfDir: string;
+  fixedLayout: boolean;
+  pageProgressionDirection: string;
+  manifest: Array<{ id: string; href: string; mediaType: string; properties: string }>;
+  spine: string[];
+  entries: string[];
+}
