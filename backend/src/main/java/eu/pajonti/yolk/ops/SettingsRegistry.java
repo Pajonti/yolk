@@ -90,6 +90,14 @@ public class SettingsRegistry {
                 Set.of("SAFE_COPY_ON_WRITE", "READ_ONLY", "IN_PLACE"), null, null);
         register("storage.network_polling_seconds", "STORAGE", SettingType.INTEGER, "5", "Polling interval in seconds when YOLK_STORAGE_MODE=NETWORK", false, Set.of(), 2, 300);
 
+        register("drop.mode", "DROP", SettingType.ENUM, "REVIEW", "Yolk Drop ingest mode (REVIEW interactive queue vs AUTO_INGEST direct)", false,
+                Set.of("REVIEW", "AUTO_INGEST"), null, null);
+        register("drop.default_library_id", "DROP", SettingType.STRING, "", "Default target library ID for Yolk Drop auto-ingest and finalization", false, Set.of(), null, null);
+        register("drop.duplicate_policy", "DROP", SettingType.ENUM, "IGNORE", "How Yolk Drop handles duplicate files already in target library", false,
+                Set.of("IGNORE", "OVERWRITE", "NEW_RECORD"), null, null);
+        register("drop.auto_enrich", "DROP", SettingType.BOOLEAN, "false", "Automatically run online metadata lookup on newly dropped files", false, Set.of(), null, null);
+        register("drop.delete_source_after_ingest", "DROP", SettingType.BOOLEAN, "true", "Remove source file from /ingest after successful placement into library", false, Set.of(), null, null);
+
         register("acquisition.enabled", "ACQUISITION", SettingType.BOOLEAN, "true", "Enable *arr acquisition module (indexers, download clients, requests)", true, Set.of(), null, null);
         register("acquisition.auto_grab_enabled", "ACQUISITION", SettingType.BOOLEAN, "false", "Allow automated grabs from monitored authors and series", false, Set.of(), null, null);
         register("requests.max_pending_per_user", "ACQUISITION", SettingType.INTEGER, "25", "Maximum pending requests per requester user", false, Set.of(), 1, 500);
