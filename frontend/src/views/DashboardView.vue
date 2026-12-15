@@ -135,7 +135,7 @@ function formatUptime(sec: number): string {
     <section v-if="auth.isAdmin" class="space-y-4">
       <div class="flex items-center justify-between">
         <h2 class="text-base font-semibold">{{ t('dashboard.healthSummary') }}</h2>
-        <YBadge v-if="health" :tone="health.status === 'UP' ? 'success' : 'warning'">
+        <YBadge v-if="health" :tone="health.status === 'OK' || health.status === 'UP' ? 'success' : 'warning'">
           {{ health.status }}
         </YBadge>
       </div>

@@ -1,0 +1,60 @@
+stages:
+  - test
+  - contract
+  - build
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/.npm"
+
+backend:verify:
+  stage: test
+  image: maven:3.9-eclipse-temurin-25
+  cache:
+    key: maven-deps
+    paths:
+      - .m2/repository
+  script:
+    - mvn -f backend/pom.xml -B verify
+  artifacts:
+    when: always
+    paths:
+      - backend/target/openapi/yolk-openapi.json
+      - backend/target/generated-sources/license/THIRD-PARTY.txt
+      - backend/target/surefire-reports/
+    reports:
+      junit: backend/target/surefire-reports/TEST-*.xml
+
+frontend:verify:
+  stage: contract
+  image: node:24-slim
+  needs:
+    - job: backend:verify
+      artifacts: true
+  cache:
+    key: npm-deps
+    paths:
+      - .npm
+  script:
+    - cd frontend
+    - npm ci
+    - npm run check:api
+    - npm run typecheck
+    - npm run test
+    - npm run build
+  artifacts:
+    paths:
+      - frontend/dist/
+
+docker:build:
+  stage: build
+  image: docker:27
+  services:
+    - docker:27-dind
+  needs:
+    - backend:verify
+    - frontend:verify
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_TAG'
+  script:
+    - docker build -t "$CI_REGISTRY_IMAGE:${CI_COMMIT_SHORT_SHA}" .
