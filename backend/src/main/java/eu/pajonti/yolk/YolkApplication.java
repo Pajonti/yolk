@@ -2,6 +2,7 @@ package eu.pajonti.yolk;
 
 import eu.pajonti.yolk.config.PendingRestoreInitializer;
 import eu.pajonti.yolk.config.YolkProperties;
+import eu.pajonti.yolk.ops.YolkCliRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -22,6 +23,11 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 public class YolkApplication {
 
     public static void main(String[] args) {
+        Integer cliExit = YolkCliRunner.tryHandleCli(args);
+        if (cliExit != null) {
+            System.exit(cliExit);
+            return;
+        }
         SpringApplication app = new SpringApplication(YolkApplication.class);
         app.addInitializers(new PendingRestoreInitializer());
         app.run(args);

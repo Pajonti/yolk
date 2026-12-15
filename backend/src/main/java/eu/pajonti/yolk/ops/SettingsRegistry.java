@@ -1,0 +1,282 @@
+package eu.pajonti.yolk.ops;
+
+import eu.pajonti.yolk.jooq.tables.Settings;
+import eu.pajonti.yolk.security.SecretCryptoService;
+import org.jooq.DSLContext;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Centralized typed settings registry (Bindery pattern):
+ * single source of truth for keys, categories, defaults, bounds validation, public visibility and write-only AES-GCM secrets.
+ */
+@Service
+public class SettingsRegistry {
+
+    public enum SettingType {
+        STRING, BOOLEAN, INTEGER, ENUM, SECRET
+    }
+
+    public record SettingDefinition(
+            String key,
+            String category,
+            SettingType type,
+            String defaultValue,
+            String description,
+            boolean publicVisible,
+            Set<String> allowedValues,
+            Integer minValue,
+            Integer maxValue
+    ) {}
+
+    public record SettingItemView(
+            String key,
+            String category,
+            SettingType type,
+            String value,
+            String defaultValue,
+            String description,
+            boolean secret,
+            boolean hasValue,
+            boolean publicVisible,
+            Set<String> allowedValues,
+            Integer minValue,
+            Integer maxValue
+    ) {}
+
+    private static final String SECRET_MASK = "••••••••";
+
+    private final Map<String, SettingDefinition> definitions = new LinkedHashMap<>();
+    private final DSLContext writeDsl;
+    private final DSLContext readDsl;
+    private final SecretCryptoService crypto;
+
+    public SettingsRegistry(
+            @Qualifier("writeDsl") DSLContext writeDsl,
+            @Qualifier("readDsl") DSLContext readDsl,
+            SecretCryptoService crypto
+    ) {
+        this.writeDsl = writeDsl;
+        this.readDsl = readDsl;
+        this.crypto = crypto;
+        registerAll();
+    }
+
+    private void registerAll() {
+        register("instance.name", "GENERAL", SettingType.STRING, "Yolk", "Display name shown in UI header and browser title", true, Set.of(), null, null);
+        register("instance.default_locale", "GENERAL", SettingType.ENUM, "fr", "Default interface language", true, Set.of("fr", "en"), null, null);
+        register("instance.guest_enabled", "GENERAL", SettingType.BOOLEAN, "false", "Enable read-only anonymous guest browsing", true, Set.of(), null, null);
+
+        register("oidc.enabled", "AUTH_OIDC", SettingType.BOOLEAN, "false", "Enable OpenID Connect (OIDC) single sign-on", true, Set.of(), null, null);
+        register("oidc.sso_only", "AUTH_OIDC", SettingType.BOOLEAN, "false", "Disable local password login when OIDC is enabled (override with YOLK_FORCE_DISABLE_OIDC=true)", true, Set.of(), null, null);
+        register("oidc.button_label", "AUTH_OIDC", SettingType.STRING, "Se connecter avec SSO", "Label displayed on the OIDC login button", true, Set.of(), null, null);
+        register("oidc.issuer_url", "AUTH_OIDC", SettingType.STRING, "", "OIDC provider issuer URL (used for /.well-known/openid-configuration)", false, Set.of(), null, null);
+        register("oidc.client_id", "AUTH_OIDC", SettingType.STRING, "", "OIDC client identifier", false, Set.of(), null, null);
+        register("oidc.client_secret", "AUTH_OIDC", SettingType.SECRET, "", "OIDC client secret (stored encrypted AES-256-GCM, write-only)", false, Set.of(), null, null);
+        register("oidc.scopes", "AUTH_OIDC", SettingType.STRING, "openid profile email groups", "Space-separated OIDC scopes", false, Set.of(), null, null);
+        register("oidc.auto_provision", "AUTH_OIDC", SettingType.BOOLEAN, "true", "Automatically create local accounts on first OIDC login", false, Set.of(), null, null);
+        register("oidc.admin_group", "AUTH_OIDC", SettingType.STRING, "", "OIDC group name granting ADMIN privileges", false, Set.of(), null, null);
+        register("oidc.group_claim", "AUTH_OIDC", SettingType.STRING, "groups", "JWT claim containing OIDC group memberships", false, Set.of(), null, null);
+
+        register("storage.default_policy", "STORAGE", SettingType.ENUM, "SAFE_COPY_ON_WRITE", "Default file write policy protecting BitTorrent hardlinks (ADR-03)", false,
+                Set.of("SAFE_COPY_ON_WRITE", "READ_ONLY", "IN_PLACE"), null, null);
+        register("storage.network_polling_seconds", "STORAGE", SettingType.INTEGER, "5", "Polling interval in seconds when YOLK_STORAGE_MODE=NETWORK", false, Set.of(), 2, 300);
+
+        register("acquisition.enabled", "ACQUISITION", SettingType.BOOLEAN, "true", "Enable *arr acquisition module (indexers, download clients, requests)", true, Set.of(), null, null);
+        register("acquisition.auto_grab_enabled", "ACQUISITION", SettingType.BOOLEAN, "false", "Allow automated grabs from monitored authors and series", false, Set.of(), null, null);
+        register("requests.max_pending_per_user", "ACQUISITION", SettingType.INTEGER, "25", "Maximum pending requests per requester user", false, Set.of(), 1, 500);
+        register("requests.auto_approve_default", "ACQUISITION", SettingType.BOOLEAN, "false", "Auto-approve user requests by default", false, Set.of(), null, null);
+
+        register("backup.enabled", "BACKUP", SettingType.BOOLEAN, "true", "Enable scheduled online SQLite VACUUM INTO backups", false, Set.of(), null, null);
+        register("backup.retention_count", "BACKUP", SettingType.INTEGER, "7", "Number of scheduled backup files retained before pruning", false, Set.of(), 1, 100);
+        register("backup.cron", "BACKUP", SettingType.STRING, "0 0 3 * * *", "6-field Spring cron expression for scheduled backups", false, Set.of(), null, null);
+
+        register("logs.retention_days", "OBSERVABILITY", SettingType.INTEGER, "14", "Days to retain persisted SQLite system logs", false, Set.of(), 1, 365);
+    }
+
+    private void register(String key, String category, SettingType type, String defaultValue, String description,
+                          boolean publicVisible, Set<String> allowedValues, Integer minValue, Integer maxValue) {
+        definitions.put(key, new SettingDefinition(key, category, type, defaultValue, description, publicVisible, allowedValues, minValue, maxValue));
+    }
+
+    public List<SettingItemView> listAll(String query) {
+        Map<String, String> stored = loadStoredMap();
+        String needle = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
+        return definitions.values().stream()
+                .filter(d -> needle.isEmpty()
+                        || d.key().toLowerCase(Locale.ROOT).contains(needle)
+                        || d.category().toLowerCase(Locale.ROOT).contains(needle)
+                        || d.description().toLowerCase(Locale.ROOT).contains(needle))
+                .map(d -> toView(d, stored.get(d.key())))
+                .toList();
+    }
+
+    public Map<String, Object> publicSettings() {
+        Map<String, String> stored = loadStoredMap();
+        Map<String, Object> result = new LinkedHashMap<>();
+        for (SettingDefinition def : definitions.values()) {
+            if (!def.publicVisible()) {
+                continue;
+            }
+            String raw = stored.getOrDefault(def.key(), def.defaultValue());
+            result.put(def.key(), parseTypedValue(def, raw));
+        }
+        return result;
+    }
+
+    public String getString(String key) {
+        SettingDefinition def = definitions.get(key);
+        if (def == null) {
+            throw new IllegalArgumentException("Unknown setting key: " + key);
+        }
+        String raw = readDsl.select(Settings.SETTINGS.VALUE)
+                .from(Settings.SETTINGS)
+                .where(Settings.SETTINGS.KEY.eq(key))
+                .fetchOneInto(String.class);
+        if (raw == null) {
+            return def.defaultValue();
+        }
+        return def.type() == SettingType.SECRET ? crypto.decrypt(raw) : raw;
+    }
+
+    public boolean getBoolean(String key) {
+        return Boolean.parseBoolean(getString(key));
+    }
+
+    public int getInt(String key) {
+        return Integer.parseInt(getString(key));
+    }
+
+    @Transactional
+    public List<SettingItemView> updateBatch(Map<String, String> updates, String updatedBy) {
+        if (updates == null || updates.isEmpty()) {
+            return listAll(null);
+        }
+        String now = Instant.now().toString();
+        for (Map.Entry<String, String> entry : updates.entrySet()) {
+            String key = entry.getKey();
+            SettingDefinition def = definitions.get(key);
+            if (def == null) {
+                throw new IllegalArgumentException("Unknown setting key: " + key);
+            }
+            String rawVal = entry.getValue() == null ? "" : entry.getValue().trim();
+            // Do not overwrite secret when client sends back the masked placeholder
+            if (def.type() == SettingType.SECRET && SECRET_MASK.equals(rawVal)) {
+                continue;
+            }
+            validateValue(def, rawVal);
+            String toPersist = (def.type() == SettingType.SECRET && !rawVal.isEmpty())
+                    ? crypto.encrypt(rawVal)
+                    : rawVal;
+
+            writeDsl.insertInto(Settings.SETTINGS)
+                    .set(Settings.SETTINGS.KEY, key)
+                    .set(Settings.SETTINGS.VALUE, toPersist)
+                    .set(Settings.SETTINGS.IS_SECRET, def.type() == SettingType.SECRET ? 1 : 0)
+                    .set(Settings.SETTINGS.UPDATED_AT, now)
+                    .set(Settings.SETTINGS.UPDATED_BY, updatedBy)
+                    .onConflict(Settings.SETTINGS.KEY)
+                    .doUpdate()
+                    .set(Settings.SETTINGS.VALUE, toPersist)
+                    .set(Settings.SETTINGS.IS_SECRET, def.type() == SettingType.SECRET ? 1 : 0)
+                    .set(Settings.SETTINGS.UPDATED_AT, now)
+                    .set(Settings.SETTINGS.UPDATED_BY, updatedBy)
+                    .execute();
+        }
+        Map<String, String> stored = writeDsl.selectFrom(Settings.SETTINGS)
+                .fetchMap(Settings.SETTINGS.KEY, Settings.SETTINGS.VALUE);
+        return definitions.values().stream()
+                .map(d -> toView(d, stored.get(d.key())))
+                .toList();
+    }
+
+    @Transactional
+    public void resetCategory(String category) {
+        List<String> keys = definitions.values().stream()
+                .filter(d -> category == null || category.isBlank() || d.category().equalsIgnoreCase(category.trim()))
+                .map(SettingDefinition::key)
+                .toList();
+        if (!keys.isEmpty()) {
+            writeDsl.deleteFrom(Settings.SETTINGS)
+                    .where(Settings.SETTINGS.KEY.in(keys))
+                    .execute();
+        }
+    }
+
+    private void validateValue(SettingDefinition def, String val) {
+        switch (def.type()) {
+            case BOOLEAN -> {
+                if (!val.equalsIgnoreCase("true") && !val.equalsIgnoreCase("false")) {
+                    throw new IllegalArgumentException("Setting " + def.key() + " must be 'true' or 'false'");
+                }
+            }
+            case INTEGER -> {
+                int parsed;
+                try {
+                    parsed = Integer.parseInt(val);
+                } catch (NumberFormatException e) {
+                    throw new IllegalArgumentException("Setting " + def.key() + " must be an integer");
+                }
+                if (def.minValue() != null && parsed < def.minValue()) {
+                    throw new IllegalArgumentException("Setting " + def.key() + " must be >= " + def.minValue());
+                }
+                if (def.maxValue() != null && parsed > def.maxValue()) {
+                    throw new IllegalArgumentException("Setting " + def.key() + " must be <= " + def.maxValue());
+                }
+            }
+            case ENUM -> {
+                if (!def.allowedValues().contains(val)) {
+                    throw new IllegalArgumentException("Setting " + def.key() + " must be one of " + def.allowedValues());
+                }
+            }
+            case STRING, SECRET -> {
+                if (val.length() > 4096) {
+                    throw new IllegalArgumentException("Setting " + def.key() + " exceeds maximum length");
+                }
+            }
+        }
+    }
+
+    private Map<String, String> loadStoredMap() {
+        return readDsl.selectFrom(Settings.SETTINGS)
+                .fetchMap(Settings.SETTINGS.KEY, Settings.SETTINGS.VALUE);
+    }
+
+    private SettingItemView toView(SettingDefinition def, String storedRaw) {
+        boolean isSecret = def.type() == SettingType.SECRET;
+        boolean hasValue = storedRaw != null && !storedRaw.isBlank();
+        String displayedValue = isSecret
+                ? (hasValue ? SECRET_MASK : "")
+                : (storedRaw != null ? storedRaw : def.defaultValue());
+        return new SettingItemView(
+                def.key(),
+                def.category(),
+                def.type(),
+                displayedValue,
+                isSecret ? "" : def.defaultValue(),
+                def.description(),
+                isSecret,
+                hasValue,
+                def.publicVisible(),
+                def.allowedValues(),
+                def.minValue(),
+                def.maxValue()
+        );
+    }
+
+    private Object parseTypedValue(SettingDefinition def, String raw) {
+        return switch (def.type()) {
+            case BOOLEAN -> Boolean.parseBoolean(raw);
+            case INTEGER -> Integer.parseInt(raw);
+            default -> raw;
+        };
+    }
+}

@@ -129,6 +129,7 @@
     </dependencies>
 
     <build>
+        <finalName>yolk</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -241,7 +242,6 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
                     <mainClass>eu.pajonti.yolk.YolkApplication</mainClass>
-                    <finalName>yolk</finalName>
                 </configuration>
             </plugin>
 
