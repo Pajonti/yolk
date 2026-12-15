@@ -98,6 +98,20 @@ public class SettingsRegistry {
         register("drop.auto_enrich", "DROP", SettingType.BOOLEAN, "false", "Automatically run online metadata lookup on newly dropped files", false, Set.of(), null, null);
         register("drop.delete_source_after_ingest", "DROP", SettingType.BOOLEAN, "true", "Remove source file from /ingest after successful placement into library", false, Set.of(), null, null);
 
+        register("metadata.enabled_providers", "METADATA", SettingType.STRING, "openlibrary,google,hardcover,bnf,dnb,audible,audnexus,comicvine",
+                "Comma-separated list of enabled built-in metadata providers", false, Set.of(), null, null);
+        register("metadata.apply_mode", "METADATA", SettingType.ENUM, "SMART", "Default metadata merge mode when applying provider matches", false,
+                Set.of("REPLACE_MISSING", "REPLACE_ALL", "REPLACE_WHEN_PROVIDED", "SMART"), null, null);
+        register("metadata.smart_confidence_threshold", "METADATA", SettingType.STRING, "0.85", "Minimum confidence score for SMART metadata overwrite", false, Set.of(), null, null);
+        register("metadata.priority_matrix_json", "METADATA", SettingType.STRING,
+                "{\"title\":[\"hardcover\",\"bnf\",\"openlibrary\",\"google\"],\"description\":[\"hardcover\",\"google\",\"bnf\",\"openlibrary\"],\"series\":[\"hardcover\",\"audible\",\"openlibrary\",\"bnf\"],\"cover\":[\"hardcover\",\"audible\",\"openlibrary\",\"google\"],\"authors\":[\"bnf\",\"hardcover\",\"openlibrary\",\"google\"]}",
+                "JSON field-by-field provider priority matrix (p1->p4)", false, Set.of(), null, null);
+        register("metadata.google_api_key", "METADATA", SettingType.SECRET, "", "Optional Google Books API key (encrypted AES-256-GCM)", false, Set.of(), null, null);
+        register("metadata.hardcover_api_token", "METADATA", SettingType.SECRET, "", "Optional Hardcover.app GraphQL API token (encrypted AES-256-GCM)", false, Set.of(), null, null);
+        register("metadata.comicvine_api_key", "METADATA", SettingType.SECRET, "", "Optional ComicVine API key (encrypted AES-256-GCM)", false, Set.of(), null, null);
+        register("metadata.audible_region", "METADATA", SettingType.ENUM, "fr", "Default Audible catalog region", false,
+                Set.of("com", "fr", "co.uk", "de", "ca", "com.au", "it", "es", "co.jp", "in"), null, null);
+
         register("acquisition.enabled", "ACQUISITION", SettingType.BOOLEAN, "true", "Enable *arr acquisition module (indexers, download clients, requests)", true, Set.of(), null, null);
         register("acquisition.auto_grab_enabled", "ACQUISITION", SettingType.BOOLEAN, "false", "Allow automated grabs from monitored authors and series", false, Set.of(), null, null);
         register("requests.max_pending_per_user", "ACQUISITION", SettingType.INTEGER, "25", "Maximum pending requests per requester user", false, Set.of(), 1, 500);
