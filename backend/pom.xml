@@ -240,6 +240,16 @@
                             <name>org.jooq.meta.sqlite.SQLiteDatabase</name>
                             <includes>.*</includes>
                             <excludes>flyway_schema_history|sqlite_sequence|.*_fts|.*_fts_.*</excludes>
+                            <forcedTypes>
+                                <forcedType>
+                                    <name>BIGINT</name>
+                                    <includeExpression>(?i).*(_bytes|_ms|^inode)$</includeExpression>
+                                </forcedType>
+                                <forcedType>
+                                    <name>DOUBLE</name>
+                                    <includeTypes>(?i)REAL</includeTypes>
+                                </forcedType>
+                            </forcedTypes>
                         </database>
                         <generate>
                             <records>true</records>
