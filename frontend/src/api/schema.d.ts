@@ -164,6 +164,147 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/acquisition/works/{workId}/monitoring": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Toggle work monitored/excluded flags */
+        put: operations["updateWorkMonitoring"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/series/{seriesId}/monitoring": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Configure series monitoring (UPCOMING/ALL) */
+        put: operations["updateSeriesMonitoring"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/profiles/quality/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update quality profile */
+        put: operations["updateQuality"];
+        post?: never;
+        /** Delete quality profile */
+        delete: operations["deleteQuality"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/profiles/metadata/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update metadata profile */
+        put: operations["updateMetadata"];
+        post?: never;
+        /** Delete metadata profile */
+        delete: operations["deleteMetadata"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/profiles/delay/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update delay profile */
+        put: operations["updateDelay"];
+        post?: never;
+        /** Delete delay profile */
+        delete: operations["deleteDelay"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/indexers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update a Newznab/Torznab indexer */
+        put: operations["updateIndexer"];
+        post?: never;
+        /** Delete an indexer */
+        delete: operations["deleteIndexer"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/clients/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update download client */
+        put: operations["update"];
+        post?: never;
+        /** Delete download client */
+        delete: operations["delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/authors/{contributorId}/monitoring": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Configure author monitoring (all/future/latest/none/series) */
+        put: operations["updateAuthorMonitoring"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/works/{workId}/metadata/apply": {
         parameters: {
             query?: never;
@@ -516,6 +657,106 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List user's own requests (or all requests for moderators) */
+        get: operations["list_1"];
+        put?: never;
+        /** Create a book or author request (supports auto-approve, UTC daily quota, format widening & forUser) */
+        post: operations["create_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/requests/{id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decline a pending request */
+        post: operations["decline"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/requests/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve a pending request */
+        post: operations["approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/deliveries/{id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["retryDelivery"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/channels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listChannels"];
+        put?: never;
+        post: operations["createChannel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/channels/{id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["testChannel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notebook": {
         parameters: {
             query?: never;
@@ -523,9 +764,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_1"];
+        get: operations["list_2"];
         put?: never;
-        post: operations["create_1"];
+        post: operations["create_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -587,9 +828,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_2"];
+        get: operations["list_3"];
         put?: never;
-        post: operations["create_2"];
+        post: operations["create_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -827,9 +1068,442 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_3"];
+        get: operations["list_4"];
         put?: never;
-        post: operations["create_3"];
+        post: operations["create_4"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/works/{workId}/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run interactive search across indexers with transparent scoring and rejection reasons */
+        post: operations["interactiveSearch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/tasks/search-wanted": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run automated wanted search (respecting acquisition.auto_grab_enabled) */
+        post: operations["runSearchWanted"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/tasks/author-discovery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run monitored author discovery and create future-release holds */
+        post: operations["runAuthorDiscovery"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/slskd/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run strictly interactive slskd Soulseek search */
+        post: operations["slskdSearch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/series/{seriesId}/fill": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 1-click Fill Series: mark all unowned non-excluded volumes WANTED */
+        post: operations["fillSeries"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/prowlarr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Prowlarr instances */
+        get: operations["listProwlarr"];
+        put?: never;
+        /** Register a Prowlarr instance */
+        post: operations["createProwlarr"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/prowlarr/{id}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Synchronize indexers from Prowlarr (with 100xxx categories and anti-wipe guard) */
+        post: operations["syncProwlarr"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/profiles/quality": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List quality profiles */
+        get: operations["listQuality"];
+        put?: never;
+        /** Create quality profile */
+        post: operations["createQuality"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/profiles/metadata": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List metadata profiles */
+        get: operations["listMetadata"];
+        put?: never;
+        /** Create metadata profile */
+        post: operations["createMetadata"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/profiles/delay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List delay profiles */
+        get: operations["listDelay"];
+        put?: never;
+        /** Create delay profile */
+        post: operations["createDelay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/pending-releases/{id}/grab": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bypass delay timer and grab a pending release immediately */
+        post: operations["promotePending"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/indexers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List configured Newznab/Torznab indexers */
+        get: operations["listIndexers"];
+        put?: never;
+        /** Create a Newznab/Torznab indexer */
+        post: operations["createIndexer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/indexers/{id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Test indexer capabilities (?t=caps) */
+        post: operations["testIndexer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/indexers/{id}/reset-cooldown": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Clear exponential cooldown on an indexer */
+        post: operations["resetCooldown"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/import-lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List configured import lists */
+        get: operations["listImportLists"];
+        put?: never;
+        /** Create an import list */
+        post: operations["createImportList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/import-lists/{id}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sync an import list respecting exclusions */
+        post: operations["syncImportList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/import-lists/exclusions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List import list exclusions */
+        get: operations["listExclusions"];
+        put?: never;
+        /** Add an import list exclusion */
+        post: operations["addExclusion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/grab": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Grab a release (manual or automatic, respecting DelayProfiles) */
+        post: operations["grab"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/downloads/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 1-click Reject Import: remove imported library file, blocklist release, restore WANTED */
+        post: operations["rejectImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/downloads/{id}/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Trigger or retry post-download validation and placement (can also force-release IMPORT_HELD) */
+        post: operations["triggerImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/downloads/poll": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Trigger an immediate poll of all active downloads and pending releases */
+        post: operations["pollNow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/discover/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dismiss a book or author from Discover recommendations */
+        post: operations["dismiss"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/clients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List download clients */
+        get: operations["list_5"];
+        put?: never;
+        /** Create download client */
+        post: operations["create_5"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/clients/{id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Test download client connection & version */
+        post: operations["test"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/clients/{id}/path-doctor": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run 8-step Path Doctor diagnostic including real hardlink inode probe */
+        post: operations["pathDoctor"];
         delete?: never;
         options?: never;
         head?: never;
@@ -878,10 +1552,10 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["delete"];
+        delete: operations["delete_1"];
         options?: never;
         head?: never;
-        patch: operations["update"];
+        patch: operations["update_1"];
         trace?: never;
     };
     "/api/v1/settings": {
@@ -900,6 +1574,22 @@ export interface paths {
         patch: operations["patchSettings"];
         trace?: never;
     };
+    "/api/v1/notifications/channels/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteChannel"];
+        options?: never;
+        head?: never;
+        patch: operations["updateChannel"];
+        trace?: never;
+    };
     "/api/v1/notebook/{id}": {
         parameters: {
             query?: never;
@@ -910,10 +1600,10 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["delete_1"];
+        delete: operations["delete_2"];
         options?: never;
         head?: never;
-        patch: operations["update_1"];
+        patch: operations["update_2"];
         trace?: never;
     };
     "/api/v1/me": {
@@ -942,10 +1632,10 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["delete_2"];
+        delete: operations["delete_3"];
         options?: never;
         head?: never;
-        patch: operations["update_2"];
+        patch: operations["update_3"];
         trace?: never;
     };
     "/api/v1/libraries/{id}": {
@@ -990,7 +1680,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["delete_3"];
+        delete: operations["delete_4"];
         options?: never;
         head?: never;
         patch: operations["toggle"];
@@ -1252,6 +1942,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/requests/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search books/authors for requesting (safe for cloisonné REQUESTER role) */
+        get: operations["search"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/reader/epub/{fileId}/info": {
         parameters: {
             query?: never;
@@ -1340,6 +2047,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["publicSettings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/deliveries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listDeliveries"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1643,7 +2366,143 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_4"];
+        get: operations["list_6"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/search/last-debug": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inspect the last search cascade & per-indexer debug trace */
+        get: operations["lastDebug"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/pending-releases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List releases waiting on DelayProfile or freeleech window */
+        get: operations["listPending"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/holds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List active future-release search holds */
+        get: operations["holds"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List immutable acquisition history events */
+        get: operations["listHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/downloads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List active and recent 11-state downloads */
+        get: operations["listDownloads"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/discover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List personalized recommendations filtered by user dismissals */
+        get: operations["discover"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List past and upcoming monitored/wanted releases for the calendar view */
+        get: operations["calendar"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/blocklist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List blocklisted releases and book-scoped language blocks */
+        get: operations["listBlocklist"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1679,6 +2538,23 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["deleteGroupMapping"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Cancel or delete a request */
+        delete: operations["delete_5"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1727,6 +2603,108 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["deleteFont"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/prowlarr/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a Prowlarr instance */
+        delete: operations["deleteProwlarr"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/pending-releases/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Cancel and delete a pending release */
+        delete: operations["deletePending"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/import-lists/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete an import list */
+        delete: operations["deleteImportList"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/import-lists/exclusions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove an import list exclusion */
+        delete: operations["deleteExclusion"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/holds/{workId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Release a search hold manually */
+        delete: operations["removeHold"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/acquisition/blocklist/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove an entry from the blocklist */
+        delete: operations["deleteBlocklist"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1845,6 +2823,222 @@ export interface components {
         };
         DashboardLayoutRequest: {
             rails?: string[];
+        };
+        WorkMonitoringInput: {
+            monitored?: boolean;
+            excluded?: boolean;
+            acquisitionStatus?: string;
+        };
+        SeriesMonitoringInput: {
+            monitored?: boolean;
+            monitorMode?: string;
+            preferredMediaMode?: string;
+            libraryId?: string;
+            qualityProfileId?: string;
+        };
+        UpsertQualityProfileInput: {
+            name?: string;
+            mediaType?: string;
+            formats?: string[];
+            /** Format: double */
+            minSizeMb?: number;
+            /** Format: double */
+            maxSizeMb?: number;
+            upgradeAllowed?: boolean;
+            cutoffFormat?: string;
+            removeReplaced?: boolean;
+            isDefault?: boolean;
+        };
+        QualityProfileView: {
+            id?: string;
+            name?: string;
+            mediaType?: string;
+            formats?: string[];
+            /** Format: double */
+            minSizeMb?: number;
+            /** Format: double */
+            maxSizeMb?: number;
+            upgradeAllowed?: boolean;
+            cutoffFormat?: string;
+            removeReplaced?: boolean;
+            isDefault?: boolean;
+        };
+        UpsertMetadataProfileInput: {
+            name?: string;
+            allowedLanguages?: string[];
+            /** Format: double */
+            minPopularity?: number;
+            skipMissingDate?: boolean;
+            skipMissingIsbn?: boolean;
+            skipPartsAndSets?: boolean;
+            skipSeriesSecondary?: boolean;
+            isDefault?: boolean;
+        };
+        MetadataProfileView: {
+            id?: string;
+            name?: string;
+            allowedLanguages?: string[];
+            /** Format: double */
+            minPopularity?: number;
+            skipMissingDate?: boolean;
+            skipMissingIsbn?: boolean;
+            skipPartsAndSets?: boolean;
+            skipSeriesSecondary?: boolean;
+            isDefault?: boolean;
+        };
+        UpsertDelayProfileInput: {
+            name?: string;
+            preferredProtocol?: string;
+            /** Format: int32 */
+            usenetDelayMinutes?: number;
+            /** Format: int32 */
+            torrentDelayMinutes?: number;
+            bypassIfHighestQuality?: boolean;
+            isDefault?: boolean;
+        };
+        DelayProfileView: {
+            id?: string;
+            name?: string;
+            preferredProtocol?: string;
+            /** Format: int32 */
+            usenetDelayMinutes?: number;
+            /** Format: int32 */
+            torrentDelayMinutes?: number;
+            bypassIfHighestQuality?: boolean;
+            isDefault?: boolean;
+        };
+        UpsertIndexerInput: {
+            name?: string;
+            protocol?: string;
+            baseUrl?: string;
+            apiKey?: string;
+            categories?: number[];
+            includeParentCategories?: boolean;
+            /** Format: int32 */
+            priority?: number;
+            enableRss?: boolean;
+            enableAutomatic?: boolean;
+            enableInteractive?: boolean;
+            freeleechOnly?: boolean;
+            /** Format: int32 */
+            dailyQueryLimit?: number;
+            /** Format: double */
+            seedRatioLimit?: number;
+            /** Format: int32 */
+            seedTimeMinutes?: number;
+            downloadClientId?: string;
+            enabled?: boolean;
+        };
+        IndexerView: {
+            id?: string;
+            prowlarrInstanceId?: string;
+            /** Format: int32 */
+            prowlarrIndexerId?: number;
+            name?: string;
+            protocol?: string;
+            baseUrl?: string;
+            hasApiKey?: boolean;
+            categories?: number[];
+            includeParentCategories?: boolean;
+            /** Format: int32 */
+            priority?: number;
+            enableRss?: boolean;
+            enableAutomatic?: boolean;
+            enableInteractive?: boolean;
+            freeleechOnly?: boolean;
+            /** Format: int32 */
+            dailyQueryLimit?: number;
+            /** Format: int32 */
+            queriesUsed24h?: number;
+            /** Format: double */
+            seedRatioLimit?: number;
+            /** Format: int32 */
+            seedTimeMinutes?: number;
+            downloadClientId?: string;
+            /** Format: int32 */
+            consecutiveFailures?: number;
+            cooldownUntil?: string;
+            lastError?: string;
+            enabled?: boolean;
+        };
+        PathRemapRule: {
+            remotePrefix?: string;
+            localPrefix?: string;
+        };
+        UpsertDownloadClientInput: {
+            name?: string;
+            clientType?: string;
+            host?: string;
+            /** Format: int32 */
+            port?: number;
+            useSsl?: boolean;
+            urlBase?: string;
+            username?: string;
+            password?: string;
+            apiKey?: string;
+            ebookCategory?: string;
+            audiobookCategory?: string;
+            comicCategory?: string;
+            enableEbook?: boolean;
+            enableAudiobook?: boolean;
+            enableComic?: boolean;
+            removeOnImport?: boolean;
+            /** Format: int32 */
+            priority?: number;
+            pathRemaps?: components["schemas"]["PathRemapRule"][];
+            enabled?: boolean;
+        };
+        DownloadClientView: {
+            id?: string;
+            name?: string;
+            clientType?: string;
+            protocol?: string;
+            host?: string;
+            /** Format: int32 */
+            port?: number;
+            useSsl?: boolean;
+            urlBase?: string;
+            username?: string;
+            hasPassword?: boolean;
+            hasApiKey?: boolean;
+            ebookCategory?: string;
+            audiobookCategory?: string;
+            comicCategory?: string;
+            enableEbook?: boolean;
+            enableAudiobook?: boolean;
+            enableComic?: boolean;
+            removeOnImport?: boolean;
+            /** Format: int32 */
+            priority?: number;
+            pathRemaps?: components["schemas"]["PathRemapRule"][];
+            enabled?: boolean;
+            lastHealthStatus?: string;
+            lastHealthCheckedAt?: string;
+            lastError?: string;
+        };
+        AuthorMonitoringInput: {
+            monitored?: boolean;
+            monitorMode?: string;
+            /** Format: int32 */
+            monitorLatestCount?: number;
+            preferredMediaMode?: string;
+            qualityProfileId?: string;
+            metadataProfileId?: string;
+            editionPreference?: string;
+            preferredNarrators?: string[];
+        };
+        AuthorMonitoringView: {
+            contributorId?: string;
+            name?: string;
+            monitored?: boolean;
+            monitorMode?: string;
+            /** Format: int32 */
+            monitorLatestCount?: number;
+            preferredMediaMode?: string;
+            qualityProfileId?: string;
+            metadataProfileId?: string;
+            editionPreference?: string;
+            preferredNarrators?: string[];
         };
         ApplyMetadataRequest: {
             candidate?: components["schemas"]["MetadataCandidate"];
@@ -2047,6 +3241,94 @@ export interface components {
             rolePreset?: "ROOT" | "ADMIN" | "USER" | "REQUESTER" | "GUEST";
             permissionsJson?: string;
             libraryIdsJson?: string;
+        };
+        CreateRequestInput: {
+            kind?: string;
+            foreignId?: string;
+            provider?: string;
+            title?: string;
+            authorName?: string;
+            coverUrl?: string;
+            mediaMode?: string;
+            language?: string;
+            forUser?: string;
+            existingWorkId?: string;
+        };
+        RequestView: {
+            id?: string;
+            userId?: string;
+            username?: string;
+            requestedForUsername?: string;
+            kind?: string;
+            foreignId?: string;
+            provider?: string;
+            title?: string;
+            authorName?: string;
+            coverUrl?: string;
+            mediaMode?: string;
+            language?: string;
+            status?: string;
+            autoApproved?: boolean;
+            reviewerId?: string;
+            reviewerNote?: string;
+            workId?: string;
+            createdAt?: string;
+            resolvedAt?: string;
+            updatedAt?: string;
+        };
+        ReviewNoteInput: {
+            note?: string;
+        };
+        UpsertChannelInput: {
+            name?: string;
+            channelType?: string;
+            targetUrl?: string;
+            authSecret?: string;
+            headers?: {
+                [key: string]: string;
+            };
+            templates?: {
+                [key: string]: string;
+            };
+            events?: string[];
+            enabled?: boolean;
+        };
+        ChannelView: {
+            id?: string;
+            name?: string;
+            channelType?: string;
+            targetPreview?: string;
+            hasAuthSecret?: boolean;
+            headers?: {
+                [key: string]: string;
+            };
+            templates?: {
+                [key: string]: string;
+            };
+            events?: string[];
+            enabled?: boolean;
+            /** Format: int32 */
+            consecutiveFailures?: number;
+            lastError?: string;
+            lastSentAt?: string;
+            createdAt?: string;
+        };
+        DeliveryView: {
+            id?: string;
+            channelId?: string;
+            channelName?: string;
+            eventType?: string;
+            status?: string;
+            /** Format: int32 */
+            attemptCount?: number;
+            /** Format: int32 */
+            maxAttempts?: number;
+            nextAttemptAt?: string;
+            /** Format: int32 */
+            httpStatus?: number;
+            lastError?: string;
+            createdAt?: string;
+            sentAt?: string;
         };
         CreateNotebookEntryInput: {
             workId?: string;
@@ -2283,6 +3565,298 @@ export interface components {
         CreatedApiKey: {
             key?: components["schemas"]["ApiKeyView"];
             rawSecret?: string;
+        };
+        EvaluatedRelease: {
+            release?: components["schemas"]["RawRelease"];
+            accepted?: boolean;
+            isUpgrade?: boolean;
+            meetsCutoff?: boolean;
+            score?: components["schemas"]["ScoreBreakdown"];
+            rejections?: components["schemas"]["RejectionReason"][];
+        };
+        IndexerTrace: {
+            indexerId?: string;
+            indexerName?: string;
+            status?: string;
+            /** Format: int32 */
+            rawItems?: number;
+            cannedFeedFiltered?: boolean;
+            /** Format: int64 */
+            latencyMs?: number;
+            error?: string;
+        };
+        InteractiveSearchResult: {
+            workId?: string;
+            mediaSlot?: string;
+            accepted?: components["schemas"]["EvaluatedRelease"][];
+            rejected?: components["schemas"]["EvaluatedRelease"][];
+            debug?: components["schemas"]["SearchDebugTrace"];
+        };
+        RawRelease: {
+            indexerId?: string;
+            indexerName?: string;
+            /** Format: int32 */
+            indexerPriority?: number;
+            protocol?: string;
+            guid?: string;
+            title?: string;
+            downloadUrl?: string;
+            infoUrl?: string;
+            infoHash?: string;
+            /** Format: int64 */
+            sizeBytes?: number;
+            /** Format: int32 */
+            seeders?: number;
+            /** Format: int32 */
+            peers?: number;
+            freeleech?: boolean;
+            publishedAt?: string;
+            categories?: number[];
+            detectedFormat?: string;
+            detectedLanguage?: string;
+            retail?: boolean;
+            unabridged?: boolean;
+            abridged?: boolean;
+            extractedNarrator?: string;
+            /** Format: int32 */
+            extractedYear?: number;
+            slskdResult?: boolean;
+            slskdUsername?: string;
+            slskdFilename?: string;
+        };
+        RejectionReason: {
+            spec?: string;
+            message?: string;
+        };
+        ScoreBreakdown: {
+            /** Format: double */
+            total?: number;
+            /** Format: double */
+            formatScore?: number;
+            /** Format: double */
+            languageScore?: number;
+            /** Format: double */
+            editionScore?: number;
+            /** Format: double */
+            narratorScore?: number;
+            /** Format: double */
+            yearScore?: number;
+            /** Format: double */
+            popularityScore?: number;
+            /** Format: double */
+            audioDensityScore?: number;
+            /** Format: double */
+            identifierMatchScore?: number;
+            /** Format: double */
+            indexerPriorityScore?: number;
+            notes?: {
+                [key: string]: number;
+            };
+        };
+        SearchDebugTrace: {
+            workId?: string;
+            workTitle?: string;
+            mediaSlot?: string;
+            searchedAt?: string;
+            queriesExecuted?: components["schemas"]["SearchQueryVariant"][];
+            indexerTraces?: components["schemas"]["IndexerTrace"][];
+            /** Format: int32 */
+            totalRawCount?: number;
+            /** Format: int32 */
+            acceptedCount?: number;
+            /** Format: int32 */
+            rejectedCount?: number;
+        };
+        SearchQueryVariant: {
+            /** Format: int32 */
+            level?: number;
+            strategy?: string;
+            query?: string;
+            isbn?: string;
+            author?: string;
+            title?: string;
+        };
+        AuthorDiscoverySummary: {
+            /** Format: int32 */
+            authorsChecked?: number;
+            /** Format: int32 */
+            holdsCreated?: number;
+            /** Format: int32 */
+            announcementsQueued?: number;
+            /** Format: int32 */
+            markedWanted?: number;
+        };
+        SlskdSearchResult: {
+            username?: string;
+            filename?: string;
+            /** Format: int64 */
+            sizeBytes?: number;
+            /** Format: int32 */
+            bitRate?: number;
+            /** Format: int32 */
+            freeUploadSlots?: number;
+            /** Format: int32 */
+            queueLength?: number;
+            extension?: string;
+        };
+        SeriesFillResult: {
+            seriesId?: string;
+            /** Format: int32 */
+            markedWanted?: number;
+            /** Format: int32 */
+            skippedOwned?: number;
+            /** Format: int32 */
+            skippedExcluded?: number;
+            /** Format: int32 */
+            autoGrabbed?: number;
+        };
+        UpsertProwlarrInput: {
+            name?: string;
+            baseUrl?: string;
+            apiKey?: string;
+            syncEnabled?: boolean;
+            syncCategories?: number[];
+        };
+        ProwlarrView: {
+            id?: string;
+            name?: string;
+            baseUrl?: string;
+            syncEnabled?: boolean;
+            syncCategories?: number[];
+            lastSyncedAt?: string;
+            lastError?: string;
+        };
+        ProwlarrSyncResult: {
+            ok?: boolean;
+            /** Format: int32 */
+            imported?: number;
+            /** Format: int32 */
+            updated?: number;
+            /** Format: int32 */
+            removed?: number;
+            antiWipeTriggered?: boolean;
+            message?: string;
+        };
+        CapsTestResult: {
+            ok?: boolean;
+            serverTitle?: string;
+            supportedCategories?: number[];
+            supportsBookSearch?: boolean;
+            supportsAudioSearch?: boolean;
+            error?: string;
+        };
+        UpsertImportListInput: {
+            name?: string;
+            provider?: string;
+            sourceRef?: string;
+            apiToken?: string;
+            targetLibraryId?: string;
+            mediaMode?: string;
+            /** Format: int32 */
+            syncIntervalHours?: number;
+            autoMonitor?: boolean;
+            enabled?: boolean;
+        };
+        ImportListView: {
+            id?: string;
+            name?: string;
+            provider?: string;
+            sourceRef?: string;
+            targetLibraryId?: string;
+            mediaMode?: string;
+            /** Format: int32 */
+            syncIntervalHours?: number;
+            autoMonitor?: boolean;
+            enabled?: boolean;
+            lastSyncedAt?: string;
+            lastError?: string;
+        };
+        AddExclusionInput: {
+            provider?: string;
+            foreignId?: string;
+            title?: string;
+            authorName?: string;
+        };
+        ImportListExclusionView: {
+            id?: string;
+            provider?: string;
+            foreignId?: string;
+            title?: string;
+            authorName?: string;
+            createdAt?: string;
+        };
+        GrabInput: {
+            workId?: string;
+            mediaSlot?: string;
+            indexerId?: string;
+            downloadClientId?: string;
+            protocol?: string;
+            releaseTitle?: string;
+            releaseGuid?: string;
+            downloadUrl?: string;
+            infoHash?: string;
+            /** Format: int64 */
+            sizeBytes?: number;
+            qualityFormat?: string;
+            /** Format: double */
+            score?: number;
+            isUpgrade?: boolean;
+            meetsCutoff?: boolean;
+            automatic?: boolean;
+            slskd?: boolean;
+            slskdUsername?: string;
+            slskdFiles?: components["schemas"]["SlskdTransferFile"][];
+        };
+        SlskdTransferFile: {
+            filename?: string;
+            /** Format: int64 */
+            sizeBytes?: number;
+        };
+        GrabOutcome: {
+            delayed?: boolean;
+            downloadId?: string;
+            pendingReleaseId?: string;
+            state?: string;
+            message?: string;
+        };
+        RejectInput: {
+            reason?: string;
+        };
+        DismissInput: {
+            targetType?: string;
+            targetKey?: string;
+        };
+        ConnectionTestResult: {
+            ok?: boolean;
+            version?: string;
+            remoteDownloadDir?: string;
+            warnings?: string[];
+            error?: string;
+        };
+        DiagnosticStep: {
+            /** Format: int32 */
+            step?: number;
+            code?: string;
+            title?: string;
+            status?: string;
+            detail?: string;
+        };
+        PathDoctorReport: {
+            clientId?: string;
+            clientName?: string;
+            clientType?: string;
+            overallHealthy?: boolean;
+            hardlinkSupported?: boolean;
+            remoteDownloadDir?: string;
+            resolvedLocalDownloadDir?: string;
+            checkedLibraryRoot?: string;
+            steps?: components["schemas"]["DiagnosticStep"][];
+            suggestedRemap?: components["schemas"]["PathRemapSuggestion"];
+        };
+        PathRemapSuggestion: {
+            remotePrefix?: string;
+            localPrefix?: string;
+            reason?: string;
         };
         ComicMetadataView: {
             issueNumber?: string;
@@ -2592,6 +4166,19 @@ export interface components {
             bookCount?: number;
             sampleWorkIds?: string[];
         };
+        RequestSearchItem: {
+            provider?: string;
+            foreignId?: string;
+            title?: string;
+            authorName?: string;
+            coverUrl?: string;
+            /** Format: int32 */
+            publishedYear?: number;
+            language?: string;
+            existingWorkId?: string;
+            existingMediaMode?: string;
+            alreadyInCatalog?: boolean;
+        };
         ResourceRegion: {
             /** Format: binary */
             resource?: string;
@@ -2721,6 +4308,109 @@ export interface components {
             items?: components["schemas"]["AuditLogEntry"][];
             /** Format: int64 */
             total?: number;
+        };
+        PendingReleaseView: {
+            id?: string;
+            workId?: string;
+            workTitle?: string;
+            mediaSlot?: string;
+            indexerId?: string;
+            reason?: string;
+            releaseTitle?: string;
+            releaseGuid?: string;
+            protocol?: string;
+            /** Format: double */
+            score?: number;
+            releaseAfter?: string;
+            createdAt?: string;
+        };
+        SearchHoldView: {
+            workId?: string;
+            workTitle?: string;
+            holdUntil?: string;
+            reason?: string;
+            createdAt?: string;
+        };
+        HistoryView: {
+            /** Format: int64 */
+            id?: number;
+            workId?: string;
+            workTitle?: string;
+            downloadId?: string;
+            eventType?: string;
+            mediaSlot?: string;
+            releaseTitle?: string;
+            detailsJson?: string;
+            createdAt?: string;
+        };
+        DownloadView: {
+            id?: string;
+            workId?: string;
+            workTitle?: string;
+            mediaSlot?: string;
+            indexerId?: string;
+            downloadClientId?: string;
+            protocol?: string;
+            releaseTitle?: string;
+            releaseGuid?: string;
+            infoHash?: string;
+            externalId?: string;
+            /** Format: int64 */
+            sizeBytes?: number;
+            qualityFormat?: string;
+            state?: string;
+            /** Format: double */
+            progressPercent?: number;
+            downloadPath?: string;
+            importedFileId?: string;
+            isUpgrade?: boolean;
+            isSlskd?: boolean;
+            heldUntil?: string;
+            stalledSince?: string;
+            errorMessage?: string;
+            grabbedAt?: string;
+            completedAt?: string;
+            importedAt?: string;
+            updatedAt?: string;
+        };
+        RecommendationView: {
+            id?: string;
+            provider?: string;
+            foreignId?: string;
+            title?: string;
+            authorName?: string;
+            coverUrl?: string;
+            /** Format: int32 */
+            publishedYear?: number;
+            language?: string;
+            reason?: string;
+            /** Format: double */
+            score?: number;
+        };
+        CalendarItem: {
+            workId?: string;
+            title?: string;
+            authorName?: string;
+            publishedDate?: string;
+            /** Format: int32 */
+            publishedYear?: number;
+            mediaMode?: string;
+            acquisitionStatus?: string;
+            monitored?: boolean;
+            holdUntil?: string;
+            hasFile?: boolean;
+        };
+        BlocklistView: {
+            id?: string;
+            scope?: string;
+            workId?: string;
+            workTitle?: string;
+            releaseGuid?: string;
+            infoHash?: string;
+            releaseTitle?: string;
+            indexerId?: string;
+            reason?: string;
+            createdAt?: string;
         };
     };
     responses: never;
@@ -3077,6 +4767,318 @@ export interface operations {
                     "*/*": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    updateWorkMonitoring: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkMonitoringInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    updateSeriesMonitoring: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                seriesId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SeriesMonitoringInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    updateQuality: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertQualityProfileInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["QualityProfileView"];
+                };
+            };
+        };
+    };
+    deleteQuality: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertMetadataProfileInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MetadataProfileView"];
+                };
+            };
+        };
+    };
+    deleteMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateDelay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertDelayProfileInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DelayProfileView"];
+                };
+            };
+        };
+    };
+    deleteDelay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateIndexer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertIndexerInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["IndexerView"];
+                };
+            };
+        };
+    };
+    deleteIndexer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertDownloadClientInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DownloadClientView"];
+                };
+            };
+        };
+    };
+    delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateAuthorMonitoring: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contributorId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuthorMonitoringInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AuthorMonitoringView"];
                 };
             };
         };
@@ -3767,6 +5769,190 @@ export interface operations {
     list_1: {
         parameters: {
             query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RequestView"][];
+                };
+            };
+        };
+    };
+    create_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRequestInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RequestView"];
+                };
+            };
+        };
+    };
+    decline: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ReviewNoteInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RequestView"];
+                };
+            };
+        };
+    };
+    approve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ReviewNoteInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RequestView"];
+                };
+            };
+        };
+    };
+    retryDelivery: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listChannels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ChannelView"][];
+                };
+            };
+        };
+    };
+    createChannel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertChannelInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ChannelView"];
+                };
+            };
+        };
+    };
+    testChannel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DeliveryView"];
+                };
+            };
+        };
+    };
+    list_2: {
+        parameters: {
+            query?: {
                 workId?: string;
                 entryType?: string;
                 q?: string;
@@ -3788,7 +5974,7 @@ export interface operations {
             };
         };
     };
-    create_1: {
+    create_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -3910,7 +6096,7 @@ export interface operations {
             };
         };
     };
-    list_2: {
+    list_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -3930,7 +6116,7 @@ export interface operations {
             };
         };
     };
-    create_2: {
+    create_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -4340,7 +6526,7 @@ export interface operations {
             };
         };
     };
-    list_3: {
+    list_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -4360,7 +6546,7 @@ export interface operations {
             };
         };
     };
-    create_3: {
+    create_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -4380,6 +6566,745 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CreatedApiKey"];
+                };
+            };
+        };
+    };
+    interactiveSearch: {
+        parameters: {
+            query?: {
+                mediaSlot?: string;
+            };
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InteractiveSearchResult"];
+                };
+            };
+        };
+    };
+    runSearchWanted: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: number;
+                    };
+                };
+            };
+        };
+    };
+    runAuthorDiscovery: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AuthorDiscoverySummary"];
+                };
+            };
+        };
+    };
+    slskdSearch: {
+        parameters: {
+            query: {
+                clientId?: string;
+                query: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SlskdSearchResult"][];
+                };
+            };
+        };
+    };
+    fillSeries: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                seriesId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SeriesFillResult"];
+                };
+            };
+        };
+    };
+    listProwlarr: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProwlarrView"][];
+                };
+            };
+        };
+    };
+    createProwlarr: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertProwlarrInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProwlarrView"];
+                };
+            };
+        };
+    };
+    syncProwlarr: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProwlarrSyncResult"];
+                };
+            };
+        };
+    };
+    listQuality: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["QualityProfileView"][];
+                };
+            };
+        };
+    };
+    createQuality: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertQualityProfileInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["QualityProfileView"];
+                };
+            };
+        };
+    };
+    listMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MetadataProfileView"][];
+                };
+            };
+        };
+    };
+    createMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertMetadataProfileInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MetadataProfileView"];
+                };
+            };
+        };
+    };
+    listDelay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DelayProfileView"][];
+                };
+            };
+        };
+    };
+    createDelay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertDelayProfileInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DelayProfileView"];
+                };
+            };
+        };
+    };
+    promotePending: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
+    };
+    listIndexers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["IndexerView"][];
+                };
+            };
+        };
+    };
+    createIndexer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertIndexerInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["IndexerView"];
+                };
+            };
+        };
+    };
+    testIndexer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CapsTestResult"];
+                };
+            };
+        };
+    };
+    resetCooldown: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listImportLists: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ImportListView"][];
+                };
+            };
+        };
+    };
+    createImportList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertImportListInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ImportListView"];
+                };
+            };
+        };
+    };
+    syncImportList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    listExclusions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ImportListExclusionView"][];
+                };
+            };
+        };
+    };
+    addExclusion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddExclusionInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ImportListExclusionView"];
+                };
+            };
+        };
+    };
+    grab: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GrabInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GrabOutcome"];
+                };
+            };
+        };
+    };
+    rejectImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RejectInput"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    triggerImport: {
+        parameters: {
+            query?: {
+                forceReleaseHold?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
+    };
+    pollNow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: number;
+                    };
+                };
+            };
+        };
+    };
+    dismiss: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DismissInput"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    list_5: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DownloadClientView"][];
+                };
+            };
+        };
+    };
+    create_5: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertDownloadClientInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DownloadClientView"];
+                };
+            };
+        };
+    };
+    test: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConnectionTestResult"];
+                };
+            };
+        };
+    };
+    pathDoctor: {
+        parameters: {
+            query?: {
+                libraryId?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PathDoctorReport"];
                 };
             };
         };
@@ -4526,7 +7451,7 @@ export interface operations {
             };
         };
     };
-    delete: {
+    delete_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -4546,7 +7471,7 @@ export interface operations {
             };
         };
     };
-    update: {
+    update_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -4620,7 +7545,7 @@ export interface operations {
             };
         };
     };
-    delete_1: {
+    deleteChannel: {
         parameters: {
             query?: never;
             header?: never;
@@ -4640,7 +7565,53 @@ export interface operations {
             };
         };
     };
-    update_1: {
+    updateChannel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertChannelInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ChannelView"];
+                };
+            };
+        };
+    };
+    delete_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    update_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -4710,7 +7681,7 @@ export interface operations {
             };
         };
     };
-    delete_2: {
+    delete_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -4730,7 +7701,7 @@ export interface operations {
             };
         };
     };
-    update_2: {
+    update_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -4872,7 +7843,7 @@ export interface operations {
             };
         };
     };
-    delete_3: {
+    delete_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -5288,6 +8259,29 @@ export interface operations {
             };
         };
     };
+    search: {
+        parameters: {
+            query: {
+                q: string;
+                includeExternal?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RequestSearchItem"][];
+                };
+            };
+        };
+    };
     getEpubInfo: {
         parameters: {
             query?: never;
@@ -5418,6 +8412,29 @@ export interface operations {
                     "*/*": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    listDeliveries: {
+        parameters: {
+            query?: {
+                channelId?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DeliveryView"][];
                 };
             };
         };
@@ -5829,7 +8846,7 @@ export interface operations {
             };
         };
     };
-    list_4: {
+    list_6: {
         parameters: {
             query?: {
                 action?: string;
@@ -5855,6 +8872,179 @@ export interface operations {
             };
         };
     };
+    lastDebug: {
+        parameters: {
+            query?: {
+                workId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SearchDebugTrace"];
+                };
+            };
+        };
+    };
+    listPending: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PendingReleaseView"][];
+                };
+            };
+        };
+    };
+    holds: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SearchHoldView"][];
+                };
+            };
+        };
+    };
+    listHistory: {
+        parameters: {
+            query?: {
+                workId?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HistoryView"][];
+                };
+            };
+        };
+    };
+    listDownloads: {
+        parameters: {
+            query?: {
+                state?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DownloadView"][];
+                };
+            };
+        };
+    };
+    discover: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecommendationView"][];
+                };
+            };
+        };
+    };
+    calendar: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CalendarItem"][];
+                };
+            };
+        };
+    };
+    listBlocklist: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BlocklistView"][];
+                };
+            };
+        };
+    };
     deleteBackup: {
         parameters: {
             query?: never;
@@ -5876,6 +9066,26 @@ export interface operations {
         };
     };
     deleteGroupMapping: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    delete_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -5936,6 +9146,126 @@ export interface operations {
         };
     };
     deleteFont: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deleteProwlarr: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deletePending: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deleteImportList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deleteExclusion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    removeHold: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deleteBlocklist: {
         parameters: {
             query?: never;
             header?: never;
