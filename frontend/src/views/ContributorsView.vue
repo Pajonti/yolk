@@ -2,14 +2,20 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import { ArrowLeft, UserPen } from 'lucide-vue-next';
+import { ArrowLeft, UserPen, Eye } from 'lucide-vue-next';
 import YBadge from '@/components/ui/YBadge.vue';
+import YButton from '@/components/ui/YButton.vue';
 import WorkCard from '@/components/catalog/WorkCard.vue';
 import { apiRequest } from '@/api/client';
+import { useAuthStore } from '@/stores/auth';
+import { useToastStore } from '@/stores/toast';
 import type { ContributorSummaryView, WorkCardView } from '@/api/types';
 
 const { t } = useI18n();
 const route = useRoute();
+const auth = useAuthStore();
+const toast = useToastStore();
+const authorMonitorMode = ref<'all' | 'future' | 'latest' | 'series' | 'none'>('future');
 
 const contributorId = computed(() => (route.params.id ? String(route.params.id) : null));
 const kindFilter = ref('');
@@ -41,6 +47,18 @@ async function load(): Promise<void> {
 
 watch([contributorId, kindFilter], () => void load());
 onMounted(() => void load());
+
+async function saveAuthorMonitoring(): Promise<void> {
+  if (!contributorId.value) return;
+  await apiRequest(`/api/v1/acquisition/authors/${contributorId.value}/monitoring`, {
+    method: 'PUT',
+    body: {
+      monitored: authorMonitorMode.value !== 'none',
+      monitorMode: authorMonitorMode.value,
+    },
+  });
+  toast.push(`Surveillance auteur enregistrée (${authorMonitorMode.value})`, 'success');
+}
 </script>
 
 <template>
@@ -51,9 +69,30 @@ onMounted(() => void load());
           <ArrowLeft class="h-3.5 w-3.5" />
           {{ t('nav.authors') }}
         </RouterLink>
-        <div class="mt-1 flex items-center gap-2.5">
-          <h1 class="text-2xl font-semibold tracking-tight">{{ detail.name }}</h1>
-          <YBadge tone="neutral">{{ detail.kind }}</YBadge>
+        <div class="mt-1 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <h1 class="text-2xl font-semibold tracking-tight">{{ detail.name }}</h1>
+            <YBadge tone="neutral">{{ detail.kind }}</YBadge>
+          </div>
+          <div
+            v-if="auth.acquisitionEnabled && auth.hasPermission('CAN_MANAGE_ACQUISITION')"
+            class="flex items-center gap-2"
+          >
+            <select
+              v-model="authorMonitorMode"
+              class="rounded-lg border border-[var(--yolk-border)] bg-[var(--yolk-bg)] px-2.5 py-1.5 text-xs"
+            >
+              <option value="all">Surveiller : Tous les livres</option>
+              <option value="future">Surveiller : Sorties futures</option>
+              <option value="latest">Surveiller : 5 derniers</option>
+              <option value="series">Surveiller : Séries uniquement</option>
+              <option value="none">Ne pas surveiller</option>
+            </select>
+            <YButton size="sm" @click="saveAuthorMonitoring">
+              <Eye class="h-3.5 w-3.5" />
+              Appliquer
+            </YButton>
+          </div>
         </div>
         <p v-if="detail.description" class="mt-2 text-sm text-[var(--yolk-fg-muted)] max-w-3xl">{{ detail.description }}</p>
         <div v-if="detail.aliases.length" class="mt-2 flex flex-wrap gap-1.5 text-xs">

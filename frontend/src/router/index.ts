@@ -55,7 +55,16 @@ export const router = createRouter({
         { path: 'magic-shelves', name: 'magic-shelves', component: () => import('@/views/MagicShelfView.vue') },
         { path: 'drop', name: 'drop', component: () => import('@/views/YolkDropView.vue') },
         { path: 'notebook', name: 'notebook', component: () => import('@/views/NotebookView.vue') },
+        { path: 'acquisition', name: 'acquisition-activity', component: () => import('@/views/acquisition/AcquisitionActivityView.vue') },
+        { path: 'calendar', name: 'calendar', component: () => import('@/views/acquisition/CalendarView.vue') },
+        { path: 'discover', name: 'discover', component: () => import('@/views/acquisition/DiscoverView.vue') },
+        { path: 'requests', name: 'requests', component: () => import('@/views/acquisition/RequestsView.vue') },
         { path: 'account', name: 'account', component: () => import('@/views/AccountView.vue') },
+        {
+          path: 'admin/acquisition',
+          name: 'admin-acquisition',
+          component: () => import('@/views/acquisition/AdminAcquisitionView.vue'),
+        },
         {
           path: 'admin/libraries',
           name: 'admin-libraries',
@@ -98,7 +107,10 @@ router.beforeEach(async (to) => {
     return { name: 'login', query: { redirect: to.fullPath } };
   }
   if (to.name === 'login' && auth.isAuthenticated) {
-    return { name: 'dashboard' };
+    return auth.isRequesterOnly ? { name: 'requests' } : { name: 'dashboard' };
+  }
+  if (auth.isRequesterOnly && to.name !== 'requests' && to.name !== 'account' && !to.meta.public) {
+    return { name: 'requests' };
   }
   if (to.meta.requiresAdmin && !auth.isAdmin) {
     return { name: 'dashboard' };

@@ -30,6 +30,12 @@
     "logout": "Déconnexion",
     "sectionDiscover": "Découvrir",
     "sectionCollections": "Collections",
+    "sectionAcquisition": "Acquisition",
+    "acquisitionActivity": "Activité & File",
+    "calendar": "Calendrier",
+    "discoverRecs": "Recommandations",
+    "requests": "Requêtes",
+    "adminAcquisition": "Config Acquisition",
     "sectionAdmin": "Administration"
   },
   "common": {
@@ -319,6 +325,32 @@
     "audit": {
       "searchPlaceholder": "Recherche plein texte (FTS5) dans le journal d'audit…",
       "empty": "Aucun événement d'audit."
+    }
+  },
+  "acquisition": {
+    "activityTitle": "Activité d'acquisition & File de téléchargement",
+    "calendarTitle": "Calendrier des sorties surveillées",
+    "discoverTitle": "Découverte & Recommandations",
+    "requestsTitle": "Requêtes utilisateurs",
+    "adminTitle": "Acquisition, Clients, Indexeurs & Notifications",
+    "interactiveSearch": "Recherche interactive",
+    "grab": "Télécharger",
+    "rejectImport": "Rejeter l'import",
+    "pollNow": "Sonder les clients",
+    "pathDoctor": "Path Doctor (8 étapes)",
+    "fillSeries": "Compléter la série (1 clic)",
+    "monitored": "Surveillé",
+    "excluded": "Exclu",
+    "tabs": {
+      "queue": "File active",
+      "pending": "En attente (Délai)",
+      "history": "Historique",
+      "blocklist": "Liste noire",
+      "indexers": "Indexeurs & Prowlarr",
+      "clients": "Clients & Path Doctor",
+      "profiles": "Profils",
+      "importLists": "Import Lists",
+      "notifications": "Notifications Outbox"
     }
   }
 }

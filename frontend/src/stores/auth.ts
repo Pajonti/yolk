@@ -21,6 +21,11 @@ export const useAuthStore = defineStore('auth', () => {
         user.value.permissions.includes('IS_ADMIN')),
   );
   const instanceName = computed(() => String(publicSettings.value['instance.name'] ?? 'Yolk'));
+  const acquisitionEnabled = computed(() => publicSettings.value['acquisition.enabled'] !== false);
+  const requestsEnabled = computed(() => publicSettings.value['requests.enabled'] !== false);
+  const isRequesterOnly = computed(
+    () => user.value !== null && user.value.rolePreset === 'REQUESTER' && !isAdmin.value,
+  );
 
   function hasPermission(perm: Permission): boolean {
     if (!user.value) {
@@ -114,6 +119,9 @@ export const useAuthStore = defineStore('auth', () => {
     isAuthenticated,
     isAdmin,
     instanceName,
+    acquisitionEnabled,
+    requestsEnabled,
+    isRequesterOnly,
     hasPermission,
     bootstrap,
     setupRoot,

@@ -2,15 +2,17 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import { ArrowLeft, EyeOff, Layers } from 'lucide-vue-next';
+import { ArrowLeft, EyeOff, Layers, DownloadCloud, Eye } from 'lucide-vue-next';
 import YButton from '@/components/ui/YButton.vue';
 import WorkCard from '@/components/catalog/WorkCard.vue';
 import { apiRequest } from '@/api/client';
+import { useAuthStore } from '@/stores/auth';
 import { useToastStore } from '@/stores/toast';
 import type { SeriesSummaryView, WorkCardView } from '@/api/types';
 
 const { t } = useI18n();
 const route = useRoute();
+const auth = useAuthStore();
 const toast = useToastStore();
 
 const seriesId = computed(() => (route.params.id ? String(route.params.id) : null));
@@ -40,6 +42,24 @@ async function hideFromContinue(): Promise<void> {
   await apiRequest(`/api/v1/series/${seriesId.value}/hide`, { method: 'POST' });
   toast.push('Série masquée du rail "Continuer mes séries"', 'success');
 }
+
+async function monitorSeries(): Promise<void> {
+  if (!seriesId.value) return;
+  await apiRequest(`/api/v1/acquisition/series/${seriesId.value}/monitoring`, {
+    method: 'PUT',
+    body: { monitored: true, monitorMode: 'ALL', preferredMediaMode: 'EBOOK' },
+  });
+  toast.push('Série placée sous surveillance', 'success');
+}
+
+async function fillSeries(): Promise<void> {
+  if (!seriesId.value) return;
+  const res = await apiRequest<{ markedWanted: number; skippedOwned: number; skippedExcluded: number }>(
+    `/api/v1/acquisition/series/${seriesId.value}/fill`,
+    { method: 'POST' },
+  );
+  toast.push(`Série complétée : ${res.markedWanted} tome(s) WANTED (${res.skippedOwned} déjà présent(s))`, 'success');
+}
 </script>
 
 <template>
@@ -54,10 +74,22 @@ async function hideFromContinue(): Promise<void> {
           <h1 class="mt-1 text-2xl font-semibold tracking-tight">{{ detail.title }}</h1>
           <p v-if="detail.description" class="mt-1 text-sm text-[var(--yolk-fg-muted)] max-w-2xl">{{ detail.description }}</p>
         </div>
-        <YButton variant="secondary" @click="hideFromContinue">
-          <EyeOff class="h-4 w-4" />
-          Masquer du tableau de bord
-        </YButton>
+        <div class="flex flex-wrap items-center gap-2">
+          <template v-if="auth.acquisitionEnabled && auth.hasPermission('CAN_MANAGE_ACQUISITION')">
+            <YButton size="sm" variant="secondary" @click="monitorSeries">
+              <Eye class="h-4 w-4" />
+              Surveiller série
+            </YButton>
+            <YButton size="sm" @click="fillSeries">
+              <DownloadCloud class="h-4 w-4" />
+              {{ t('acquisition.fillSeries') }}
+            </YButton>
+          </template>
+          <YButton variant="secondary" @click="hideFromContinue">
+            <EyeOff class="h-4 w-4" />
+            Masquer du tableau de bord
+          </YButton>
+        </div>
       </div>
 
       <div class="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6">

@@ -30,6 +30,12 @@
     "logout": "Sign out",
     "sectionDiscover": "Discover",
     "sectionCollections": "Collections",
+    "sectionAcquisition": "Acquisition",
+    "acquisitionActivity": "Activity & Queue",
+    "calendar": "Calendar",
+    "discoverRecs": "Recommendations",
+    "requests": "Requests",
+    "adminAcquisition": "Acquisition Setup",
     "sectionAdmin": "Admin"
   },
   "common": {
@@ -319,6 +325,32 @@
     "audit": {
       "searchPlaceholder": "Full-text search (FTS5) across audit logs…",
       "empty": "No audit events recorded."
+    }
+  },
+  "acquisition": {
+    "activityTitle": "Acquisition Activity & Download Queue",
+    "calendarTitle": "Monitored Release Calendar",
+    "discoverTitle": "Discover & Recommendations",
+    "requestsTitle": "User Requests",
+    "adminTitle": "Acquisition, Clients, Indexers & Notifications",
+    "interactiveSearch": "Interactive Search",
+    "grab": "Grab",
+    "rejectImport": "Reject Import",
+    "pollNow": "Poll Clients",
+    "pathDoctor": "Path Doctor (8 steps)",
+    "fillSeries": "Fill Series (1-click)",
+    "monitored": "Monitored",
+    "excluded": "Excluded",
+    "tabs": {
+      "queue": "Active Queue",
+      "pending": "Pending (Delay)",
+      "history": "History",
+      "blocklist": "Blocklist",
+      "indexers": "Indexers & Prowlarr",
+      "clients": "Clients & Path Doctor",
+      "profiles": "Profiles",
+      "importLists": "Import Lists",
+      "notifications": "Notifications Outbox"
     }
   }
 }

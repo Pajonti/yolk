@@ -683,3 +683,391 @@ export interface EpubInfoResponse {
   spine: string[];
   entries: string[];
 }
+
+// ==================== Phase 2: Acquisition, Clients, Monitoring, Requests & Notifications ====================
+
+export interface QualityProfileView {
+  id: string;
+  name: string;
+  mediaType: string;
+  formats: string[];
+  minSizeMb: number;
+  maxSizeMb: number;
+  upgradeAllowed: boolean;
+  cutoffFormat: string | null;
+  removeReplaced: boolean;
+  isDefault: boolean;
+}
+
+export interface MetadataProfileView {
+  id: string;
+  name: string;
+  allowedLanguages: string[];
+  minPopularity: number;
+  skipMissingDate: boolean;
+  skipMissingIsbn: boolean;
+  skipPartsAndSets: boolean;
+  skipSeriesSecondary: boolean;
+  isDefault: boolean;
+}
+
+export interface DelayProfileView {
+  id: string;
+  name: string;
+  preferredProtocol: string;
+  usenetDelayMinutes: number;
+  torrentDelayMinutes: number;
+  bypassIfHighestQuality: boolean;
+  isDefault: boolean;
+}
+
+export interface IndexerView {
+  id: string;
+  prowlarrInstanceId: string | null;
+  prowlarrIndexerId: number | null;
+  name: string;
+  protocol: string;
+  baseUrl: string;
+  hasApiKey: boolean;
+  categories: number[];
+  includeParentCategories: boolean;
+  priority: number;
+  enableRss: boolean;
+  enableAutomatic: boolean;
+  enableInteractive: boolean;
+  freeleechOnly: boolean;
+  dailyQueryLimit: number;
+  queriesUsed24h: number;
+  seedRatioLimit: number | null;
+  seedTimeMinutes: number | null;
+  downloadClientId: string | null;
+  consecutiveFailures: number;
+  cooldownUntil: string | null;
+  lastError: string | null;
+  enabled: boolean;
+}
+
+export interface ProwlarrView {
+  id: string;
+  name: string;
+  baseUrl: string;
+  syncEnabled: boolean;
+  syncCategories: number[];
+  lastSyncedAt: string | null;
+  lastError: string | null;
+}
+
+export interface PathRemapRule {
+  remotePrefix: string;
+  localPrefix: string;
+}
+
+export interface DownloadClientView {
+  id: string;
+  name: string;
+  clientType: string;
+  protocol: string;
+  host: string;
+  port: number;
+  useSsl: boolean;
+  urlBase: string;
+  username: string | null;
+  hasPassword: boolean;
+  hasApiKey: boolean;
+  ebookCategory: string;
+  audiobookCategory: string;
+  comicCategory: string;
+  enableEbook: boolean;
+  enableAudiobook: boolean;
+  enableComic: boolean;
+  removeOnImport: boolean;
+  priority: number;
+  pathRemaps: PathRemapRule[];
+  enabled: boolean;
+  lastHealthStatus: string;
+  lastHealthCheckedAt: string | null;
+  lastError: string | null;
+}
+
+export interface PathDoctorStep {
+  step: number;
+  code: string;
+  title: string;
+  status: 'PASS' | 'WARN' | 'FAIL' | 'SKIP';
+  detail: string;
+}
+
+export interface PathDoctorReport {
+  clientId: string;
+  clientName: string;
+  clientType: string;
+  overallHealthy: boolean;
+  hardlinkSupported: boolean;
+  remoteDownloadDir: string | null;
+  resolvedLocalDownloadDir: string;
+  checkedLibraryRoot: string;
+  steps: PathDoctorStep[];
+  suggestedRemap: { remotePrefix: string; localPrefix: string; reason: string } | null;
+}
+
+export interface RawRelease {
+  indexerId: string;
+  indexerName: string;
+  indexerPriority: number;
+  protocol: string;
+  guid: string;
+  title: string;
+  downloadUrl: string;
+  infoUrl: string | null;
+  infoHash: string | null;
+  sizeBytes: number;
+  seeders: number;
+  peers: number;
+  freeleech: boolean;
+  publishedAt: string | null;
+  categories: number[];
+  detectedFormat: string;
+  detectedLanguage: string | null;
+  retail: boolean;
+  unabridged: boolean;
+  abridged: boolean;
+  extractedNarrator: string | null;
+  extractedYear: number | null;
+  slskdResult: boolean;
+  slskdUsername: string | null;
+  slskdFilename: string | null;
+}
+
+export interface ScoreBreakdown {
+  total: number;
+  formatScore: number;
+  languageScore: number;
+  editionScore: number;
+  narratorScore: number;
+  yearScore: number;
+  popularityScore: number;
+  audioDensityScore: number;
+  identifierMatchScore: number;
+  indexerPriorityScore: number;
+  notes: Record<string, number>;
+}
+
+export interface EvaluatedRelease {
+  release: RawRelease;
+  accepted: boolean;
+  isUpgrade: boolean;
+  meetsCutoff: boolean;
+  score: ScoreBreakdown;
+  rejections: Array<{ spec: string; message: string }>;
+}
+
+export interface SearchDebugTrace {
+  workId: string;
+  workTitle: string;
+  mediaSlot: string;
+  searchedAt: string;
+  queriesExecuted: Array<{ level: number; strategy: string; query: string }>;
+  indexerTraces: Array<{
+    indexerId: string;
+    indexerName: string;
+    status: string;
+    rawItems: number;
+    cannedFeedFiltered: boolean;
+    latencyMs: number;
+    error: string | null;
+  }>;
+  totalRawCount: number;
+  acceptedCount: number;
+  rejectedCount: number;
+}
+
+export interface InteractiveSearchResult {
+  workId: string;
+  mediaSlot: string;
+  accepted: EvaluatedRelease[];
+  rejected: EvaluatedRelease[];
+  debug: SearchDebugTrace;
+}
+
+export interface SlskdSearchResult {
+  username: string;
+  filename: string;
+  sizeBytes: number;
+  bitRate: number;
+  freeUploadSlots: number;
+  queueLength: number;
+  extension: string;
+}
+
+export interface DownloadView {
+  id: string;
+  workId: string;
+  workTitle: string | null;
+  mediaSlot: string;
+  indexerId: string | null;
+  downloadClientId: string | null;
+  protocol: string;
+  releaseTitle: string;
+  releaseGuid: string;
+  infoHash: string | null;
+  externalId: string | null;
+  sizeBytes: number;
+  qualityFormat: string | null;
+  state: string;
+  progressPercent: number;
+  downloadPath: string | null;
+  importedFileId: string | null;
+  isUpgrade: boolean;
+  isSlskd: boolean;
+  heldUntil: string | null;
+  stalledSince: string | null;
+  errorMessage: string | null;
+  grabbedAt: string;
+  completedAt: string | null;
+  importedAt: string | null;
+  updatedAt: string;
+}
+
+export interface PendingReleaseView {
+  id: string;
+  workId: string;
+  workTitle: string | null;
+  mediaSlot: string;
+  reason: string;
+  releaseTitle: string;
+  protocol: string;
+  score: number;
+  releaseAfter: string;
+  createdAt: string;
+}
+
+export interface BlocklistView {
+  id: string;
+  scope: string;
+  workId: string | null;
+  workTitle: string | null;
+  releaseGuid: string | null;
+  infoHash: string | null;
+  releaseTitle: string;
+  reason: string;
+  createdAt: string;
+}
+
+export interface HistoryView {
+  id: number;
+  workId: string | null;
+  workTitle: string | null;
+  downloadId: string | null;
+  eventType: string;
+  mediaSlot: string | null;
+  releaseTitle: string | null;
+  detailsJson: string;
+  createdAt: string;
+}
+
+export interface CalendarItem {
+  workId: string;
+  title: string;
+  authorName: string | null;
+  publishedDate: string;
+  publishedYear: number | null;
+  mediaMode: string;
+  acquisitionStatus: string;
+  monitored: boolean;
+  holdUntil: string | null;
+  hasFile: boolean;
+}
+
+export interface RecommendationView {
+  id: string;
+  provider: string;
+  foreignId: string;
+  title: string;
+  authorName: string | null;
+  coverUrl: string | null;
+  publishedYear: number | null;
+  language: string | null;
+  reason: string | null;
+  score: number;
+}
+
+export interface ImportListView {
+  id: string;
+  name: string;
+  provider: string;
+  sourceRef: string;
+  targetLibraryId: string | null;
+  mediaMode: string;
+  syncIntervalHours: number;
+  autoMonitor: boolean;
+  enabled: boolean;
+  lastSyncedAt: string | null;
+  lastError: string | null;
+}
+
+export interface RequestSearchItem {
+  provider: string;
+  foreignId: string;
+  title: string;
+  authorName: string | null;
+  coverUrl: string | null;
+  publishedYear: number | null;
+  language: string | null;
+  existingWorkId: string | null;
+  existingMediaMode: string | null;
+  alreadyInCatalog: boolean;
+}
+
+export interface RequestView {
+  id: string;
+  userId: string;
+  username: string | null;
+  requestedForUsername: string | null;
+  kind: 'BOOK' | 'AUTHOR';
+  foreignId: string | null;
+  provider: string | null;
+  title: string;
+  authorName: string | null;
+  coverUrl: string | null;
+  mediaMode: 'EBOOK' | 'AUDIOBOOK' | 'BOTH';
+  language: string;
+  status: 'PENDING' | 'APPROVED' | 'DECLINED' | 'FULFILLED' | 'FAILED';
+  autoApproved: boolean;
+  reviewerId: string | null;
+  reviewerNote: string | null;
+  workId: string | null;
+  createdAt: string;
+  resolvedAt: string | null;
+  updatedAt: string;
+}
+
+export interface NotificationChannelView {
+  id: string;
+  name: string;
+  channelType: 'WEBHOOK' | 'NTFY' | 'APPRISE' | 'SMTP';
+  targetPreview: string;
+  hasSecret: boolean;
+  headers: Record<string, string>;
+  template: Record<string, string>;
+  events: string[];
+  enabled: boolean;
+  consecutiveFailures: number;
+  lastError: string | null;
+  lastSentAt: string | null;
+  createdAt: string;
+}
+
+export interface NotificationDeliveryView {
+  id: string;
+  channelId: string;
+  channelName: string;
+  eventType: string;
+  status: string;
+  attemptCount: number;
+  maxAttempts: number;
+  nextAttemptAt: string;
+  httpStatus: number | null;
+  lastError: string | null;
+  createdAt: string;
+  sentAt: string | null;
+}

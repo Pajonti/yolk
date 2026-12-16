@@ -26,6 +26,11 @@ import {
   WifiOff,
   Loader2,
   BookMarked,
+  DownloadCloud,
+  CalendarDays,
+  Compass,
+  MessageSquarePlus,
+  Sliders,
 } from 'lucide-vue-next';
 import { useAuthStore } from '@/stores/auth';
 import { useRealtimeStore } from '@/stores/realtime';
@@ -57,7 +62,9 @@ function onKeyDown(e: KeyboardEvent): void {
 
 onMounted(() => {
   window.addEventListener('keydown', onKeyDown);
-  void libraryStore.refreshAll();
+  if (!auth.isRequesterOnly) {
+    void libraryStore.refreshAll();
+  }
   realtime.connect();
   unsubscribeWs = realtime.subscribe((msg) => {
     if (msg.type === 'SESSION_REVOKED') {
@@ -131,8 +138,8 @@ function navClass(active: boolean) {
         </div>
 
         <nav class="flex-1 overflow-y-auto space-y-4 p-3" aria-label="Main navigation">
-          <!-- Discover -->
-          <div class="space-y-0.5">
+          <!-- Discover (hidden for cloisonne REQUESTER) -->
+          <div v-if="!auth.isRequesterOnly" class="space-y-0.5">
             <div class="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--yolk-fg-muted)]">
               {{ t('nav.sectionDiscover') }}
             </div>
@@ -154,7 +161,7 @@ function navClass(active: boolean) {
           </div>
 
           <!-- Libraries -->
-          <div v-if="libraryStore.libraries.length" class="space-y-0.5">
+          <div v-if="!auth.isRequesterOnly && libraryStore.libraries.length" class="space-y-0.5">
             <div class="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--yolk-fg-muted)]">
               {{ t('nav.libraries') }}
             </div>
@@ -171,7 +178,7 @@ function navClass(active: boolean) {
           </div>
 
           <!-- Collections & Tools -->
-          <div class="space-y-0.5">
+          <div v-if="!auth.isRequesterOnly" class="space-y-0.5">
             <div class="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--yolk-fg-muted)]">
               {{ t('nav.sectionCollections') }}
             </div>
@@ -209,6 +216,58 @@ function navClass(active: boolean) {
               <Upload class="h-4 w-4 shrink-0" />
               {{ t('nav.upload') }}
             </button>
+          </div>
+
+          <!-- Acquisition & Requests (completely hidden if acquisition.enabled & requests.enabled are both false) -->
+          <div
+            v-if="
+              (auth.acquisitionEnabled && auth.hasPermission('CAN_MANAGE_ACQUISITION')) ||
+              (auth.requestsEnabled && (auth.hasPermission('CAN_REQUEST') || auth.hasPermission('CAN_MANAGE_REQUESTS')))
+            "
+            class="space-y-0.5"
+          >
+            <div class="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--yolk-fg-muted)]">
+              {{ t('nav.sectionAcquisition') }}
+            </div>
+            <template v-if="auth.acquisitionEnabled && auth.hasPermission('CAN_MANAGE_ACQUISITION') && !auth.isRequesterOnly">
+              <RouterLink
+                :to="{ name: 'acquisition-activity' }"
+                :style="navStyle(isNavActive('acquisition-activity'))"
+                :class="navClass(isNavActive('acquisition-activity'))"
+              >
+                <span class="flex items-center gap-2.5 truncate"><DownloadCloud class="h-4 w-4 shrink-0" />{{ t('nav.acquisitionActivity') }}</span>
+              </RouterLink>
+              <RouterLink
+                :to="{ name: 'calendar' }"
+                :style="navStyle(isNavActive('calendar'))"
+                :class="navClass(isNavActive('calendar'))"
+              >
+                <span class="flex items-center gap-2.5 truncate"><CalendarDays class="h-4 w-4 shrink-0" />{{ t('nav.calendar') }}</span>
+              </RouterLink>
+              <RouterLink
+                :to="{ name: 'discover' }"
+                :style="navStyle(isNavActive('discover'))"
+                :class="navClass(isNavActive('discover'))"
+              >
+                <span class="flex items-center gap-2.5 truncate"><Compass class="h-4 w-4 shrink-0" />{{ t('nav.discoverRecs') }}</span>
+              </RouterLink>
+            </template>
+            <RouterLink
+              v-if="auth.requestsEnabled && (auth.hasPermission('CAN_REQUEST') || auth.hasPermission('CAN_MANAGE_REQUESTS'))"
+              :to="{ name: 'requests' }"
+              :style="navStyle(isNavActive('requests'))"
+              :class="navClass(isNavActive('requests'))"
+            >
+              <span class="flex items-center gap-2.5 truncate"><MessageSquarePlus class="h-4 w-4 shrink-0" />{{ t('nav.requests') }}</span>
+            </RouterLink>
+            <RouterLink
+              v-if="auth.acquisitionEnabled && auth.hasPermission('CAN_MANAGE_ACQUISITION') && !auth.isRequesterOnly"
+              :to="{ name: 'admin-acquisition' }"
+              :style="navStyle(isNavActive('admin-acquisition'))"
+              :class="navClass(isNavActive('admin-acquisition'))"
+            >
+              <span class="flex items-center gap-2.5 truncate"><Sliders class="h-4 w-4 shrink-0" />{{ t('nav.adminAcquisition') }}</span>
+            </RouterLink>
           </div>
 
           <!-- Account & Admin -->

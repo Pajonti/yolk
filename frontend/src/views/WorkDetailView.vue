@@ -16,12 +16,16 @@ import {
   NotebookPen,
   Trash2,
   RotateCcw,
+  Search,
+  Eye,
+  Ban,
 } from 'lucide-vue-next';
 import YButton from '@/components/ui/YButton.vue';
 import YBadge from '@/components/ui/YBadge.vue';
 import YDialog from '@/components/ui/YDialog.vue';
 import WorkCover from '@/components/catalog/WorkCover.vue';
 import MetadataMatchModal from '@/components/catalog/MetadataMatchModal.vue';
+import InteractiveSearchModal from '@/components/acquisition/InteractiveSearchModal.vue';
 import { apiRequest } from '@/api/client';
 import { useAuthStore } from '@/stores/auth';
 import { useLibraryStore } from '@/stores/library';
@@ -42,7 +46,10 @@ const loading = ref(true);
 const activeCoverSlot = ref<'book' | 'audio'>('book');
 
 const matchOpen = ref(false);
+const interactiveSearchOpen = ref(false);
 const editOpen = ref(false);
+const monitoredState = ref(false);
+const excludedState = ref(false);
 const coverUrlInput = ref('');
 const coverUrlOpen = ref(false);
 
@@ -155,6 +162,18 @@ async function updateRating(stars: number): Promise<void> {
     method: 'PUT',
     body: { personalRating: next },
   });
+}
+
+async function toggleWorkMonitoring(kind: 'monitored' | 'excluded'): Promise<void> {
+  const nextMonitored = kind === 'monitored' ? !monitoredState.value : false;
+  const nextExcluded = kind === 'excluded' ? !excludedState.value : false;
+  const res = await apiRequest<{ monitored: boolean; excluded: boolean }>(`/api/v1/acquisition/works/${workId.value}/monitoring`, {
+    method: 'PUT',
+    body: { monitored: nextMonitored, excluded: nextExcluded },
+  });
+  monitoredState.value = res.monitored;
+  excludedState.value = res.excluded;
+  toast.push(res.excluded ? 'Livre exclu du suivi' : res.monitored ? 'Livre surveillé (WANTED)' : 'Suivi désactivé', 'success');
 }
 
 async function resetProgress(): Promise<void> {
@@ -304,6 +323,24 @@ const primaryReadableFile = computed(() =>
             {{ t('work.readNow') }} ({{ primaryReadableFile.fileType }})
           </YButton>
         </RouterLink>
+
+        <!-- Phase 2 Acquisition Controls -->
+        <div v-if="auth.acquisitionEnabled && auth.hasPermission('CAN_MANAGE_ACQUISITION')" class="space-y-1.5 pt-1">
+          <YButton class="w-full justify-center" variant="secondary" @click="interactiveSearchOpen = true">
+            <Search class="h-4 w-4" />
+            {{ t('acquisition.interactiveSearch') }}
+          </YButton>
+          <div class="grid grid-cols-2 gap-1.5">
+            <YButton size="sm" :variant="monitoredState ? 'primary' : 'secondary'" @click="toggleWorkMonitoring('monitored')">
+              <Eye class="h-3.5 w-3.5" />
+              {{ t('acquisition.monitored') }}
+            </YButton>
+            <YButton size="sm" :variant="excludedState ? 'danger' : 'secondary'" @click="toggleWorkMonitoring('excluded')">
+              <Ban class="h-3.5 w-3.5" />
+              {{ t('acquisition.excluded') }}
+            </YButton>
+          </div>
+        </div>
       </div>
 
       <!-- Metadata & Actions Column -->
@@ -612,5 +649,13 @@ const primaryReadableFile = computed(() =>
         </div>
       </form>
     </YDialog>
+
+    <InteractiveSearchModal
+      v-model:open="interactiveSearchOpen"
+      :work-id="detail.card.id"
+      :work-title="detail.card.title"
+      :default-slot="detail.card.mediaMode === 'AUDIOBOOK' ? 'AUDIOBOOK' : detail.card.mediaMode === 'COMIC' ? 'COMIC' : 'EBOOK'"
+      @grabbed="loadWork"
+    />
   </div>
 </template>
