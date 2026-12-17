@@ -21,6 +21,8 @@
     "unshelved": "Hors étagères",
     "drop": "Yolk Drop",
     "notebook": "Carnet de lecture",
+    "podcasts": "Podcasts",
+    "playlists": "Playlists audio",
     "upload": "Importer des fichiers",
     "account": "Mon compte",
     "adminLibraries": "Bibliothèques & Import",
@@ -352,5 +354,52 @@
       "importLists": "Import Lists",
       "notifications": "Notifications Outbox"
     }
+  },
+  "audio": {
+    "listen": "Écouter",
+    "readAndListen": "Lire + Écouter",
+    "tools": "Outils Audio",
+    "downloadAudio": "Télécharger audio / ZIP",
+    "play": "Lecture",
+    "pause": "Pause",
+    "chapters": "Chapitres",
+    "bookmarks": "Signets",
+    "queue": "File d'attente",
+    "sleepTimer": "Minuteur",
+    "endOfChapter": "Fin du chapitre",
+    "speed": "Vitesse",
+    "chapterMode": "Piste chapitre",
+    "bookMode": "Livre complet",
+    "remaining": "Restant",
+    "addBookmark": "Ajouter un signet",
+    "syncErrorBanner": "Synchronisation audio en échec ({count} tentatives) — vos écoutes restent sauvegardées localement.",
+    "conflictBanner": "Une autre session écoute cet audio ailleurs. Voulez-vous synchroniser votre position ?",
+    "syncToRemote": "Rejoindre",
+    "dismiss": "Ignorer",
+    "directPlay": "Direct Play",
+    "hlsStream": "HLS FFmpeg",
+    "chromecast": "Chromecast"
+  },
+  "podcasts": {
+    "title": "Podcasts",
+    "searchItunes": "Annuaire iTunes (31 régions)",
+    "addByRss": "Ajouter un flux RSS",
+    "importOpml": "Importer OPML",
+    "exportOpml": "Exporter OPML",
+    "sweepNow": "Lancer la relève auto",
+    "checkFeed": "Vérifier le flux",
+    "quickMatch": "Quick Match local",
+    "downloaded": "Téléchargés",
+    "remoteEpisodes": "Épisodes distants",
+    "autoDownload": "Téléchargement auto",
+    "retention": "Rétention glissante",
+    "circuitBreakerAlert": "Téléchargement automatique désactivé après {count} échecs consécutifs."
+  },
+  "playlists": {
+    "title": "Playlists audio",
+    "newPlaylist": "Nouvelle playlist",
+    "playAll": "Tout écouter",
+    "convertFromShelf": "Convertir en playlist audio",
+    "empty": "Aucune playlist audio pour l'instant."
   }
 }

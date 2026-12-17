@@ -2,7 +2,7 @@
 import { onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import { Monitor, Trash2 } from 'lucide-vue-next';
+import { Monitor, Trash2, Smartphone, Copy } from 'lucide-vue-next';
 import YButton from '@/components/ui/YButton.vue';
 import YSwitch from '@/components/ui/YSwitch.vue';
 import YBadge from '@/components/ui/YBadge.vue';
@@ -112,6 +112,16 @@ async function logoutAll(): Promise<void> {
 
 const themeModes: ThemeMode[] = ['light', 'dark', 'system'];
 const accentKeys = Object.keys(ACCENT_SWATCHES) as AccentName[];
+const absServerUrl = typeof window !== 'undefined' ? `${window.location.origin}/abs` : '/abs';
+
+async function copyAbsUrl(): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(absServerUrl);
+    toast.push(t('common.copied'), 'success');
+  } catch {
+    toast.push(absServerUrl, 'info');
+  }
+}
 </script>
 
 <template>
@@ -246,6 +256,29 @@ const accentKeys = Object.keys(ACCENT_SWATCHES) as AccentName[];
         <YButton type="submit" variant="secondary" :loading="savingPwd">{{ t('account.changePassword') }}</YButton>
       </div>
     </form>
+
+    <!-- Audiobookshelf Mobile Apps Connection Card (/abs) -->
+    <section
+      v-if="auth.absAdapterEnabled && !auth.isRequesterOnly && auth.hasPermission('CAN_LISTEN')"
+      class="rounded-xl yolk-surface p-6 space-y-3"
+    >
+      <div class="flex items-center gap-2">
+        <Smartphone class="h-4 w-4" :style="{ color: 'var(--yolk-accent-text)' }" />
+        <h2 class="text-base font-semibold">Applications mobiles Audiobookshelf (Plappa, ShelfPlayer, Lissen, AudioBooth)</h2>
+      </div>
+      <p class="text-xs text-[var(--yolk-fg-muted)]">
+        Connectez vos clients iOS/Android tiers directement à Yolk en renseignant l'URL ci-dessous et vos identifiants habituels :
+      </p>
+      <div class="flex items-center gap-2">
+        <code class="flex-1 rounded-lg border border-[var(--yolk-border)] bg-[var(--yolk-surface-subtle)] px-3 py-2 text-xs font-mono truncate">
+          {{ absServerUrl }}
+        </code>
+        <YButton size="sm" variant="secondary" @click="copyAbsUrl">
+          <Copy class="h-3.5 w-3.5" />
+          {{ t('common.copy') }}
+        </YButton>
+      </div>
+    </section>
 
     <!-- Active sessions -->
     <section class="rounded-xl yolk-surface p-6 space-y-4">

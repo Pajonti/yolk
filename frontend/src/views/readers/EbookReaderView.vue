@@ -15,11 +15,13 @@ import {
   Upload,
   Highlighter,
   Trash2,
+  Headphones,
 } from 'lucide-vue-next';
 import YDialog from '@/components/ui/YDialog.vue';
 import YButton from '@/components/ui/YButton.vue';
 import { apiRequest } from '@/api/client';
 import { useToastStore } from '@/stores/toast';
+import { useAudioPlayerStore } from '@/stores/audioPlayer';
 import {
   buildFoliateUserCss,
   createStreamingEpubLoader,
@@ -52,6 +54,7 @@ const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const toast = useToastStore();
+const audioPlayer = useAudioPlayerStore();
 
 const fileId = computed(() => String(route.params.fileId ?? ''));
 const workId = ref(route.query.workId ? String(route.query.workId) : '');
@@ -355,6 +358,7 @@ onUnmounted(() => {
 <template>
   <div
     class="fixed inset-0 flex flex-col overflow-hidden"
+    :class="audioPlayer.isVisible ? 'pb-20' : ''"
     :style="{ backgroundColor: currentTheme.bg, color: currentTheme.fg }"
   >
     <!-- Top Reader Chrome -->
@@ -376,6 +380,15 @@ onUnmounted(() => {
       </div>
 
       <div class="flex items-center gap-1">
+        <button
+          v-if="workId"
+          type="button"
+          class="rounded-md p-2 hover:bg-black/10 cursor-pointer"
+          :title="t('audio.readAndListen')"
+          @click="audioPlayer.session?.workId === workId ? audioPlayer.togglePlay() : audioPlayer.startWork(workId)"
+        >
+          <Headphones class="h-4 w-4" />
+        </button>
         <button type="button" class="rounded-md p-2 hover:bg-black/10 cursor-pointer" :title="t('reader.toc')" @click="activePanel = activePanel === 'toc' ? 'none' : 'toc'">
           <List class="h-4 w-4" />
         </button>

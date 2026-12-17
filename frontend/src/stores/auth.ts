@@ -23,6 +23,7 @@ export const useAuthStore = defineStore('auth', () => {
   const instanceName = computed(() => String(publicSettings.value['instance.name'] ?? 'Yolk'));
   const acquisitionEnabled = computed(() => publicSettings.value['acquisition.enabled'] !== false);
   const requestsEnabled = computed(() => publicSettings.value['requests.enabled'] !== false);
+  const absAdapterEnabled = computed(() => publicSettings.value['abs.adapter_enabled'] !== false);
   const isRequesterOnly = computed(
     () => user.value !== null && user.value.rolePreset === 'REQUESTER' && !isAdmin.value,
   );
@@ -121,6 +122,7 @@ export const useAuthStore = defineStore('auth', () => {
     instanceName,
     acquisitionEnabled,
     requestsEnabled,
+    absAdapterEnabled,
     isRequesterOnly,
     hasPermission,
     bootstrap,

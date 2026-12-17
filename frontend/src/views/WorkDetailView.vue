@@ -19,6 +19,8 @@ import {
   Search,
   Eye,
   Ban,
+  Headphones,
+  SlidersHorizontal,
 } from 'lucide-vue-next';
 import YButton from '@/components/ui/YButton.vue';
 import YBadge from '@/components/ui/YBadge.vue';
@@ -26,9 +28,11 @@ import YDialog from '@/components/ui/YDialog.vue';
 import WorkCover from '@/components/catalog/WorkCover.vue';
 import MetadataMatchModal from '@/components/catalog/MetadataMatchModal.vue';
 import InteractiveSearchModal from '@/components/acquisition/InteractiveSearchModal.vue';
+import AudioToolsModal from '@/components/audio/AudioToolsModal.vue';
 import { apiRequest } from '@/api/client';
 import { useAuthStore } from '@/stores/auth';
 import { useLibraryStore } from '@/stores/library';
+import { useAudioPlayerStore } from '@/stores/audioPlayer';
 import { useToastStore } from '@/stores/toast';
 import { ALL_READ_STATUSES, type ReadStatus, type WorkDetailView, type WorkProgressView } from '@/api/types';
 
@@ -37,6 +41,7 @@ const route = useRoute();
 const router = useRouter();
 const auth = useAuthStore();
 const libraryStore = useLibraryStore();
+const audioPlayer = useAudioPlayerStore();
 const toast = useToastStore();
 
 const workId = computed(() => String(route.params.id ?? ''));
@@ -47,6 +52,7 @@ const activeCoverSlot = ref<'book' | 'audio'>('book');
 
 const matchOpen = ref(false);
 const interactiveSearchOpen = ref(false);
+const audioToolsOpen = ref(false);
 const editOpen = ref(false);
 const monitoredState = ref(false);
 const excludedState = ref(false);
@@ -245,8 +251,26 @@ function formatSize(bytes: number): string {
 }
 
 const primaryReadableFile = computed(() =>
-  detail.value?.files.find((f) => !f.missing && f.slot !== 'AUDIOBOOK') ?? detail.value?.files.find((f) => !f.missing) ?? null,
+  detail.value?.files.find((f) => !f.missing && f.slot !== 'AUDIOBOOK') ?? null,
 );
+const primaryAudioFile = computed(() =>
+  detail.value?.files.find((f) => !f.missing && f.slot === 'AUDIOBOOK') ?? null,
+);
+
+async function startListening(): Promise<void> {
+  if (!detail.value) return;
+  try {
+    await audioPlayer.startWork(detail.value.card.id);
+  } catch (err) {
+    toast.push(err instanceof Error ? err.message : 'Erreur lecture audio', 'danger');
+  }
+}
+
+async function startReadAndListen(): Promise<void> {
+  if (!detail.value || !primaryReadableFile.value) return;
+  await startListening();
+  void router.push(libraryStore.readerRouteFor(primaryReadableFile.value.fileType, primaryReadableFile.value.id, detail.value.card.id));
+}
 </script>
 
 <template>
@@ -312,7 +336,7 @@ const primaryReadableFile = computed(() =>
           </button>
         </div>
 
-        <!-- Primary Launch Reader Button -->
+        <!-- Primary Launch Reader / Audio Buttons -->
         <RouterLink
           v-if="primaryReadableFile"
           :to="libraryStore.readerRouteFor(primaryReadableFile.fileType, primaryReadableFile.id, detail.card.id)"
@@ -323,6 +347,36 @@ const primaryReadableFile = computed(() =>
             {{ t('work.readNow') }} ({{ primaryReadableFile.fileType }})
           </YButton>
         </RouterLink>
+
+        <template v-if="primaryAudioFile">
+          <YButton class="w-full justify-center" :variant="primaryReadableFile ? 'secondary' : 'primary'" @click="startListening">
+            <Headphones class="h-4 w-4" />
+            {{ t('audio.listen') }} ({{ primaryAudioFile.fileType }})
+          </YButton>
+          <YButton v-if="primaryReadableFile" class="w-full justify-center" variant="secondary" @click="startReadAndListen">
+            <Headphones class="h-4 w-4" />
+            {{ t('audio.readAndListen') }}
+          </YButton>
+          <div class="grid grid-cols-2 gap-1.5">
+            <YButton
+              v-if="auth.hasPermission('CAN_EDIT_METADATA')"
+              size="sm"
+              variant="secondary"
+              @click="audioToolsOpen = true"
+            >
+              <SlidersHorizontal class="h-3.5 w-3.5" />
+              {{ t('audio.tools') }}
+            </YButton>
+            <a
+              v-if="auth.hasPermission('CAN_DOWNLOAD')"
+              :href="`/api/v1/audio/download/work/${detail.card.id}`"
+              class="inline-flex items-center justify-center gap-1 rounded-lg border border-[var(--yolk-border)] bg-[var(--yolk-surface)] px-2 py-1.5 text-xs font-medium hover:bg-[var(--yolk-surface-subtle)]"
+            >
+              <Download class="h-3.5 w-3.5" />
+              ZIP/Audio
+            </a>
+          </div>
+        </template>
 
         <!-- Phase 2 Acquisition Controls -->
         <div v-if="auth.acquisitionEnabled && auth.hasPermission('CAN_MANAGE_ACQUISITION')" class="space-y-1.5 pt-1">
@@ -656,6 +710,13 @@ const primaryReadableFile = computed(() =>
       :work-title="detail.card.title"
       :default-slot="detail.card.mediaMode === 'AUDIOBOOK' ? 'AUDIOBOOK' : detail.card.mediaMode === 'COMIC' ? 'COMIC' : 'EBOOK'"
       @grabbed="loadWork"
+    />
+
+    <AudioToolsModal
+      v-if="primaryAudioFile"
+      v-model:open="audioToolsOpen"
+      :work-id="detail.card.id"
+      @updated="loadWork"
     />
   </div>
 </template>

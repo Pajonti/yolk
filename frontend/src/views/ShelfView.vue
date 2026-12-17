@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Bookmark, Plus, Trash2, ArrowUp, ArrowDown, Globe, Lock } from 'lucide-vue-next';
+import { Bookmark, Plus, Trash2, ArrowUp, ArrowDown, Globe, Lock, ListMusic } from 'lucide-vue-next';
+import { useRouter } from 'vue-router';
 import YButton from '@/components/ui/YButton.vue';
 import YDialog from '@/components/ui/YDialog.vue';
 import WorkCard from '@/components/catalog/WorkCard.vue';
@@ -12,6 +13,7 @@ import { useToastStore } from '@/stores/toast';
 import type { ShelfView, WorkCardView } from '@/api/types';
 
 const { t } = useI18n();
+const router = useRouter();
 const auth = useAuthStore();
 const libraryStore = useLibraryStore();
 const toast = useToastStore();
@@ -85,6 +87,15 @@ async function removeFromShelf(workId: string): Promise<void> {
   await loadShelves();
 }
 
+async function convertShelfToPlaylist(): Promise<void> {
+  if (!activeShelfId.value) return;
+  const created = await apiRequest<{ id: string; itemCount: number }>(`/api/v1/playlists/from-shelf/${activeShelfId.value}`, {
+    method: 'POST',
+  });
+  toast.push(`Playlist audio créée (${created.itemCount} titre(s))`, 'success');
+  void router.push({ name: 'playlists' });
+}
+
 onMounted(() => void loadShelves());
 </script>
 
@@ -92,10 +103,16 @@ onMounted(() => void loadShelves());
   <div class="space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <h1 class="text-2xl font-semibold tracking-tight">{{ t('shelves.title') }}</h1>
-      <YButton @click="createOpen = true">
-        <Plus class="h-4 w-4" />
-        {{ t('shelves.newShelf') }}
-      </YButton>
+      <div class="flex items-center gap-2">
+        <YButton v-if="activeShelfId" variant="secondary" @click="convertShelfToPlaylist">
+          <ListMusic class="h-4 w-4" />
+          {{ t('playlists.convertFromShelf') }}
+        </YButton>
+        <YButton @click="createOpen = true">
+          <Plus class="h-4 w-4" />
+          {{ t('shelves.newShelf') }}
+        </YButton>
+      </div>
     </div>
 
     <div class="grid gap-5 lg:grid-cols-[260px_1fr] items-start">

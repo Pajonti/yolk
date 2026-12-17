@@ -21,6 +21,8 @@
     "unshelved": "Unshelved",
     "drop": "Yolk Drop",
     "notebook": "Notebook",
+    "podcasts": "Podcasts",
+    "playlists": "Audio Playlists",
     "upload": "Upload files",
     "account": "My Account",
     "adminLibraries": "Libraries & Import",
@@ -352,5 +354,52 @@
       "importLists": "Import Lists",
       "notifications": "Notifications Outbox"
     }
+  },
+  "audio": {
+    "listen": "Listen",
+    "readAndListen": "Read + Listen",
+    "tools": "Audio Tools",
+    "downloadAudio": "Download Audio / ZIP",
+    "play": "Play",
+    "pause": "Pause",
+    "chapters": "Chapters",
+    "bookmarks": "Bookmarks",
+    "queue": "Queue",
+    "sleepTimer": "Sleep Timer",
+    "endOfChapter": "End of Chapter",
+    "speed": "Speed",
+    "chapterMode": "Chapter Track",
+    "bookMode": "Full Book",
+    "remaining": "Remaining",
+    "addBookmark": "Add Bookmark",
+    "syncErrorBanner": "Audio sync failed ({count} attempts) — progress will be reconciled when back online.",
+    "conflictBanner": "Another device updated playback for this item. Sync to latest position?",
+    "syncToRemote": "Jump to position",
+    "dismiss": "Dismiss",
+    "directPlay": "Direct Play",
+    "hlsStream": "FFmpeg HLS",
+    "chromecast": "Chromecast"
+  },
+  "podcasts": {
+    "title": "Podcasts",
+    "searchItunes": "iTunes Directory (31 regions)",
+    "addByRss": "Add RSS Feed",
+    "importOpml": "Import OPML",
+    "exportOpml": "Export OPML",
+    "sweepNow": "Run Auto Sweep",
+    "checkFeed": "Check Feed",
+    "quickMatch": "Quick Match Local",
+    "downloaded": "Downloaded",
+    "remoteEpisodes": "Remote Episodes",
+    "autoDownload": "Auto-Download",
+    "retention": "Rolling Retention",
+    "circuitBreakerAlert": "Auto-download disabled after {count} consecutive feed failures."
+  },
+  "playlists": {
+    "title": "Audio Playlists",
+    "newPlaylist": "New Playlist",
+    "playAll": "Play All",
+    "convertFromShelf": "Convert to Audio Playlist",
+    "empty": "No audio playlists yet."
   }
 }

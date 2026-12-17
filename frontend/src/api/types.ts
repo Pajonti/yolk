@@ -1071,3 +1071,257 @@ export interface NotificationDeliveryView {
   createdAt: string;
   sentAt: string | null;
 }
+
+// ---- Phase 3: Audio Streaming, FFmpeg Tools, Podcasts & Playlists ----
+
+export interface AudioTrackView {
+  index: number;
+  fileName: string;
+  startOffset: number;
+  duration: number;
+  mimeType: string;
+  streamUrl: string;
+}
+
+export interface AudioChapterView {
+  id: number;
+  start: number;
+  end: number;
+  title: string;
+  locked: boolean;
+}
+
+export interface AudioBookmarkView {
+  id: string;
+  workId: string;
+  timeSeconds: number;
+  title: string;
+  noteContent: string | null;
+  color: string;
+  chapterTitle: string | null;
+  createdAt: string;
+}
+
+export interface PlaybackSessionView {
+  sessionId: string;
+  itemType: 'WORK' | 'PODCAST_EPISODE';
+  workId: string | null;
+  podcastId: string | null;
+  podcastEpisodeId: string | null;
+  mediaFileId: string | null;
+  title: string;
+  author: string | null;
+  coverUrl: string | null;
+  playMethod: 'DIRECT' | 'HLS';
+  negotiationReason: string;
+  hlsPlaylistUrl: string | null;
+  currentTimeSeconds: number;
+  durationSeconds: number;
+  tracks: AudioTrackView[];
+  chapters: AudioChapterView[];
+  bookmarks: AudioBookmarkView[];
+}
+
+export interface ChapterEditorItem {
+  id: number;
+  start: number;
+  end: number;
+  title: string;
+  locked: boolean;
+  startFormatted: string;
+  endFormatted: string;
+}
+
+export interface ChapterEditorView {
+  workId: string;
+  mediaFileId: string;
+  workTitle: string;
+  durationSeconds: number;
+  asin: string | null;
+  tracks: AudioTrackView[];
+  chapters: ChapterEditorItem[];
+}
+
+export interface AudnexusLookupResponse {
+  asin: string;
+  region: string;
+  applied: boolean;
+  applyMode: string;
+  matchedCount: number;
+  chapters: ChapterEditorItem[];
+}
+
+export interface EmbedPreviewResponse {
+  workId: string;
+  mediaFileId: string;
+  storagePolicy: string;
+  hasCover: boolean;
+  coverSlot: string | null;
+  chapterCount: number;
+  trackCount: number;
+  hardlinkedTrackCount: number;
+  tags: Record<string, string>;
+}
+
+export interface EmbedResult {
+  jobId: string;
+  workId: string;
+  filesProcessed: number;
+  hardlinksBrokenSafely: number;
+  coverEmbedded: boolean;
+  chaptersEmbedded: number;
+  updatedChecksums: string[];
+}
+
+export interface MergeM4bResult {
+  jobId: string;
+  status: string;
+  workId: string;
+  mediaFileId: string;
+  outputFileName: string | null;
+  codecUsed: string | null;
+  streamCopied: boolean;
+  durationSeconds: number;
+  sizeBytes: number;
+  chaptersEmbedded: number;
+  backupDir: string | null;
+}
+
+export interface PodcastSummaryView {
+  id: string;
+  libraryId: string;
+  title: string;
+  author: string | null;
+  description: string | null;
+  feedUrl: string;
+  coverUrl: string | null;
+  itunesId: string | null;
+  language: string | null;
+  podcastType: string;
+  explicit: boolean;
+  autoDownload: boolean;
+  autoDownloadCron: string;
+  maxEpisodesToKeep: number;
+  maxNewEpisodes: number;
+  lastEpisodeCheckAt: string | null;
+  failedCheckCount: number;
+  lastError: string | null;
+  genres: string[];
+  tags: string[];
+  downloadedEpisodeCount: number;
+  addedAt: string;
+}
+
+export interface EpisodeProgressView {
+  currentTimeSeconds: number;
+  durationSeconds: number;
+  progressPercent: number;
+  isFinished: boolean;
+  updatedAt: string;
+}
+
+export interface PodcastEpisodeView {
+  id: string;
+  podcastId: string;
+  guid: string;
+  season: string | null;
+  episodeNumber: string | null;
+  episodeType: string;
+  title: string;
+  subtitle: string | null;
+  description: string | null;
+  pubDate: string | null;
+  publishedAt: string;
+  enclosureUrl: string | null;
+  enclosureSizeBytes: number;
+  enclosureType: string | null;
+  fileSizeBytes: number;
+  durationSeconds: number;
+  isDownloaded: boolean;
+  streamUrl: string | null;
+  chapters: AudioChapterView[];
+  progress: EpisodeProgressView | null;
+}
+
+export interface PodcastDetailView {
+  podcast: PodcastSummaryView;
+  episodes: PodcastEpisodeView[];
+}
+
+export interface RemoteEpisodeView {
+  guid: string;
+  title: string;
+  subtitle: string | null;
+  description: string | null;
+  season: string | null;
+  episodeNumber: string | null;
+  episodeType: string;
+  pubDate: string | null;
+  publishedAt: string;
+  enclosureUrl: string | null;
+  enclosureSizeBytes: number;
+  enclosureType: string | null;
+  durationSeconds: number;
+  chapterCount: number;
+  alreadyDownloaded: boolean;
+  existingEpisodeId: string | null;
+}
+
+export interface FeedCheckResult {
+  podcastId: string;
+  checkedAt: string;
+  totalRemoteEpisodes: number;
+  alreadyDownloadedCount: number;
+  remoteEpisodes: RemoteEpisodeView[];
+}
+
+export interface ItunesPodcastResult {
+  itunesId: string;
+  title: string;
+  author: string;
+  feedUrl: string;
+  imageUrl: string;
+  itunesPageUrl: string;
+  primaryGenre: string;
+  genres: string[];
+  trackCount: number;
+  explicit: boolean;
+  alreadyInLibrary: boolean;
+}
+
+export interface OpmlFeedPreview {
+  title: string;
+  feedUrl: string;
+  htmlUrl: string;
+  alreadySubscribed: boolean;
+}
+
+export interface ResolvedPlaylistItemView {
+  id: string;
+  itemType: 'WORK' | 'PODCAST_EPISODE';
+  itemId: string;
+  podcastId: string | null;
+  sortOrder: number;
+  title: string;
+  subtitle: string | null;
+  coverUrl: string | null;
+  durationSeconds: number;
+  currentTimeSeconds: number;
+  progressPercent: number;
+  isFinished: boolean;
+  playable: boolean;
+  addedAt: string;
+}
+
+export interface PlaylistView {
+  id: string;
+  userId: string;
+  libraryId: string | null;
+  name: string;
+  description: string | null;
+  itemCount: number;
+  totalDurationSeconds: number;
+  items: ResolvedPlaylistItemView[];
+  createdAt: string;
+  updatedAt: string;
+}

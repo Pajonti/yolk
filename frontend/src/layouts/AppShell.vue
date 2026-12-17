@@ -21,7 +21,8 @@ import {
   Menu,
   X,
   BookOpen,
-  Headphones,
+  Podcast,
+  ListMusic,
   Wifi,
   WifiOff,
   Loader2,
@@ -35,6 +36,7 @@ import {
 import { useAuthStore } from '@/stores/auth';
 import { useRealtimeStore } from '@/stores/realtime';
 import { useLibraryStore } from '@/stores/library';
+import { useAudioPlayerStore } from '@/stores/audioPlayer';
 import { useToastStore } from '@/stores/toast';
 import CommandPalette from '@/components/CommandPalette.vue';
 import UploadDialog from '@/components/catalog/UploadDialog.vue';
@@ -45,6 +47,7 @@ const router = useRouter();
 const auth = useAuthStore();
 const realtime = useRealtimeStore();
 const libraryStore = useLibraryStore();
+const audioPlayer = useAudioPlayerStore();
 const toast = useToastStore();
 
 const mobileMenuOpen = ref(false);
@@ -75,6 +78,7 @@ onMounted(() => {
       return;
     }
     libraryStore.handleRealtimeEvent(msg.type, msg.payload ?? {});
+    audioPlayer.handleRealtimeEvent(msg.type, msg.payload ?? {});
   });
 });
 
@@ -191,6 +195,12 @@ function navClass(active: boolean) {
             </RouterLink>
             <RouterLink :to="{ name: 'notebook' }" :style="navStyle(isNavActive('notebook'))" :class="navClass(isNavActive('notebook'))">
               <span class="flex items-center gap-2.5 truncate"><NotebookPen class="h-4 w-4 shrink-0" />{{ t('nav.notebook') }}</span>
+            </RouterLink>
+            <RouterLink :to="{ name: 'podcasts' }" :style="navStyle(isNavActive('podcasts') || isNavActive('podcast-detail'))" :class="navClass(isNavActive('podcasts') || isNavActive('podcast-detail'))">
+              <span class="flex items-center gap-2.5 truncate"><Podcast class="h-4 w-4 shrink-0" />{{ t('nav.podcasts') }}</span>
+            </RouterLink>
+            <RouterLink :to="{ name: 'playlists' }" :style="navStyle(isNavActive('playlists'))" :class="navClass(isNavActive('playlists'))">
+              <span class="flex items-center gap-2.5 truncate"><ListMusic class="h-4 w-4 shrink-0" />{{ t('nav.playlists') }}</span>
             </RouterLink>
             <RouterLink
               v-if="auth.hasPermission('CAN_ACCESS_DROP')"
@@ -399,23 +409,16 @@ function navClass(active: boolean) {
           <RouterLink :to="{ name: 'shelves' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.shelves') }}</RouterLink>
           <RouterLink :to="{ name: 'magic-shelves' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.magicShelves') }}</RouterLink>
           <RouterLink :to="{ name: 'notebook' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.notebook') }}</RouterLink>
+          <RouterLink :to="{ name: 'podcasts' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.podcasts') }}</RouterLink>
+          <RouterLink :to="{ name: 'playlists' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.playlists') }}</RouterLink>
           <RouterLink v-if="auth.hasPermission('CAN_ACCESS_DROP')" :to="{ name: 'drop' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.drop') }}</RouterLink>
           <RouterLink v-if="auth.isAdmin" :to="{ name: 'admin-libraries' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.adminLibraries') }}</RouterLink>
           <RouterLink :to="{ name: 'account' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.account') }}</RouterLink>
         </nav>
 
-        <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto">
+        <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto" :class="audioPlayer.isVisible ? 'pb-28' : ''">
           <RouterView />
         </main>
-
-        <!-- Persistent Audio Player Slot reserved for Phase 3 -->
-        <footer
-          id="yolk-audio-player-slot"
-          class="border-t border-[var(--yolk-border)] bg-[var(--yolk-surface-subtle)] px-4 py-2 text-xs text-[var(--yolk-fg-muted)] flex items-center gap-2"
-        >
-          <Headphones class="h-3.5 w-3.5" />
-          <span>{{ t('app.audioSlotPlaceholder') }}</span>
-        </footer>
       </div>
     </div>
 
