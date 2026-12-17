@@ -150,6 +150,8 @@ public class SettingsRegistry {
         register("podcasts.auto_download_enabled", "PODCASTS", SettingType.BOOLEAN, "true", "Enable scheduled automatic podcast episode downloads", false, Set.of(), null, null);
         register("podcasts.circuit_breaker_threshold", "PODCASTS", SettingType.INTEGER, "24", "Consecutive feed failures before disabling auto-download on a dead podcast feed", false, Set.of(), 3, 200);
         register("podcasts.default_max_new_episodes", "PODCASTS", SettingType.INTEGER, "3", "Default maximum new episodes downloaded per scheduled podcast sweep", false, Set.of(), 1, 50);
+        register("podcasts.default_cron", "PODCASTS", SettingType.STRING, "0 0 * * *", "Default 5-field cron schedule for automatic podcast checks", false, Set.of(), null, null);
+        register("podcasts.default_max_episodes_to_keep", "PODCASTS", SettingType.INTEGER, "0", "Default rolling retention cap per podcast (0 = unlimited)", false, Set.of(), 0, 500);
 
         register("abs.adapter_enabled", "PROTOCOLS", SettingType.BOOLEAN, "true", "Enable Audiobookshelf-compatible REST adapter under /abs (Plappa, ShelfPlayer, Lissen, AudioBooth)", true, Set.of(), null, null);
 
