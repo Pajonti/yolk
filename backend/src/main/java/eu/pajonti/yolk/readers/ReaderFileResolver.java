@@ -49,6 +49,13 @@ public class ReaderFileResolver {
         return resolveInternal(principal, fileId);
     }
 
+    public ResolvedMediaFile resolveForListen(YolkPrincipal principal, String fileId) {
+        if (!principal.has(Permission.CAN_LISTEN) && !principal.has(Permission.CAN_READ) && !principal.has(Permission.CAN_DOWNLOAD)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Missing CAN_LISTEN permission");
+        }
+        return resolveInternal(principal, fileId);
+    }
+
     public ResolvedMediaFile resolveForWrite(YolkPrincipal principal, String fileId) {
         if (!principal.has(Permission.CAN_EDIT_METADATA)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Missing CAN_EDIT_METADATA permission");
@@ -110,7 +117,8 @@ public class ReaderFileResolver {
         if (!filePath.startsWith(rootPath)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Path outside library root");
         }
-        if (!Files.isRegularFile(filePath)) {
+        boolean expectDir = mf.getIsFolderBased() != null && mf.getIsFolderBased() == 1;
+        if (expectDir ? !Files.isDirectory(filePath) : !Files.isRegularFile(filePath)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "File missing on disk");
         }
         return new ResolvedMediaFile(mf, work, lib, filePath);
