@@ -265,7 +265,7 @@ class SecurityAndAuthIntegrationTest {
                 new YolkProperties.BackupProperties(7, "0 0 3 * * *"),
                 new YolkProperties.LogProperties(1000, 14)
         );
-        SecurityConfig badConfig = new SecurityConfig(badProxyProps, null, null, userService, null);
+        SecurityConfig badConfig = new SecurityConfig(badProxyProps, null, null, userService, null, null);
         assertThatThrownBy(badConfig::validateStartupSecurityPosture)
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("Fail-closed");

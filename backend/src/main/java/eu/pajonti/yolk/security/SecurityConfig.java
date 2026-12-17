@@ -2,6 +2,8 @@ package eu.pajonti.yolk.security;
 
 import eu.pajonti.yolk.config.YolkProperties;
 import eu.pajonti.yolk.jooq.tables.records.UsersRecord;
+import eu.pajonti.yolk.protocols.abs.AbsAuthController;
+import eu.pajonti.yolk.protocols.abs.AbsTokenService;
 import eu.pajonti.yolk.users.AuditAction;
 import eu.pajonti.yolk.users.AuditService;
 import eu.pajonti.yolk.users.UserService;
@@ -14,6 +16,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -83,19 +86,22 @@ public class SecurityConfig {
     private final ApiKeyService apiKeyService;
     private final UserService userService;
     private final AuditService auditService;
+    private final AbsTokenService absTokenService;
 
     public SecurityConfig(
             YolkProperties properties,
             SessionService sessionService,
             ApiKeyService apiKeyService,
             UserService userService,
-            AuditService auditService
+            AuditService auditService,
+            AbsTokenService absTokenService
     ) {
         this.properties = properties;
         this.sessionService = sessionService;
         this.apiKeyService = apiKeyService;
         this.userService = userService;
         this.auditService = auditService;
+        this.absTokenService = absTokenService;
     }
 
     @PostConstruct
@@ -110,6 +116,30 @@ public class SecurityConfig {
     }
 
     @Bean
+    @Order(2)
+    public SecurityFilterChain absSecurityFilterChain(HttpSecurity http) throws Exception {
+        http
+                .securityMatcher("/abs/**")
+                .csrf(AbstractHttpConfigurer::disable)
+                .formLogin(AbstractHttpConfigurer::disable)
+                .httpBasic(AbstractHttpConfigurer::disable)
+                .logout(AbstractHttpConfigurer::disable)
+                .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/abs/ping", "/abs/status", "/abs/login").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .exceptionHandling(ex -> ex
+                        .authenticationEntryPoint((req, resp, e) -> writeJsonError(resp, HttpStatus.UNAUTHORIZED, "ABS authentication required"))
+                        .accessDeniedHandler((req, resp, e) -> writeJsonError(resp, HttpStatus.FORBIDDEN, "ABS access denied"))
+                )
+                .addFilterBefore(new SecurityHeadersFilter(), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(new AbsAuthFilter(absTokenService), UsernamePasswordAuthenticationFilter.class);
+        return http.build();
+    }
+
+    @Bean
+    @Order(10)
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
@@ -128,6 +158,7 @@ public class SecurityConfig {
                         .requestMatchers("/", "/setup", "/login", "/account/**", "/admin/**",
                                 "/catalog", "/libraries/**", "/works/**", "/series/**", "/authors/**",
                                 "/shelves/**", "/magic-shelves/**", "/unshelved", "/drop", "/notebook",
+                                "/podcasts", "/podcasts/**", "/playlists",
                                 "/read/**", "/pdf-reader-frame", "/pdf-reader-frame/**",
                                 "/index.html", "/assets/**", "/theme-bootstrap.js", "/manifest.webmanifest",
                                 "/favicon.ico", "/favicon.svg", "/ws").permitAll()
@@ -145,6 +176,87 @@ public class SecurityConfig {
                 .addFilterAfter(new RequesterAllowListFilter(), CsrfDoubleSubmitFilter.class);
 
         return http.build();
+    }
+
+    private static class AbsAuthFilter extends OncePerRequestFilter {
+        private final AbsTokenService absTokenService;
+
+        AbsAuthFilter(AbsTokenService absTokenService) {
+            this.absTokenService = absTokenService;
+        }
+
+        @Override
+        protected void doFilterInternal(HttpServletRequest req, HttpServletResponse resp, FilterChain chain)
+                throws ServletException, IOException {
+            if (!absTokenService.isAdapterEnabled()) {
+                writeJsonError(resp, HttpStatus.SERVICE_UNAVAILABLE, "Audiobookshelf adapter is disabled");
+                return;
+            }
+            String path = relativePath(req);
+            if ("/abs/ping".equals(path) || "/abs/status".equals(path) || "/abs/login".equals(path)) {
+                chain.doFilter(req, resp);
+                return;
+            }
+
+            String token = null;
+            String authHeader = req.getHeader("Authorization");
+            if (authHeader != null && authHeader.regionMatches(true, 0, "Bearer ", 0, 7)) {
+                token = authHeader.substring(7).trim();
+            } else if (isSafeAbsQueryTokenPath(req, path)) {
+                String qTok = req.getParameter("token");
+                if (qTok != null && !qTok.isBlank()) {
+                    token = qTok.trim();
+                }
+            }
+
+            if (token == null || token.isBlank()) {
+                writeJsonError(resp, HttpStatus.UNAUTHORIZED, "Missing ABS Bearer token");
+                return;
+            }
+
+            AbsTokenService.TokenResolution res = absTokenService.resolveToken(token);
+            switch (res.error()) {
+                case DISABLED -> {
+                    writeJsonError(resp, HttpStatus.SERVICE_UNAVAILABLE, "Audiobookshelf adapter is disabled");
+                    return;
+                }
+                case FORBIDDEN_REQUESTER -> {
+                    writeJsonError(resp, HttpStatus.FORBIDDEN, "Requester accounts cannot access /abs");
+                    return;
+                }
+                case FORBIDDEN_NO_LISTEN -> {
+                    writeJsonError(resp, HttpStatus.FORBIDDEN, "Missing CAN_LISTEN permission");
+                    return;
+                }
+                case INVALID -> {
+                    writeJsonError(resp, HttpStatus.UNAUTHORIZED, "Invalid or expired ABS token");
+                    return;
+                }
+                case NONE -> {
+                    YolkPrincipal principal = res.principal();
+                    List<SimpleGrantedAuthority> authorities = new java.util.ArrayList<>();
+                    authorities.add(new SimpleGrantedAuthority("ROLE_" + principal.rolePreset().name()));
+                    if (principal.isAdmin()) {
+                        authorities.add(new SimpleGrantedAuthority("ROLE_ADMIN"));
+                    }
+                    for (Permission perm : principal.permissions()) {
+                        authorities.add(new SimpleGrantedAuthority("PERM_" + perm.name()));
+                    }
+                    var auth = new UsernamePasswordAuthenticationToken(principal, null, authorities);
+                    SecurityContextHolder.getContext().setAuthentication(auth);
+                    req.setAttribute(AbsAuthController.ATTR_ABS_RAW_TOKEN, res.rawToken());
+                    chain.doFilter(req, resp);
+                }
+            }
+        }
+
+        private static boolean isSafeAbsQueryTokenPath(HttpServletRequest req, String path) {
+            if (!"GET".equalsIgnoreCase(req.getMethod()) && !"HEAD".equalsIgnoreCase(req.getMethod())) {
+                return false;
+            }
+            return path.startsWith("/abs/hls/")
+                    || (path.startsWith("/abs/api/items/") && (path.endsWith("/cover") || path.contains("/file/")));
+        }
     }
 
     private static class SecurityHeadersFilter extends OncePerRequestFilter {
