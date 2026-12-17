@@ -116,6 +116,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/playlists/{id}/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Manually reorder playlist items */
+        put: operations["reorder_1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/libraries/{id}/users": {
         parameters: {
             query?: never;
@@ -157,6 +174,24 @@ export interface paths {
         };
         get?: never;
         put: operations["saveLayout"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/works/{workId}/chapters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get chapter editor state (chapters, tracks, duration, ASIN) */
+        get: operations["getChapters"];
+        /** Save chapters, apply shift times, bulk pattern rename, regenerate from tracks or re-parse OverDrive markers */
+        put: operations["updateChapters"];
         post?: never;
         delete?: never;
         options?: never;
@@ -709,6 +744,212 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/podcasts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List subscribed podcasts (optionally filtered by libraryId or FTS5 search q) */
+        get: operations["listPodcasts"];
+        put?: never;
+        /** Subscribe to a podcast by RSS feed URL */
+        post: operations["subscribe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/podcasts/{id}/quick-match": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Quick Match locally dropped audio files in the podcast folder */
+        post: operations["quickMatch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/podcasts/{id}/episodes/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Download selected podcast episodes via serialized queue + FFmpeg -c:a copy tagging pipe */
+        post: operations["downloadEpisodes"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/podcasts/{id}/episodes/batch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Batch action on episodes (MARK_FINISHED, MARK_UNFINISHED, DELETE_DB_ONLY, DELETE_DISK_AND_DB) */
+        post: operations["batchEpisodes"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/podcasts/{id}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Fetch RSS feed and list remote episodes with alreadyDownloaded detection */
+        post: operations["checkFeed"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/podcasts/sweep": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Manually trigger the mutualized auto-download & retention cron sweep */
+        post: operations["triggerSweep"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/podcasts/opml/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Parse OPML XML and preview feeds before selective subscription */
+        post: operations["previewOpml"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/podcasts/opml/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Subscribe to selected feeds from OPML preview */
+        post: operations["importOpml"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/playlists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the current user's audio playlists with resolved items */
+        get: operations["list_2"];
+        put?: never;
+        /** Create a new polymorphic audio playlist */
+        post: operations["create_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/playlists/{id}/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Batch add audiobooks (WORK) and/or podcast episodes (PODCAST_EPISODE) to a playlist */
+        post: operations["addItems"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/playlists/{id}/items/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Batch remove items from a playlist */
+        post: operations["removeItems"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/playlists/from-shelf/{shelfId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 1-click conversion of an audio shelf into a ready-to-play playlist */
+        post: operations["createFromShelf"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notifications/deliveries/{id}/retry": {
         parameters: {
             query?: never;
@@ -764,9 +1005,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_2"];
+        get: operations["list_3"];
         put?: never;
-        post: operations["create_2"];
+        post: operations["create_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -828,9 +1069,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_3"];
+        get: operations["list_4"];
         put?: never;
-        post: operations["create_3"];
+        post: operations["create_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1061,6 +1302,194 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/audio/works/{workId}/merge-m4b": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Merge multi-track audiobook or re-encode single file into chaptered M4B with cover and tags */
+        post: operations["mergeToM4b"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/works/{workId}/embed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Embed metadata tags, JPEG cover and chapters via FFmpeg (ADR-03 SAFE_COPY_ON_WRITE) */
+        post: operations["embedMetadata"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/works/{workId}/chapters/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Lookup audiobook chapters from Audnexus / Audible across 10 regions */
+        post: operations["lookupChapters"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/works/{workId}/bookmarks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List timestamped audio bookmarks for a work */
+        get: operations["listBookmarks"];
+        put?: never;
+        /** Create an audio bookmark stored in unified notebook_entries */
+        post: operations["createBookmark"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/tools/jobs/{jobId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel a running FFmpeg audio tool job */
+        post: operations["cancelJob"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/sessions/{sessionId}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sync playback progress and broadcast cross-device AUDIO_PROGRESS_SYNC */
+        post: operations["syncSession"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/sessions/{sessionId}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Close playback session, record ConsumptionSession and cleanup HLS segments */
+        post: operations["closeSession"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/sessions/sync-local": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reconcile offline listening sessions using updated_at timestamps */
+        post: operations["syncLocal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/play/work/{workId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start Direct Play or HLS playback session for an audiobook work */
+        post: operations["playWork"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/play/episode/{episodeId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start playback session for a podcast episode */
+        post: operations["playEpisode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/hls/{sessionId}/seek": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dynamic FFmpeg HLS seek restarting stream at target seconds and broadcasting STREAM_RESET */
+        post: operations["seekHls"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/api-keys": {
         parameters: {
             query?: never;
@@ -1068,9 +1497,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_4"];
+        get: operations["list_5"];
         put?: never;
-        post: operations["create_4"];
+        post: operations["create_5"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1466,10 +1895,10 @@ export interface paths {
             cookie?: never;
         };
         /** List download clients */
-        get: operations["list_5"];
+        get: operations["list_6"];
         put?: never;
         /** Create download client */
-        post: operations["create_5"];
+        post: operations["create_6"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1574,6 +2003,44 @@ export interface paths {
         patch: operations["patchSettings"];
         trace?: never;
     };
+    "/api/v1/podcasts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get podcast details, episodes and user playback progress */
+        get: operations["getPodcast"];
+        put?: never;
+        post?: never;
+        /** Unsubscribe and delete a podcast (optionally deleting downloaded audio files) */
+        delete: operations["deletePodcast"];
+        options?: never;
+        head?: never;
+        /** Update podcast settings (auto-download cron, retention, metadata) */
+        patch: operations["updatePodcast"];
+        trace?: never;
+    };
+    "/api/v1/playlists/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a playlist with resolved audiobook & podcast episode queue metadata */
+        get: operations["get"];
+        put?: never;
+        post?: never;
+        /** Delete a playlist */
+        delete: operations["delete_2"];
+        options?: never;
+        head?: never;
+        /** Rename or update description of a playlist */
+        patch: operations["update_2"];
+        trace?: never;
+    };
     "/api/v1/notifications/channels/{id}": {
         parameters: {
             query?: never;
@@ -1600,10 +2067,10 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["delete_2"];
+        delete: operations["delete_3"];
         options?: never;
         head?: never;
-        patch: operations["update_2"];
+        patch: operations["update_3"];
         trace?: never;
     };
     "/api/v1/me": {
@@ -1632,10 +2099,10 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["delete_3"];
+        delete: operations["delete_4"];
         options?: never;
         head?: never;
-        patch: operations["update_3"];
+        patch: operations["update_4"];
         trace?: never;
     };
     "/api/v1/libraries/{id}": {
@@ -1680,7 +2147,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["delete_4"];
+        delete: operations["delete_5"];
         options?: never;
         head?: never;
         patch: operations["toggle"];
@@ -2055,6 +2522,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/podcasts/{id}/episodes/download-zip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download selected or all downloaded episodes as uncompressed STORED ZIP */
+        get: operations["downloadEpisodesZip"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/podcasts/{id}/cover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Serve locally cached podcast cover image */
+        get: operations["cover"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/podcasts/search/itunes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search iTunes / Apple Podcasts across 31 regions */
+        get: operations["searchItunes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/podcasts/regions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the 31 supported iTunes / Apple Podcasts regions */
+        get: operations["regions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/podcasts/opml/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export podcast subscriptions as OPML 1.0 XML */
+        get: operations["exportOpml"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notifications/deliveries": {
         parameters: {
             query?: never;
@@ -2366,7 +2918,126 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_6"];
+        get: operations["list_7"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/works/{workId}/embed/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preview metadata tags, cover, chapters and hardlink status before embedding */
+        get: operations["previewEmbed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/tools/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List active FFmpeg audio tool jobs */
+        get: operations["listJobs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/stream/{fileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Direct Play single-file audiobook stream (RFC 7233 Byte-Range zero-copy) */
+        get: operations["streamPrimary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/stream/{fileId}/track/{trackIndex}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Direct Play specific track of a multi-track audiobook folder (RFC 7233 Byte-Range) */
+        get: operations["streamTrack"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/hls/{sessionId}/{fileName}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Serve dynamic FFmpeg HLS playlist (.m3u8) or MPEG-TS segment (.ts) */
+        get: operations["serveHlsAsset"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/episodes/{episodeId}/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Direct Play downloaded podcast episode (RFC 7233 Byte-Range zero-copy) */
+        get: operations["streamEpisode"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/download/work/{workId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download audiobook: direct single file or on-the-fly uncompressed STORED ZIP for multi-track folders */
+        get: operations["downloadAudiobook"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2554,7 +3225,7 @@ export interface paths {
         put?: never;
         post?: never;
         /** Cancel or delete a request */
-        delete: operations["delete_5"];
+        delete: operations["delete_6"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2603,6 +3274,23 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["deleteFont"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/bookmarks/{bookmarkId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete an audio bookmark */
+        delete: operations["deleteBookmark"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2801,6 +3489,43 @@ export interface components {
             workId?: string;
             prefsJson?: string;
         };
+        ReorderRequest: {
+            playlistItemIds?: string[];
+        };
+        PlaylistView: {
+            id?: string;
+            userId?: string;
+            libraryId?: string;
+            name?: string;
+            description?: string;
+            /** Format: int32 */
+            itemCount?: number;
+            /** Format: double */
+            totalDurationSeconds?: number;
+            items?: components["schemas"]["ResolvedPlaylistItemView"][];
+            createdAt?: string;
+            updatedAt?: string;
+        };
+        ResolvedPlaylistItemView: {
+            id?: string;
+            itemType?: string;
+            itemId?: string;
+            podcastId?: string;
+            /** Format: int32 */
+            sortOrder?: number;
+            title?: string;
+            subtitle?: string;
+            coverUrl?: string;
+            /** Format: double */
+            durationSeconds?: number;
+            /** Format: double */
+            currentTimeSeconds?: number;
+            /** Format: double */
+            progressPercent?: number;
+            isFinished?: boolean;
+            playable?: boolean;
+            addedAt?: string;
+        };
         AssignUsersRequest: {
             userIds?: string[];
         };
@@ -2823,6 +3548,61 @@ export interface components {
         };
         DashboardLayoutRequest: {
             rails?: string[];
+        };
+        ChapterInput: {
+            /** Format: double */
+            start?: number;
+            /** Format: double */
+            end?: number;
+            startFormatted?: string;
+            endFormatted?: string;
+            title?: string;
+            locked?: boolean;
+        };
+        UpdateChaptersRequest: {
+            chapters?: components["schemas"]["ChapterInput"][];
+            /** Format: double */
+            shiftSeconds?: number;
+            bulkPattern?: string;
+            /** Format: int32 */
+            bulkStartIndex?: number;
+            /** Format: int32 */
+            bulkEndIndex?: number;
+            regenerateFromTracks?: boolean;
+            reparseOverdriveMarkers?: boolean;
+        };
+        AudioTrackView: {
+            /** Format: int32 */
+            index?: number;
+            fileName?: string;
+            /** Format: double */
+            startOffset?: number;
+            /** Format: double */
+            duration?: number;
+            mimeType?: string;
+            streamUrl?: string;
+        };
+        ChapterEditorItem: {
+            /** Format: int32 */
+            id?: number;
+            /** Format: double */
+            start?: number;
+            /** Format: double */
+            end?: number;
+            title?: string;
+            locked?: boolean;
+            startFormatted?: string;
+            endFormatted?: string;
+        };
+        ChapterEditorView: {
+            workId?: string;
+            mediaFileId?: string;
+            workTitle?: string;
+            /** Format: double */
+            durationSeconds?: number;
+            asin?: string;
+            tracks?: components["schemas"]["AudioTrackView"][];
+            chapters?: components["schemas"]["ChapterEditorItem"][];
         };
         WorkMonitoringInput: {
             monitored?: boolean;
@@ -3279,6 +4059,191 @@ export interface components {
         ReviewNoteInput: {
             note?: string;
         };
+        SubscribePodcastRequest: {
+            libraryId?: string;
+            feedUrl?: string;
+            itunesId?: string;
+            itunesPageUrl?: string;
+            autoDownload?: boolean;
+            autoDownloadCron?: string;
+            /** Format: int32 */
+            maxEpisodesToKeep?: number;
+            /** Format: int32 */
+            maxNewEpisodes?: number;
+            downloadLatestNow?: boolean;
+        };
+        AudioChapterView: {
+            /** Format: int32 */
+            id?: number;
+            /** Format: double */
+            start?: number;
+            /** Format: double */
+            end?: number;
+            title?: string;
+            locked?: boolean;
+        };
+        EpisodeProgressView: {
+            /** Format: double */
+            currentTimeSeconds?: number;
+            /** Format: double */
+            durationSeconds?: number;
+            /** Format: double */
+            progressPercent?: number;
+            isFinished?: boolean;
+            updatedAt?: string;
+        };
+        PodcastDetailView: {
+            podcast?: components["schemas"]["PodcastSummaryView"];
+            episodes?: components["schemas"]["PodcastEpisodeView"][];
+        };
+        PodcastEpisodeView: {
+            id?: string;
+            podcastId?: string;
+            guid?: string;
+            season?: string;
+            episodeNumber?: string;
+            episodeType?: string;
+            title?: string;
+            subtitle?: string;
+            description?: string;
+            pubDate?: string;
+            publishedAt?: string;
+            enclosureUrl?: string;
+            /** Format: int64 */
+            enclosureSizeBytes?: number;
+            enclosureType?: string;
+            /** Format: int64 */
+            fileSizeBytes?: number;
+            /** Format: double */
+            durationSeconds?: number;
+            isDownloaded?: boolean;
+            streamUrl?: string;
+            chapters?: components["schemas"]["AudioChapterView"][];
+            progress?: components["schemas"]["EpisodeProgressView"];
+        };
+        PodcastSummaryView: {
+            id?: string;
+            libraryId?: string;
+            title?: string;
+            author?: string;
+            description?: string;
+            feedUrl?: string;
+            coverUrl?: string;
+            itunesId?: string;
+            language?: string;
+            podcastType?: string;
+            explicit?: boolean;
+            autoDownload?: boolean;
+            autoDownloadCron?: string;
+            /** Format: int32 */
+            maxEpisodesToKeep?: number;
+            /** Format: int32 */
+            maxNewEpisodes?: number;
+            lastEpisodeCheckAt?: string;
+            /** Format: int32 */
+            failedCheckCount?: number;
+            lastError?: string;
+            genres?: string[];
+            tags?: string[];
+            /** Format: int32 */
+            downloadedEpisodeCount?: number;
+            addedAt?: string;
+        };
+        DownloadEpisodeInput: {
+            guid?: string;
+            title?: string;
+            subtitle?: string;
+            description?: string;
+            season?: string;
+            episodeNumber?: string;
+            episodeType?: string;
+            pubDate?: string;
+            publishedAt?: string;
+            enclosureUrl?: string;
+            /** Format: int64 */
+            enclosureSizeBytes?: number;
+            enclosureType?: string;
+            /** Format: double */
+            durationSeconds?: number;
+            chaptersJsonUrl?: string;
+            chapters?: components["schemas"]["AudioChapterView"][];
+        };
+        DownloadBatchResult: {
+            podcastId?: string;
+            /** Format: int32 */
+            downloadedCount?: number;
+            /** Format: int32 */
+            purgedByRetentionCount?: number;
+            episodes?: components["schemas"]["PodcastEpisodeView"][];
+        };
+        BatchEpisodeActionRequest: {
+            action?: string;
+            episodeIds?: string[];
+        };
+        FeedCheckResult: {
+            podcastId?: string;
+            checkedAt?: string;
+            /** Format: int32 */
+            totalRemoteEpisodes?: number;
+            /** Format: int32 */
+            alreadyDownloadedCount?: number;
+            remoteEpisodes?: components["schemas"]["RemoteEpisodeView"][];
+        };
+        RemoteEpisodeView: {
+            guid?: string;
+            title?: string;
+            subtitle?: string;
+            description?: string;
+            season?: string;
+            episodeNumber?: string;
+            episodeType?: string;
+            pubDate?: string;
+            publishedAt?: string;
+            enclosureUrl?: string;
+            /** Format: int64 */
+            enclosureSizeBytes?: number;
+            enclosureType?: string;
+            /** Format: double */
+            durationSeconds?: number;
+            /** Format: int32 */
+            chapterCount?: number;
+            alreadyDownloaded?: boolean;
+            existingEpisodeId?: string;
+        };
+        SweepResult: {
+            /** Format: int32 */
+            podcastsChecked?: number;
+            /** Format: int32 */
+            episodesDownloaded?: number;
+            /** Format: int32 */
+            episodesPurged?: number;
+            /** Format: int32 */
+            feedsDisabledByCircuitBreaker?: number;
+        };
+        OpmlFeedPreview: {
+            title?: string;
+            feedUrl?: string;
+            htmlUrl?: string;
+            alreadySubscribed?: boolean;
+        };
+        OpmlImportRequest: {
+            libraryId?: string;
+            feedUrls?: string[];
+            autoDownload?: boolean;
+            autoDownloadCron?: string;
+            /** Format: int32 */
+            maxEpisodesToKeep?: number;
+        };
+        CreatePlaylistRequest: {
+            name?: string;
+            description?: string;
+            libraryId?: string;
+            items?: components["schemas"]["PlaylistItemRef"][];
+        };
+        PlaylistItemRef: {
+            itemType?: string;
+            itemId?: string;
+        };
         UpsertChannelInput: {
             name?: string;
             channelType?: string;
@@ -3544,6 +4509,142 @@ export interface components {
             username: string;
             password: string;
             rememberMe?: boolean;
+        };
+        MergeM4bRequest: {
+            preset?: string;
+            /** Format: int32 */
+            channels?: number;
+            /** Format: int32 */
+            sampleRate?: number;
+            embedCover?: boolean;
+            embedChapters?: boolean;
+            backupOriginals?: boolean;
+            deleteOriginals?: boolean;
+            async?: boolean;
+        };
+        MergeM4bResult: {
+            jobId?: string;
+            status?: string;
+            workId?: string;
+            mediaFileId?: string;
+            outputFileName?: string;
+            codecUsed?: string;
+            streamCopied?: boolean;
+            /** Format: double */
+            durationSeconds?: number;
+            /** Format: int64 */
+            sizeBytes?: number;
+            /** Format: int32 */
+            chaptersEmbedded?: number;
+            backupDir?: string;
+        };
+        EmbedRequest: {
+            embedCover?: boolean;
+            embedChapters?: boolean;
+            createBackup?: boolean;
+        };
+        EmbedResult: {
+            jobId?: string;
+            workId?: string;
+            /** Format: int32 */
+            filesProcessed?: number;
+            /** Format: int32 */
+            hardlinksBrokenSafely?: number;
+            coverEmbedded?: boolean;
+            /** Format: int32 */
+            chaptersEmbedded?: number;
+            updatedChecksums?: string[];
+        };
+        AudnexusLookupRequest: {
+            asin?: string;
+            region?: string;
+            removeAudibleBranding?: boolean;
+            applyMode?: string;
+        };
+        AudnexusLookupResponse: {
+            asin?: string;
+            region?: string;
+            applied?: boolean;
+            applyMode?: string;
+            /** Format: int32 */
+            matchedCount?: number;
+            chapters?: components["schemas"]["ChapterEditorItem"][];
+        };
+        CreateBookmarkRequest: {
+            /** Format: double */
+            timeSeconds?: number;
+            title?: string;
+            noteContent?: string;
+            color?: string;
+            chapterTitle?: string;
+        };
+        AudioBookmarkView: {
+            id?: string;
+            workId?: string;
+            /** Format: double */
+            timeSeconds?: number;
+            title?: string;
+            noteContent?: string;
+            color?: string;
+            chapterTitle?: string;
+            createdAt?: string;
+        };
+        SyncProgressRequest: {
+            /** Format: double */
+            currentTimeSeconds?: number;
+            /** Format: double */
+            timeListenedSeconds?: number;
+            /** Format: double */
+            durationSeconds?: number;
+            /** Format: int32 */
+            trackIndex?: number;
+            forceOverwrite?: boolean;
+        };
+        OfflineSessionItem: {
+            itemType?: string;
+            workId?: string;
+            podcastEpisodeId?: string;
+            mediaFileId?: string;
+            /** Format: double */
+            currentTimeSeconds?: number;
+            /** Format: double */
+            durationSeconds?: number;
+            /** Format: double */
+            timeListenedSeconds?: number;
+            updatedAt?: string;
+            deviceName?: string;
+        };
+        PlayRequest: {
+            deviceId?: string;
+            deviceName?: string;
+            deviceOs?: string;
+            clientName?: string;
+            supportedMimeTypes?: string[];
+            forceDirectPlay?: boolean;
+            forceTranscode?: boolean;
+            /** Format: double */
+            startTimeSeconds?: number;
+        };
+        PlaybackSessionView: {
+            sessionId?: string;
+            itemType?: string;
+            workId?: string;
+            podcastId?: string;
+            podcastEpisodeId?: string;
+            mediaFileId?: string;
+            title?: string;
+            author?: string;
+            coverUrl?: string;
+            playMethod?: string;
+            negotiationReason?: string;
+            hlsPlaylistUrl?: string;
+            /** Format: double */
+            currentTimeSeconds?: number;
+            /** Format: double */
+            durationSeconds?: number;
+            tracks?: components["schemas"]["AudioTrackView"][];
+            chapters?: components["schemas"]["AudioChapterView"][];
+            bookmarks?: components["schemas"]["AudioBookmarkView"][];
         };
         CreateApiKeyRequest: {
             name: string;
@@ -4015,6 +5116,24 @@ export interface components {
             /** Format: int32 */
             maxValue?: number;
         };
+        UpdatePodcastRequest: {
+            title?: string;
+            author?: string;
+            description?: string;
+            podcastType?: string;
+            autoDownload?: boolean;
+            autoDownloadCron?: string;
+            /** Format: int32 */
+            maxEpisodesToKeep?: number;
+            /** Format: int32 */
+            maxNewEpisodes?: number;
+            genres?: string[];
+            tags?: string[];
+        };
+        UpdatePlaylistRequest: {
+            name?: string;
+            description?: string;
+        };
         UpdateNotebookEntryInput: {
             selectedText?: string;
             noteContent?: string;
@@ -4237,6 +5356,20 @@ export interface components {
             fileId?: string;
             positionStr?: string;
         };
+        ItunesPodcastResult: {
+            itunesId?: string;
+            title?: string;
+            author?: string;
+            feedUrl?: string;
+            imageUrl?: string;
+            itunesPageUrl?: string;
+            primaryGenre?: string;
+            genres?: string[];
+            /** Format: int32 */
+            trackCount?: number;
+            explicit?: boolean;
+            alreadyInLibrary?: boolean;
+        };
         SseEmitter: {
             /** Format: int64 */
             timeout?: number;
@@ -4308,6 +5441,32 @@ export interface components {
             items?: components["schemas"]["AuditLogEntry"][];
             /** Format: int64 */
             total?: number;
+        };
+        EmbedPreviewResponse: {
+            workId?: string;
+            mediaFileId?: string;
+            storagePolicy?: string;
+            hasCover?: boolean;
+            coverSlot?: string;
+            /** Format: int32 */
+            chapterCount?: number;
+            /** Format: int32 */
+            trackCount?: number;
+            /** Format: int32 */
+            hardlinkedTrackCount?: number;
+            tags?: {
+                [key: string]: string;
+            };
+        };
+        ToolJobView: {
+            jobId?: string;
+            toolType?: string;
+            workId?: string;
+            status?: string;
+            /** Format: int32 */
+            progressPercent?: number;
+            message?: string;
+            startedAt?: string;
         };
         PendingReleaseView: {
             id?: string;
@@ -4695,6 +5854,32 @@ export interface operations {
             };
         };
     };
+    reorder_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlaylistView"];
+                };
+            };
+        };
+    };
     assignUsers: {
         parameters: {
             query?: never;
@@ -4767,6 +5952,54 @@ export interface operations {
                     "*/*": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    getChapters: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ChapterEditorView"];
+                };
+            };
+        };
+    };
+    updateChapters: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateChaptersRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ChapterEditorView"];
                 };
             };
         };
@@ -5864,6 +7097,355 @@ export interface operations {
             };
         };
     };
+    listPodcasts: {
+        parameters: {
+            query?: {
+                libraryId?: string;
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PodcastSummaryView"][];
+                };
+            };
+        };
+    };
+    subscribe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubscribePodcastRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PodcastDetailView"];
+                };
+            };
+        };
+    };
+    quickMatch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    downloadEpisodes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DownloadEpisodeInput"][];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DownloadBatchResult"];
+                };
+            };
+        };
+    };
+    batchEpisodes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BatchEpisodeActionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    checkFeed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FeedCheckResult"];
+                };
+            };
+        };
+    };
+    triggerSweep: {
+        parameters: {
+            query?: {
+                force?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SweepResult"];
+                };
+            };
+        };
+    };
+    previewOpml: {
+        parameters: {
+            query?: {
+                libraryId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "text/xml": string;
+                "application/xml": string;
+                "text/plain": string;
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OpmlFeedPreview"][];
+                };
+            };
+        };
+    };
+    importOpml: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpmlImportRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    list_2: {
+        parameters: {
+            query?: {
+                libraryId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlaylistView"][];
+                };
+            };
+        };
+    };
+    create_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePlaylistRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlaylistView"];
+                };
+            };
+        };
+    };
+    addItems: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlaylistItemRef"][];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlaylistView"];
+                };
+            };
+        };
+    };
+    removeItems: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlaylistItemRef"][];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlaylistView"];
+                };
+            };
+        };
+    };
+    createFromShelf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                shelfId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    [key: string]: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlaylistView"];
+                };
+            };
+        };
+    };
     retryDelivery: {
         parameters: {
             query?: never;
@@ -5950,7 +7532,7 @@ export interface operations {
             };
         };
     };
-    list_2: {
+    list_3: {
         parameters: {
             query?: {
                 workId?: string;
@@ -5974,7 +7556,7 @@ export interface operations {
             };
         };
     };
-    create_2: {
+    create_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -6096,7 +7678,7 @@ export interface operations {
             };
         };
     };
-    list_3: {
+    list_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -6116,7 +7698,7 @@ export interface operations {
             };
         };
     };
-    create_3: {
+    create_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -6526,7 +8108,313 @@ export interface operations {
             };
         };
     };
-    list_4: {
+    mergeToM4b: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["MergeM4bRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MergeM4bResult"];
+                };
+            };
+        };
+    };
+    embedMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["EmbedRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmbedResult"];
+                };
+            };
+        };
+    };
+    lookupChapters: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AudnexusLookupRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AudnexusLookupResponse"];
+                };
+            };
+        };
+    };
+    listBookmarks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AudioBookmarkView"][];
+                };
+            };
+        };
+    };
+    createBookmark: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateBookmarkRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AudioBookmarkView"];
+                };
+            };
+        };
+    };
+    cancelJob: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    syncSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncProgressRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    closeSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SyncProgressRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    syncLocal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfflineSessionItem"][];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: number;
+                    };
+                };
+            };
+        };
+    };
+    playWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PlayRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlaybackSessionView"];
+                };
+            };
+        };
+    };
+    playEpisode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                episodeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PlayRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlaybackSessionView"];
+                };
+            };
+        };
+    };
+    seekHls: {
+        parameters: {
+            query: {
+                seconds: number;
+            };
+            header?: never;
+            path: {
+                sessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    list_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -6546,7 +8434,7 @@ export interface operations {
             };
         };
     };
-    create_4: {
+    create_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -7219,7 +9107,7 @@ export interface operations {
             };
         };
     };
-    list_5: {
+    list_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -7239,7 +9127,7 @@ export interface operations {
             };
         };
     };
-    create_5: {
+    create_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -7545,6 +9433,144 @@ export interface operations {
             };
         };
     };
+    getPodcast: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PodcastDetailView"];
+                };
+            };
+        };
+    };
+    deletePodcast: {
+        parameters: {
+            query?: {
+                deleteFiles?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updatePodcast: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePodcastRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PodcastDetailView"];
+                };
+            };
+        };
+    };
+    get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlaylistView"];
+                };
+            };
+        };
+    };
+    delete_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    update_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePlaylistRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlaylistView"];
+                };
+            };
+        };
+    };
     deleteChannel: {
         parameters: {
             query?: never;
@@ -7591,7 +9617,7 @@ export interface operations {
             };
         };
     };
-    delete_2: {
+    delete_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -7611,7 +9637,7 @@ export interface operations {
             };
         };
     };
-    update_2: {
+    update_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -7681,7 +9707,7 @@ export interface operations {
             };
         };
     };
-    delete_3: {
+    delete_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -7701,7 +9727,7 @@ export interface operations {
             };
         };
     };
-    update_3: {
+    update_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -7843,7 +9869,7 @@ export interface operations {
             };
         };
     };
-    delete_4: {
+    delete_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -8416,6 +10442,117 @@ export interface operations {
             };
         };
     };
+    downloadEpisodesZip: {
+        parameters: {
+            query?: {
+                episodeIds?: string[];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    cover: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    searchItunes: {
+        parameters: {
+            query: {
+                q: string;
+                region?: string;
+                limit?: number;
+                libraryId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ItunesPodcastResult"][];
+                };
+            };
+        };
+    };
+    regions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string[];
+                };
+            };
+        };
+    };
+    exportOpml: {
+        parameters: {
+            query?: {
+                libraryId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/x-opml;charset=UTF-8": string;
+                };
+            };
+        };
+    };
     listDeliveries: {
         parameters: {
             query?: {
@@ -8846,7 +10983,7 @@ export interface operations {
             };
         };
     };
-    list_6: {
+    list_7: {
         parameters: {
             query?: {
                 action?: string;
@@ -8869,6 +11006,152 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["AuditQueryResult"];
                 };
+            };
+        };
+    };
+    previewEmbed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmbedPreviewResponse"];
+                };
+            };
+        };
+    };
+    listJobs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ToolJobView"][];
+                };
+            };
+        };
+    };
+    streamPrimary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    streamTrack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileId: string;
+                trackIndex: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    serveHlsAsset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessionId: string;
+                fileName: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    streamEpisode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                episodeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    downloadAudiobook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -9085,7 +11368,7 @@ export interface operations {
             };
         };
     };
-    delete_5: {
+    delete_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -9151,6 +11434,26 @@ export interface operations {
             header?: never;
             path: {
                 id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deleteBookmark: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookmarkId: string;
             };
             cookie?: never;
         };
