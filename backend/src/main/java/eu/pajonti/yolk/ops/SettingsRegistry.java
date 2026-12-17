@@ -142,6 +142,17 @@ public class SettingsRegistry {
         register("smtp.starttls", "NOTIFICATIONS", SettingType.BOOLEAN, "true", "Enable STARTTLS encryption for SMTP", false, Set.of(), null, null);
         register("smtp.ssl", "NOTIFICATIONS", SettingType.BOOLEAN, "false", "Enable implicit SMTPS (TLS/SSL) encryption", false, Set.of(), null, null);
 
+        register("audio.hls_segment_seconds", "AUDIO", SettingType.INTEGER, "6", "Duration in seconds of each FFmpeg HLS MPEG-TS segment", false, Set.of(), 2, 30);
+        register("audio.transcode_bitrate_kbps", "AUDIO", SettingType.INTEGER, "128", "Default AAC bitrate (kbps) when HLS transcoding incompatible audio codecs", false, Set.of(), 32, 320);
+        register("audio.max_concurrent_ffmpeg_jobs", "AUDIO", SettingType.INTEGER, "2", "Maximum concurrent FFmpeg transcoding/merge/embed jobs", false, Set.of(), 1, 8);
+        register("audio.x_accel_prefix", "AUDIO", SettingType.STRING, "", "Optional reverse-proxy X-Accel-Redirect internal prefix for zero-copy Direct Play", false, Set.of(), null, null);
+
+        register("podcasts.auto_download_enabled", "PODCASTS", SettingType.BOOLEAN, "true", "Enable scheduled automatic podcast episode downloads", false, Set.of(), null, null);
+        register("podcasts.circuit_breaker_threshold", "PODCASTS", SettingType.INTEGER, "24", "Consecutive feed failures before disabling auto-download on a dead podcast feed", false, Set.of(), 3, 200);
+        register("podcasts.default_max_new_episodes", "PODCASTS", SettingType.INTEGER, "3", "Default maximum new episodes downloaded per scheduled podcast sweep", false, Set.of(), 1, 50);
+
+        register("abs.adapter_enabled", "PROTOCOLS", SettingType.BOOLEAN, "true", "Enable Audiobookshelf-compatible REST adapter under /abs (Plappa, ShelfPlayer, Lissen, AudioBooth)", true, Set.of(), null, null);
+
         register("backup.enabled", "BACKUP", SettingType.BOOLEAN, "true", "Enable scheduled online SQLite VACUUM INTO backups", false, Set.of(), null, null);
         register("backup.retention_count", "BACKUP", SettingType.INTEGER, "7", "Number of scheduled backup files retained before pruning", false, Set.of(), 1, 100);
         register("backup.cron", "BACKUP", SettingType.STRING, "0 0 3 * * *", "6-field Spring cron expression for scheduled backups", false, Set.of(), null, null);
