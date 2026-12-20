@@ -10,6 +10,7 @@ import eu.pajonti.yolk.jooq.tables.LibraryRoots;
 import eu.pajonti.yolk.jooq.tables.MagicShelfCache;
 import eu.pajonti.yolk.jooq.tables.MediaFiles;
 import eu.pajonti.yolk.jooq.tables.NotebookEntries;
+import eu.pajonti.yolk.jooq.tables.SearchEvents;
 import eu.pajonti.yolk.jooq.tables.Series;
 import eu.pajonti.yolk.jooq.tables.ShelfItems;
 import eu.pajonti.yolk.jooq.tables.Shelves;
@@ -266,6 +267,10 @@ public class CatalogService {
 
         Long total = readDsl.selectCount().from(Works.WORKS).where(cond).fetchOne(0, Long.class);
         long totalCount = total == null ? 0L : total;
+
+        if (filter.query() != null && !filter.query().isBlank() && (filter.cursor() == null || filter.cursor().isBlank())) {
+            recordSearchEventQuietly(principal, filter.query(), totalCount, "WEB");
+        }
 
         String sortBy = filter.sortBy() == null ? "added_at" : filter.sortBy().toLowerCase(Locale.ROOT);
         boolean desc = !"asc".equalsIgnoreCase(filter.sortDir());
@@ -1122,6 +1127,24 @@ public class CatalogService {
             if (!p.isBlank()) terms.add("\"" + p + "\"*");
         }
         return String.join(" ", terms);
+    }
+
+    private void recordSearchEventQuietly(YolkPrincipal principal, String query, long resultCount, String channel) {
+        try {
+            String trimmed = query.trim();
+            if (trimmed.length() < 2) return;
+            if (trimmed.length() > 160) trimmed = trimmed.substring(0, 160);
+            writeDsl.insertInto(SearchEvents.SEARCH_EVENTS)
+                    .set(SearchEvents.SEARCH_EVENTS.ID, java.util.UUID.randomUUID().toString())
+                    .set(SearchEvents.SEARCH_EVENTS.USER_ID, principal != null ? principal.userId() : null)
+                    .set(SearchEvents.SEARCH_EVENTS.QUERY_TEXT, trimmed)
+                    .set(SearchEvents.SEARCH_EVENTS.RESULT_COUNT, (int) Math.min(Integer.MAX_VALUE, resultCount))
+                    .set(SearchEvents.SEARCH_EVENTS.CHANNEL, channel)
+                    .set(SearchEvents.SEARCH_EVENTS.CREATED_AT, Instant.now().toString())
+                    .execute();
+        } catch (Exception ignored) {
+            // Non-blocking telemetry
+        }
     }
 
     private long deterministicHash(String id, long seed) {
