@@ -172,6 +172,35 @@ public class SettingsRegistry {
         register("backup.cron", "BACKUP", SettingType.STRING, "0 0 3 * * *", "6-field Spring cron expression for scheduled backups", false, Set.of(), null, null);
 
         register("logs.retention_days", "OBSERVABILITY", SettingType.INTEGER, "14", "Days to retain persisted SQLite system logs", false, Set.of(), 1, 365);
+
+        register("convert.enabled", "PIPELINES", SettingType.BOOLEAN, "true", "Enable Calibre CLI conversions, polish and CBR-to-CBZ pipelines", true, Set.of(), null, null);
+        register("convert.calibre_bin", "PIPELINES", SettingType.STRING, "ebook-convert", "Calibre ebook-convert executable path", false, Set.of(), null, null);
+        register("convert.polish_bin", "PIPELINES", SettingType.STRING, "ebook-polish", "Calibre ebook-polish executable path", false, Set.of(), null, null);
+        register("convert.max_concurrent", "PIPELINES", SettingType.INTEGER, "2", "Maximum concurrent Calibre/Archive conversion jobs", false, Set.of(), 1, 8);
+        register("convert.auto_convert_enabled", "PIPELINES", SettingType.BOOLEAN, "false", "Automatically queue conversion on newly ingested legacy ebook formats", false, Set.of(), null, null);
+        register("convert.auto_convert_source_formats", "PIPELINES", SettingType.STRING, "MOBI,AZW3,AZW,FB2,LIT,RTF", "Comma-separated source formats eligible for auto-conversion on ingest", false, Set.of(), null, null);
+        register("convert.auto_convert_target_format", "PIPELINES", SettingType.ENUM, "EPUB", "Target format for auto-conversion on ingest", false,
+                Set.of("EPUB", "KEPUB", "AZW3", "MOBI", "PDF"), null, null);
+        register("convert.keep_backup", "PIPELINES", SettingType.BOOLEAN, "true", "Keep .bak backups before modifying or polishing ebook files", false, Set.of(), null, null);
+
+        register("fixer.auto_fix_on_ingest", "PIPELINES", SettingType.BOOLEAN, "false", "Automatically run Kindle EPUB Fixer 2.0 on newly ingested EPUB files", false, Set.of(), null, null);
+        register("fixer.strip_embedded_fonts", "PIPELINES", SettingType.BOOLEAN, "false", "Strip embedded font files when running Kindle EPUB Fixer 2.0", false, Set.of(), null, null);
+        register("fixer.remove_javascript", "PIPELINES", SettingType.BOOLEAN, "true", "Strip JavaScript tags and scripts when running Kindle EPUB Fixer 2.0", false, Set.of(), null, null);
+        register("fixer.strip_amazon_identifiers", "PIPELINES", SettingType.BOOLEAN, "false", "Strip Amazon ASIN/MOBI identifiers when running Kindle EPUB Fixer 2.0", false, Set.of(), null, null);
+
+        register("organize.default_template", "PIPELINES", SettingType.STRING, "{Author}/{Series}/{SeriesNumber:2} - {Title}{ ({Year}) }", "Default disk file naming template for library reorganization", false, Set.of(), null, null);
+        register("organize.max_filename_bytes", "PIPELINES", SettingType.INTEGER, "214", "Maximum UTF-8 byte length per path segment during disk reorganization", false, Set.of(), 64, 240);
+        register("organize.flatten_multi_disc", "PIPELINES", SettingType.BOOLEAN, "false", "Flatten Disc 1/Disc 2 multi-disc audiobook directories during reorganization", false, Set.of(), null, null);
+
+        register("duplicates.format_priority", "DUPLICATES", SettingType.STRING, "KEPUB,EPUB,AZW3,MOBI,PDF,CBZ,CBR,CB7,M4B,OPUS,MP3,FLAC", "Format priority order for highest_quality_format duplicate resolution strategy", false, Set.of(), null, null);
+        register("duplicates.auto_backup", "DUPLICATES", SettingType.BOOLEAN, "true", "Automatically back up files to /config/backups/duplicates before deleting duplicates", false, Set.of(), null, null);
+        register("duplicates.min_free_disk_mb", "DUPLICATES", SettingType.INTEGER, "512", "Minimum required free disk space in MiB before backing up and resolving duplicates", false, Set.of(), 64, 1048576);
+
+        register("covers.smart_crop_enabled", "METADATA", SettingType.BOOLEAN, "true", "Automatically crop solid letterbox borders on cover images (webtoon/scans)", false, Set.of(), null, null);
+
+        register("geoip.enabled", "OBSERVABILITY", SettingType.BOOLEAN, "false", "Enable opt-in GeoIP country lookup on audit log entries (disabled by default)", false, Set.of(), null, null);
+        register("geoip.local_db_path", "OBSERVABILITY", SettingType.STRING, "/config/geoip/dbip-country-lite.csv", "Path to optional local IPv4 CIDR country CSV file (DB-IP Lite format)", false, Set.of(), null, null);
+        register("geoip.remote_url_template", "OBSERVABILITY", SettingType.STRING, "", "Optional HTTPS GeoIP JSON endpoint template with {ip} placeholder (SsrfGuard STRICT)", false, Set.of(), null, null);
     }
 
     private void register(String key, String category, SettingType type, String defaultValue, String description,
