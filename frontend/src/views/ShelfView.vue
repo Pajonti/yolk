@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Bookmark, Plus, Trash2, ArrowUp, ArrowDown, Globe, Lock, ListMusic } from 'lucide-vue-next';
+import { Bookmark, Plus, Trash2, ArrowUp, ArrowDown, Globe, Lock, ListMusic, Tablet, Rss } from 'lucide-vue-next';
 import { useRouter } from 'vue-router';
 import YButton from '@/components/ui/YButton.vue';
 import YDialog from '@/components/ui/YDialog.vue';
@@ -20,6 +20,7 @@ const toast = useToastStore();
 
 const shelves = ref<ShelfView[]>([]);
 const activeShelfId = ref<string | null>(null);
+const activeShelf = computed(() => shelves.value.find((s) => s.id === activeShelfId.value) ?? null);
 const shelfWorks = ref<WorkCardView[]>([]);
 const createOpen = ref(false);
 const newShelf = ref({ name: '', description: '', isPublic: false });
@@ -96,6 +97,26 @@ async function convertShelfToPlaylist(): Promise<void> {
   void router.push({ name: 'playlists' });
 }
 
+async function toggleShelfFlag(field: 'koboSync' | 'opdsExposed'): Promise<void> {
+  if (!activeShelf.value) return;
+  const updated = await apiRequest<ShelfView>(`/api/v1/shelves/${activeShelf.value.id}`, {
+    method: 'PATCH',
+    body: { [field]: !activeShelf.value[field] },
+  });
+  shelves.value = shelves.value.map((s) => (s.id === updated.id ? updated : s));
+  toast.push(t('common.saved'), 'success');
+}
+
+async function createShelfRss(): Promise<void> {
+  if (!activeShelf.value) return;
+  const feed = await apiRequest<{ feedPath: string }>('/api/v1/rss', {
+    method: 'POST',
+    body: { entityType: 'SHELF', entityId: activeShelf.value.id, title: activeShelf.value.name, preventIndexing: true },
+  });
+  void navigator.clipboard?.writeText(`${window.location.origin}${feed.feedPath}`);
+  toast.push(`Flux RSS créé : ${feed.feedPath}`, 'success');
+}
+
 onMounted(() => void loadShelves());
 </script>
 
@@ -103,7 +124,28 @@ onMounted(() => void loadShelves());
   <div class="space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <h1 class="text-2xl font-semibold tracking-tight">{{ t('shelves.title') }}</h1>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <YButton
+          v-if="activeShelf"
+          size="sm"
+          :variant="activeShelf.koboSync ? 'primary' : 'secondary'"
+          @click="toggleShelfFlag('koboSync')"
+        >
+          <Tablet class="h-3.5 w-3.5" />
+          Kobo Sync
+        </YButton>
+        <YButton
+          v-if="activeShelf"
+          size="sm"
+          :variant="activeShelf.opdsExposed ? 'primary' : 'secondary'"
+          @click="toggleShelfFlag('opdsExposed')"
+        >
+          OPDS
+        </YButton>
+        <YButton v-if="activeShelf && auth.hasPermission('CAN_CREATE_RSS')" size="sm" variant="secondary" @click="createShelfRss">
+          <Rss class="h-3.5 w-3.5" />
+          RSS
+        </YButton>
         <YButton v-if="activeShelfId" variant="secondary" @click="convertShelfToPlaylist">
           <ListMusic class="h-4 w-4" />
           {{ t('playlists.convertFromShelf') }}

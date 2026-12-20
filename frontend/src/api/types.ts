@@ -1325,3 +1325,176 @@ export interface PlaylistView {
   createdAt: string;
   updatedAt: string;
 }
+
+// ============================================================================
+// Phase 4: E-Readers, Protocols, Send-to-eReader, RSS, Shares, Hardcover & QR
+// ============================================================================
+
+export interface KoboSettingsView {
+  token: string;
+  apiEndpointPath: string;
+  proxyEnabled: boolean;
+  autoSyncAllShelves: boolean;
+  convertToKepub: boolean;
+  convertCbxToKepub: boolean;
+  cbxJpegQuality: number;
+  progressMinThreshold: number;
+  progressFinishedThreshold: number;
+  forceFullSync: boolean;
+  lastSyncAt: string | null;
+  syncedBookCount: number;
+}
+
+export interface ProtocolCredentialView {
+  id: string;
+  protocol: string;
+  username: string;
+  opdsSortOrder: string;
+  opdsMenu: string[];
+  active: boolean;
+  lastUsedAt: string | null;
+  createdAt: string;
+}
+
+export interface EmailProviderView {
+  id: string;
+  userId: string;
+  name: string;
+  providerType: string;
+  host: string;
+  port: number;
+  username: string | null;
+  hasSecret: boolean;
+  fromAddress: string;
+  useStarttls: boolean;
+  useSsl: boolean;
+  shared: boolean;
+  isDefault: boolean;
+  createdAt: string;
+}
+
+export interface EreaderDeviceView {
+  id: string;
+  userId: string;
+  providerId: string | null;
+  name: string;
+  email: string;
+  deviceType: string;
+  preferredFormat: string;
+  customSubject: string | null;
+  shared: boolean;
+  isDefault: boolean;
+  autoSendEnabled: boolean;
+  autoSendDelayMinutes: number;
+  createdAt: string;
+}
+
+export interface SendEmailResult {
+  recipient: string;
+  subject: string;
+  fileName: string;
+  sentFormat: string;
+  convertedWithCalibre: boolean;
+  attachmentBytes: number;
+  sentAt: string;
+}
+
+export interface ScheduledAutoSendView {
+  id: string;
+  userId: string;
+  deviceId: string;
+  workId: string;
+  mediaFileId: string | null;
+  status: string;
+  sendAfter: string;
+  attempts: number;
+  lastError: string | null;
+  sentAt: string | null;
+  createdAt: string;
+}
+
+export interface RssFeedView {
+  id: string;
+  slug: string;
+  feedPath: string;
+  userId: string;
+  entityType: string;
+  entityId: string;
+  title: string;
+  description: string | null;
+  ownerName: string | null;
+  ownerEmail: string | null;
+  preventIndexing: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PublicShareView {
+  id: string;
+  slug: string;
+  sharePath: string;
+  itemType: string;
+  itemId: string;
+  itemTitle: string;
+  passwordProtected: boolean;
+  downloadable: boolean;
+  accentColor: string | null;
+  expiresAt: string | null;
+  viewCount: number;
+  createdBy: string;
+  createdAt: string;
+}
+
+export interface HardcoverSettingsView {
+  hasApiToken: boolean;
+  syncProgress: boolean;
+  syncAnnotations: boolean;
+  autoFetchIds: boolean;
+  lastSyncedAt: string | null;
+  lastError: string | null;
+}
+
+export interface HardcoverBlacklistView {
+  workId: string;
+  blacklistProgress: boolean;
+  blacklistAnnotations: boolean;
+  hardcoverId: string | null;
+}
+
+export interface HardcoverSyncWorkResult {
+  workId: string;
+  hardcoverBookId: string | null;
+  progressPushed: boolean;
+  annotationsPushed: number;
+  skippedReason: string | null;
+}
+
+export interface HardcoverMatchCandidateView {
+  id: string;
+  workId: string;
+  workTitle: string;
+  candidateHardcoverId: string;
+  candidateSlug: string | null;
+  candidateTitle: string;
+  candidateAuthor: string | null;
+  confidence: number;
+  status: string;
+  createdAt: string;
+  reviewedAt: string | null;
+}
+
+export interface RemoteInitResponse {
+  id: string;
+  code: string;
+  pollSecret: string;
+  approveUrl: string;
+  qrSvg: string;
+  expiresAt: string;
+}
+
+export interface RemoteApproveResponse {
+  code: string;
+  status: string;
+  deviceLabel: string | null;
+  approvedAt: string;
+}

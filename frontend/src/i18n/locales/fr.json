@@ -23,6 +23,7 @@
     "notebook": "Carnet de lecture",
     "podcasts": "Podcasts",
     "playlists": "Playlists audio",
+    "protocols": "Liseuses & Partages",
     "upload": "Importer des fichiers",
     "account": "Mon compte",
     "adminLibraries": "Bibliothèques & Import",
@@ -401,5 +402,22 @@
     "playAll": "Tout écouter",
     "convertFromShelf": "Convertir en playlist audio",
     "empty": "Aucune playlist audio pour l'instant."
+  },
+  "protocols": {
+    "title": "Liseuses, Protocoles & Partages",
+    "subtitle": "Connectez vos liseuses Kobo, KOReader, clients OPDS/Komga, Kindle par e-mail, Hardcover.app et flux publics.",
+    "tabKobo": "Kobo Sync",
+    "tabKoreader": "KOReader Sync",
+    "tabOpdsKomga": "OPDS & Komga",
+    "tabEmail": "Send-to-eReader",
+    "tabHardcover": "Hardcover.app",
+    "tabSharing": "RSS & Partages",
+    "sendToEreader": "Envoyer sur liseuse",
+    "publicShare": "Partage public",
+    "createRss": "Flux RSS ouvert",
+    "hardcoverSync": "Hardcover.app",
+    "einkLite": "Mode E-Ink Lite (/lite)",
+    "remoteApproveTitle": "Approuver une liseuse (QR / Code)",
+    "remoteApproveSubtitle": "Saisissez le code à 6 caractères affiché sur votre Kindle, Kobo, Tolino ou Boox pour connecter sa session sans taper votre mot de passe."
   }
 }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Sparkles, Plus, EyeOff, Trash2 } from 'lucide-vue-next';
+import { Sparkles, Plus, EyeOff, Trash2, Tablet } from 'lucide-vue-next';
 import YButton from '@/components/ui/YButton.vue';
 import YBadge from '@/components/ui/YBadge.vue';
 import YDialog from '@/components/ui/YDialog.vue';
@@ -92,6 +92,17 @@ async function removeOrHide(s: MagicShelfView): Promise<void> {
   await loadAll();
 }
 
+async function toggleMagicFlag(field: 'koboSync' | 'opdsExposed'): Promise<void> {
+  if (!activeShelf.value || activeShelf.value.isSystem) return;
+  const updated = await apiRequest<MagicShelfView>(`/api/v1/magic-shelves/${activeShelf.value.id}`, {
+    method: 'PATCH',
+    body: { [field]: !activeShelf.value[field] },
+  });
+  activeShelf.value = updated;
+  shelves.value = shelves.value.map((s) => (s.id === updated.id ? updated : s));
+  toast.push(t('common.saved'), 'success');
+}
+
 onMounted(() => void loadAll());
 </script>
 
@@ -142,7 +153,26 @@ onMounted(() => void loadAll());
             </div>
             <p v-if="activeShelf.description" class="text-xs text-[var(--yolk-fg-muted)]">{{ activeShelf.description }}</p>
           </div>
-          <code class="text-[11px] font-mono text-[var(--yolk-fg-muted)] max-w-md truncate">{{ activeShelf.filterJson }}</code>
+          <div class="flex flex-wrap items-center gap-2">
+            <YButton
+              v-if="!activeShelf.isSystem"
+              size="sm"
+              :variant="activeShelf.koboSync ? 'primary' : 'secondary'"
+              @click="toggleMagicFlag('koboSync')"
+            >
+              <Tablet class="h-3.5 w-3.5" />
+              Kobo Sync
+            </YButton>
+            <YButton
+              v-if="!activeShelf.isSystem"
+              size="sm"
+              :variant="activeShelf.opdsExposed ? 'primary' : 'secondary'"
+              @click="toggleMagicFlag('opdsExposed')"
+            >
+              OPDS
+            </YButton>
+            <code class="text-[11px] font-mono text-[var(--yolk-fg-muted)] max-w-md truncate">{{ activeShelf.filterJson }}</code>
+          </div>
         </div>
 
         <div v-if="works.length === 0" class="rounded-xl yolk-surface py-16 text-center text-sm text-[var(--yolk-fg-muted)]">

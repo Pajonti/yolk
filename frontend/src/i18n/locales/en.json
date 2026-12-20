@@ -23,6 +23,7 @@
     "notebook": "Notebook",
     "podcasts": "Podcasts",
     "playlists": "Audio Playlists",
+    "protocols": "E-Readers & Sharing",
     "upload": "Upload files",
     "account": "My Account",
     "adminLibraries": "Libraries & Import",
@@ -401,5 +402,22 @@
     "playAll": "Play All",
     "convertFromShelf": "Convert to Audio Playlist",
     "empty": "No audio playlists yet."
+  },
+  "protocols": {
+    "title": "E-Readers, Protocols & Sharing",
+    "subtitle": "Connect Kobo, KOReader, OPDS/Komga apps, Send-to-eReader email devices, Hardcover.app and public feeds.",
+    "tabKobo": "Kobo Sync",
+    "tabKoreader": "KOReader Sync",
+    "tabOpdsKomga": "OPDS & Komga",
+    "tabEmail": "Send-to-eReader",
+    "tabHardcover": "Hardcover.app",
+    "tabSharing": "RSS & Shares",
+    "sendToEreader": "Send to e-Reader",
+    "publicShare": "Public Share",
+    "createRss": "Open RSS Feed",
+    "hardcoverSync": "Hardcover.app",
+    "einkLite": "E-Ink Lite Mode (/lite)",
+    "remoteApproveTitle": "Approve E-Reader Login (QR / Code)",
+    "remoteApproveSubtitle": "Enter the 6-character code shown on your Kindle, Kobo, Tolino or Boox browser to sign it in without typing your password."
   }
 }

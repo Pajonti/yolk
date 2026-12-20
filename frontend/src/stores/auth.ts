@@ -24,6 +24,13 @@ export const useAuthStore = defineStore('auth', () => {
   const acquisitionEnabled = computed(() => publicSettings.value['acquisition.enabled'] !== false);
   const requestsEnabled = computed(() => publicSettings.value['requests.enabled'] !== false);
   const absAdapterEnabled = computed(() => publicSettings.value['abs.adapter_enabled'] !== false);
+  const koboSyncEnabled = computed(() => publicSettings.value['kobo.sync_enabled'] !== false);
+  const koreaderSyncEnabled = computed(() => publicSettings.value['koreader.sync_enabled'] !== false);
+  const opdsEnabled = computed(() => publicSettings.value['opds.enabled'] !== false);
+  const komgaEnabled = computed(() => publicSettings.value['komga.enabled'] !== false);
+  const sharesPublicEnabled = computed(() => publicSettings.value['shares.public_enabled'] !== false);
+  const rssOpenFeedsEnabled = computed(() => publicSettings.value['rss.open_feeds_enabled'] !== false);
+  const einkLiteEnabled = computed(() => publicSettings.value['eink.lite_enabled'] !== false);
   const isRequesterOnly = computed(
     () => user.value !== null && user.value.rolePreset === 'REQUESTER' && !isAdmin.value,
   );
@@ -123,6 +130,13 @@ export const useAuthStore = defineStore('auth', () => {
     acquisitionEnabled,
     requestsEnabled,
     absAdapterEnabled,
+    koboSyncEnabled,
+    koreaderSyncEnabled,
+    opdsEnabled,
+    komgaEnabled,
+    sharesPublicEnabled,
+    rssOpenFeedsEnabled,
+    einkLiteEnabled,
     isRequesterOnly,
     hasPermission,
     bootstrap,

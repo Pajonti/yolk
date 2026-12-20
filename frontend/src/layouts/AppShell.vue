@@ -32,6 +32,7 @@ import {
   Compass,
   MessageSquarePlus,
   Sliders,
+  Tablet,
 } from 'lucide-vue-next';
 import { useAuthStore } from '@/stores/auth';
 import { useRealtimeStore } from '@/stores/realtime';
@@ -201,6 +202,9 @@ function navClass(active: boolean) {
             </RouterLink>
             <RouterLink :to="{ name: 'playlists' }" :style="navStyle(isNavActive('playlists'))" :class="navClass(isNavActive('playlists'))">
               <span class="flex items-center gap-2.5 truncate"><ListMusic class="h-4 w-4 shrink-0" />{{ t('nav.playlists') }}</span>
+            </RouterLink>
+            <RouterLink :to="{ name: 'protocols' }" :style="navStyle(isNavActive('protocols'))" :class="navClass(isNavActive('protocols'))">
+              <span class="flex items-center gap-2.5 truncate"><Tablet class="h-4 w-4 shrink-0" />{{ t('nav.protocols') }}</span>
             </RouterLink>
             <RouterLink
               v-if="auth.hasPermission('CAN_ACCESS_DROP')"

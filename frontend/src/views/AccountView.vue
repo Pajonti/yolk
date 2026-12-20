@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { RouterLink, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import { Monitor, Trash2, Smartphone, Copy } from 'lucide-vue-next';
+import { Monitor, Trash2, Smartphone, Copy, Tablet, QrCode, ExternalLink } from 'lucide-vue-next';
 import YButton from '@/components/ui/YButton.vue';
 import YSwitch from '@/components/ui/YSwitch.vue';
 import YBadge from '@/components/ui/YBadge.vue';
@@ -277,6 +277,37 @@ async function copyAbsUrl(): Promise<void> {
           <Copy class="h-3.5 w-3.5" />
           {{ t('common.copy') }}
         </YButton>
+      </div>
+    </section>
+
+    <!-- E-Readers, Protocols & E-Ink QR Remote Login Shortcut -->
+    <section v-if="!auth.isRequesterOnly" class="rounded-xl yolk-surface p-6 space-y-3">
+      <div class="flex items-center gap-2">
+        <Tablet class="h-4 w-4" :style="{ color: 'var(--yolk-accent-text)' }" />
+        <h2 class="text-base font-semibold">Liseuses, Protocoles &amp; Mode E-Ink</h2>
+      </div>
+      <p class="text-xs text-[var(--yolk-fg-muted)]">
+        Configurez Kobo Sync, KOReader, OPDS 1.2, Komga API, Send-to-eReader, Hardcover.app, vos flux RSS ouverts, ou approuvez une liseuse E-Ink par QR Code.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <RouterLink to="/protocols">
+          <YButton size="sm" variant="secondary">
+            <Tablet class="h-3.5 w-3.5" />
+            Gérer liseuses &amp; protocoles
+          </YButton>
+        </RouterLink>
+        <RouterLink v-if="auth.einkLiteEnabled" to="/account/remote-approve">
+          <YButton size="sm" variant="secondary">
+            <QrCode class="h-3.5 w-3.5" />
+            Approuver une liseuse (QR)
+          </YButton>
+        </RouterLink>
+        <a v-if="auth.einkLiteEnabled" href="/lite" target="_blank" rel="noopener">
+          <YButton size="sm" variant="secondary">
+            <ExternalLink class="h-3.5 w-3.5" />
+            {{ t('protocols.einkLite') }}
+          </YButton>
+        </a>
       </div>
     </section>
 

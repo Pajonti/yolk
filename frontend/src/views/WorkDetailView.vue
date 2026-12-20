@@ -21,6 +21,10 @@ import {
   Ban,
   Headphones,
   SlidersHorizontal,
+  Mail,
+  Share2,
+  Rss,
+  BookCheck,
 } from 'lucide-vue-next';
 import YButton from '@/components/ui/YButton.vue';
 import YBadge from '@/components/ui/YBadge.vue';
@@ -34,7 +38,17 @@ import { useAuthStore } from '@/stores/auth';
 import { useLibraryStore } from '@/stores/library';
 import { useAudioPlayerStore } from '@/stores/audioPlayer';
 import { useToastStore } from '@/stores/toast';
-import { ALL_READ_STATUSES, type ReadStatus, type WorkDetailView, type WorkProgressView } from '@/api/types';
+import {
+  ALL_READ_STATUSES,
+  type EreaderDeviceView,
+  type HardcoverBlacklistView,
+  type PublicShareView,
+  type ReadStatus,
+  type RssFeedView,
+  type SendEmailResult,
+  type WorkDetailView,
+  type WorkProgressView,
+} from '@/api/types';
 
 const { t } = useI18n();
 const route = useRoute();
@@ -54,6 +68,16 @@ const matchOpen = ref(false);
 const interactiveSearchOpen = ref(false);
 const audioToolsOpen = ref(false);
 const editOpen = ref(false);
+const sendModalOpen = ref(false);
+const shareModalOpen = ref(false);
+const hcModalOpen = ref(false);
+const ereaderDevices = ref<EreaderDeviceView[]>([]);
+const sendForm = ref({ deviceId: '', adhocEmail: '', targetFormat: '' });
+const sendingEmail = ref(false);
+const shareForm = ref({ slug: '', password: '', downloadable: false, expiresAt: '' });
+const createdShareUrl = ref('');
+const hcBlacklist = ref<HardcoverBlacklistView | null>(null);
+const syncingHc = ref(false);
 const monitoredState = ref(false);
 const excludedState = ref(false);
 const coverUrlInput = ref('');
@@ -271,6 +295,117 @@ async function startReadAndListen(): Promise<void> {
   await startListening();
   void router.push(libraryStore.readerRouteFor(primaryReadableFile.value.fileType, primaryReadableFile.value.id, detail.value.card.id));
 }
+
+async function openSendModal(): Promise<void> {
+  sendModalOpen.value = true;
+  ereaderDevices.value = await apiRequest<EreaderDeviceView[]>('/api/v1/email/devices').catch(() => []);
+  if (!sendForm.value.deviceId && ereaderDevices.value[0]) {
+    sendForm.value.deviceId = ereaderDevices.value[0].id;
+  }
+}
+
+async function submitSendToEreader(): Promise<void> {
+  if (!detail.value) return;
+  sendingEmail.value = true;
+  try {
+    const res = await apiRequest<SendEmailResult>('/api/v1/email/send', {
+      method: 'POST',
+      body: {
+        workId: detail.value.card.id,
+        deviceId: sendForm.value.deviceId || null,
+        adhocEmail: sendForm.value.deviceId ? null : sendForm.value.adhocEmail.trim() || null,
+        targetFormat: sendForm.value.targetFormat || null,
+      },
+    });
+    sendModalOpen.value = false;
+    toast.push(`Envoyé à ${res.recipient} (${res.sentFormat})`, 'success');
+  } catch (err) {
+    toast.push(err instanceof Error ? err.message : 'Erreur envoi e-mail', 'danger');
+  } finally {
+    sendingEmail.value = false;
+  }
+}
+
+async function submitPublicShare(): Promise<void> {
+  if (!detail.value) return;
+  try {
+    const created = await apiRequest<PublicShareView>('/api/v1/shares', {
+      method: 'POST',
+      body: {
+        itemType: 'WORK',
+        itemId: detail.value.card.id,
+        slug: shareForm.value.slug.trim() || null,
+        password: shareForm.value.password || null,
+        downloadable: shareForm.value.downloadable,
+        expiresAt: shareForm.value.expiresAt ? new Date(shareForm.value.expiresAt).toISOString() : null,
+      },
+    });
+    createdShareUrl.value = `${window.location.origin}${created.sharePath}`;
+    void navigator.clipboard?.writeText(createdShareUrl.value);
+    toast.push('Lien de partage copié !', 'success');
+  } catch (err) {
+    toast.push(err instanceof Error ? err.message : 'Erreur création partage', 'danger');
+  }
+}
+
+async function createWorkRssFeed(): Promise<void> {
+  if (!detail.value) return;
+  try {
+    const feed = await apiRequest<RssFeedView>('/api/v1/rss', {
+      method: 'POST',
+      body: {
+        entityType: 'WORK',
+        entityId: detail.value.card.id,
+        title: detail.value.card.title,
+        preventIndexing: true,
+      },
+    });
+    const url = `${window.location.origin}${feed.feedPath}`;
+    void navigator.clipboard?.writeText(url);
+    toast.push(`Flux RSS créé et copié : ${feed.feedPath}`, 'success');
+  } catch (err) {
+    toast.push(err instanceof Error ? err.message : 'Erreur création RSS', 'danger');
+  }
+}
+
+async function openHardcoverModal(): Promise<void> {
+  if (!detail.value) return;
+  hcModalOpen.value = true;
+  hcBlacklist.value = await apiRequest<HardcoverBlacklistView>(`/api/v1/hardcover/works/${detail.value.card.id}/blacklist`).catch(() => null);
+}
+
+async function saveHardcoverBlacklist(): Promise<void> {
+  if (!detail.value || !hcBlacklist.value) return;
+  hcBlacklist.value = await apiRequest<HardcoverBlacklistView>(`/api/v1/hardcover/works/${detail.value.card.id}/blacklist`, {
+    method: 'PUT',
+    body: {
+      blacklistProgress: hcBlacklist.value.blacklistProgress,
+      blacklistAnnotations: hcBlacklist.value.blacklistAnnotations,
+    },
+  });
+  toast.push(t('common.saved'), 'success');
+}
+
+async function triggerHardcoverSync(): Promise<void> {
+  if (!detail.value) return;
+  syncingHc.value = true;
+  try {
+    const res = await apiRequest<{ progressPushed: boolean; annotationsPushed: number; skippedReason: string | null }>(
+      `/api/v1/hardcover/sync/${detail.value.card.id}`,
+      { method: 'POST' },
+    );
+    toast.push(
+      res.skippedReason
+        ? res.skippedReason
+        : `Hardcover synchronisé (${res.annotationsPushed} annotation(s))`,
+      res.skippedReason ? 'warning' : 'success',
+    );
+  } catch (err) {
+    toast.push(err instanceof Error ? err.message : 'Erreur Hardcover', 'danger');
+  } finally {
+    syncingHc.value = false;
+  }
+}
 </script>
 
 <template>
@@ -377,6 +512,26 @@ async function startReadAndListen(): Promise<void> {
             </a>
           </div>
         </template>
+
+        <!-- Phase 4 E-Readers, Sharing & Hardcover Controls -->
+        <div v-if="!auth.isRequesterOnly" class="grid grid-cols-2 gap-1.5 pt-1">
+          <YButton v-if="auth.hasPermission('CAN_SEND_EMAIL') && primaryReadableFile" size="sm" variant="secondary" @click="openSendModal">
+            <Mail class="h-3.5 w-3.5" />
+            {{ t('protocols.sendToEreader') }}
+          </YButton>
+          <YButton v-if="auth.sharesPublicEnabled && auth.hasPermission('CAN_SHARE_PUBLIC')" size="sm" variant="secondary" @click="createdShareUrl = ''; shareModalOpen = true">
+            <Share2 class="h-3.5 w-3.5" />
+            {{ t('protocols.publicShare') }}
+          </YButton>
+          <YButton v-if="auth.rssOpenFeedsEnabled && auth.hasPermission('CAN_CREATE_RSS')" size="sm" variant="secondary" @click="createWorkRssFeed">
+            <Rss class="h-3.5 w-3.5" />
+            {{ t('protocols.createRss') }}
+          </YButton>
+          <YButton size="sm" variant="secondary" @click="openHardcoverModal">
+            <BookCheck class="h-3.5 w-3.5" />
+            {{ t('protocols.hardcoverSync') }}
+          </YButton>
+        </div>
 
         <!-- Phase 2 Acquisition Controls -->
         <div v-if="auth.acquisitionEnabled && auth.hasPermission('CAN_MANAGE_ACQUISITION')" class="space-y-1.5 pt-1">
@@ -718,5 +873,92 @@ async function startReadAndListen(): Promise<void> {
       :work-id="detail.card.id"
       @updated="loadWork"
     />
+
+    <!-- Phase 4: Send-to-eReader Dialog -->
+    <YDialog v-model:open="sendModalOpen" :title="t('protocols.sendToEreader')" max-width-class="max-w-md">
+      <form class="space-y-3" @submit.prevent="submitSendToEreader">
+        <label class="block space-y-1 text-xs">
+          <span class="font-medium">Liseuse enregistrée</span>
+          <select v-model="sendForm.deviceId" class="yolk-input w-full rounded-lg px-3 py-2 text-sm">
+            <option value="">— Adresse ad-hoc —</option>
+            <option v-for="d in ereaderDevices" :key="d.id" :value="d.id">{{ d.name }} ({{ d.email }} · {{ d.preferredFormat }})</option>
+          </select>
+        </label>
+        <label v-if="!sendForm.deviceId" class="block space-y-1 text-xs">
+          <span class="font-medium">Adresse e-mail destinataire</span>
+          <input v-model="sendForm.adhocEmail" type="email" required placeholder="lecteur@kindle.com" class="yolk-input w-full rounded-lg px-3 py-2 text-sm" />
+        </label>
+        <label class="block space-y-1 text-xs">
+          <span class="font-medium">Format cible (optionnel)</span>
+          <select v-model="sendForm.targetFormat" class="yolk-input w-full rounded-lg px-3 py-2 text-sm">
+            <option value="">Préférence de la liseuse / Original</option>
+            <option value="EPUB">EPUB</option>
+            <option value="MOBI">MOBI</option>
+            <option value="AZW3">AZW3</option>
+            <option value="PDF">PDF</option>
+          </select>
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <YButton variant="secondary" type="button" @click="sendModalOpen = false">{{ t('common.cancel') }}</YButton>
+          <YButton type="submit" :loading="sendingEmail">Envoyer</YButton>
+        </div>
+      </form>
+    </YDialog>
+
+    <!-- Phase 4: Public Share Dialog -->
+    <YDialog v-model:open="shareModalOpen" :title="t('protocols.publicShare')" max-width-class="max-w-md">
+      <div v-if="createdShareUrl" class="space-y-3">
+        <p class="text-xs text-[var(--yolk-fg-muted)]">Lien public créé et copié dans le presse-papiers :</p>
+        <code class="block rounded-lg border border-[var(--yolk-border)] bg-[var(--yolk-surface-subtle)] p-2.5 text-xs font-mono break-all">
+          {{ createdShareUrl }}
+        </code>
+        <div class="flex justify-end">
+          <YButton @click="shareModalOpen = false">{{ t('common.close') }}</YButton>
+        </div>
+      </div>
+      <form v-else class="space-y-3" @submit.prevent="submitPublicShare">
+        <label class="block space-y-1 text-xs">
+          <span class="font-medium">Slug personnalisé (optionnel)</span>
+          <input v-model="shareForm.slug" placeholder="ex. dune-partage" class="yolk-input w-full rounded-lg px-3 py-2 text-sm" />
+        </label>
+        <label class="block space-y-1 text-xs">
+          <span class="font-medium">Mot de passe (optionnel, Argon2id)</span>
+          <input v-model="shareForm.password" type="password" placeholder="Laisser vide pour un accès libre" class="yolk-input w-full rounded-lg px-3 py-2 text-sm" />
+        </label>
+        <label class="block space-y-1 text-xs">
+          <span class="font-medium">Date d'expiration (optionnelle)</span>
+          <input v-model="shareForm.expiresAt" type="datetime-local" class="yolk-input w-full rounded-lg px-3 py-2 text-sm" />
+        </label>
+        <label class="flex items-center gap-2 text-xs cursor-pointer">
+          <input v-model="shareForm.downloadable" type="checkbox" class="rounded" />
+          Autoriser le téléchargement du fichier
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <YButton variant="secondary" type="button" @click="shareModalOpen = false">{{ t('common.cancel') }}</YButton>
+          <YButton type="submit">{{ t('common.create') }}</YButton>
+        </div>
+      </form>
+    </YDialog>
+
+    <!-- Phase 4: Hardcover.app Dialog -->
+    <YDialog v-model:open="hcModalOpen" title="Hardcover.app Sync" max-width-class="max-w-md">
+      <div v-if="hcBlacklist" class="space-y-4 text-sm">
+        <div class="text-xs text-[var(--yolk-fg-muted)]">
+          ID Hardcover lié : <strong class="font-mono">{{ hcBlacklist.hardcoverId ?? 'Aucun (lancez Auto-Fetch dans Liseuses & Partages)' }}</strong>
+        </div>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input v-model="hcBlacklist.blacklistProgress" type="checkbox" @change="saveHardcoverBlacklist" />
+          Exclure ce livre de la synchronisation de progression
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input v-model="hcBlacklist.blacklistAnnotations" type="checkbox" @change="saveHardcoverBlacklist" />
+          Exclure ce livre de la synchronisation des annotations
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <YButton variant="secondary" @click="hcModalOpen = false">{{ t('common.close') }}</YButton>
+          <YButton :loading="syncingHc" @click="triggerHardcoverSync">Synchroniser maintenant</YButton>
+        </div>
+      </div>
+    </YDialog>
   </div>
 </template>

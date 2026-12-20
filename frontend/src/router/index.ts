@@ -58,11 +58,13 @@ export const router = createRouter({
         { path: 'podcasts', name: 'podcasts', component: () => import('@/views/podcasts/PodcastsView.vue') },
         { path: 'podcasts/:id', name: 'podcast-detail', component: () => import('@/views/podcasts/PodcastDetailView.vue') },
         { path: 'playlists', name: 'playlists', component: () => import('@/views/playlists/PlaylistsView.vue') },
+        { path: 'protocols', name: 'protocols', component: () => import('@/views/protocols/ProtocolsAndDevicesView.vue') },
         { path: 'acquisition', name: 'acquisition-activity', component: () => import('@/views/acquisition/AcquisitionActivityView.vue') },
         { path: 'calendar', name: 'calendar', component: () => import('@/views/acquisition/CalendarView.vue') },
         { path: 'discover', name: 'discover', component: () => import('@/views/acquisition/DiscoverView.vue') },
         { path: 'requests', name: 'requests', component: () => import('@/views/acquisition/RequestsView.vue') },
         { path: 'account', name: 'account', component: () => import('@/views/AccountView.vue') },
+        { path: 'account/remote-approve', name: 'remote-approve', component: () => import('@/views/protocols/RemoteApproveView.vue') },
         {
           path: 'admin/acquisition',
           name: 'admin-acquisition',
