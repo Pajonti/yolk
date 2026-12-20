@@ -59,6 +59,7 @@ export const router = createRouter({
         { path: 'podcasts/:id', name: 'podcast-detail', component: () => import('@/views/podcasts/PodcastDetailView.vue') },
         { path: 'playlists', name: 'playlists', component: () => import('@/views/playlists/PlaylistsView.vue') },
         { path: 'protocols', name: 'protocols', component: () => import('@/views/protocols/ProtocolsAndDevicesView.vue') },
+        { path: 'analytics', name: 'analytics', component: () => import('@/views/analytics/AnalyticsView.vue') },
         { path: 'acquisition', name: 'acquisition-activity', component: () => import('@/views/acquisition/AcquisitionActivityView.vue') },
         { path: 'calendar', name: 'calendar', component: () => import('@/views/acquisition/CalendarView.vue') },
         { path: 'discover', name: 'discover', component: () => import('@/views/acquisition/DiscoverView.vue') },
@@ -74,6 +75,16 @@ export const router = createRouter({
           path: 'admin/libraries',
           name: 'admin-libraries',
           component: () => import('@/views/AdminLibrariesView.vue'),
+        },
+        {
+          path: 'admin/pipelines',
+          name: 'admin-pipelines',
+          component: () => import('@/views/pipelines/PipelinesAndDuplicatesView.vue'),
+        },
+        {
+          path: 'admin/metadata-manager',
+          name: 'admin-metadata-manager',
+          component: () => import('@/views/metadata/MetadataManagerView.vue'),
         },
         {
           path: 'admin/users',

@@ -25,6 +25,13 @@ import {
   Share2,
   Rss,
   BookCheck,
+  Crop,
+  Palette,
+  Wrench,
+  Wand2,
+  Repeat,
+  Unlink,
+  Sliders,
 } from 'lucide-vue-next';
 import YButton from '@/components/ui/YButton.vue';
 import YBadge from '@/components/ui/YBadge.vue';
@@ -40,12 +47,15 @@ import { useAudioPlayerStore } from '@/stores/audioPlayer';
 import { useToastStore } from '@/stores/toast';
 import {
   ALL_READ_STATUSES,
+  type ConversionJobView,
   type EreaderDeviceView,
+  type FixResultView,
   type HardcoverBlacklistView,
   type PublicShareView,
   type ReadStatus,
   type RssFeedView,
   type SendEmailResult,
+  type WorkCustomValueView,
   type WorkDetailView,
   type WorkProgressView,
 } from '@/api/types';
@@ -82,6 +92,14 @@ const monitoredState = ref(false);
 const excludedState = ref(false);
 const coverUrlInput = ref('');
 const coverUrlOpen = ref(false);
+const coverBusy = ref(false);
+const customFields = ref<WorkCustomValueView[]>([]);
+const customDrafts = ref<Record<string, string>>({});
+const savingCustomFields = ref(false);
+const convertModalOpen = ref(false);
+const convertTargetFileId = ref('');
+const convertTargetFormat = ref('EPUB');
+const pipelineBusyId = ref<string | null>(null);
 
 const editForm = ref({
   title: '',
@@ -106,12 +124,27 @@ async function loadWork(): Promise<void> {
   if (!workId.value) return;
   loading.value = true;
   try {
-    const [d, p] = await Promise.all([
+    const [d, p, cf] = await Promise.all([
       apiRequest<WorkDetailView>(`/api/v1/works/${workId.value}`),
       apiRequest<WorkProgressView>(`/api/v1/works/${workId.value}/progress`).catch(() => null),
+      apiRequest<WorkCustomValueView[]>(`/api/v1/works/${workId.value}/custom-fields`).catch(() => []),
     ]);
     detail.value = d;
     progress.value = p;
+    customFields.value = cf;
+    const nextDrafts: Record<string, string> = {};
+    for (const f of cf) {
+      if (f.fieldType === 'BOOL') {
+        nextDrafts[f.fieldId] = f.valueBool === true ? 'true' : f.valueBool === false ? 'false' : '';
+      } else if (f.fieldType === 'INT' || f.fieldType === 'FLOAT' || f.fieldType === 'RATING') {
+        nextDrafts[f.fieldId] = f.valueNum !== null && f.valueNum !== undefined ? String(f.valueNum) : '';
+      } else if (f.fieldType === 'MULTI_TEXT') {
+        nextDrafts[f.fieldId] = f.valueList.join(', ');
+      } else {
+        nextDrafts[f.fieldId] = f.valueText ?? '';
+      }
+    }
+    customDrafts.value = nextDrafts;
   } catch (err) {
     toast.push(err instanceof Error ? err.message : 'Œuvre introuvable', 'danger');
     void router.push({ name: 'catalog' });
@@ -246,6 +279,150 @@ async function submitCoverUrl(): Promise<void> {
   coverUrlInput.value = '';
   toast.push(t('common.saved'), 'success');
   await loadWork();
+}
+
+async function generateProceduralCover(): Promise<void> {
+  coverBusy.value = true;
+  try {
+    await apiRequest(`/api/v1/works/${workId.value}/cover/generate`, {
+      method: 'POST',
+      body: { slot: activeCoverSlot.value },
+    });
+    toast.push('Couverture procédurale HD générée', 'success');
+    await loadWork();
+  } catch (err) {
+    toast.push(err instanceof Error ? err.message : 'Erreur génération couverture', 'danger');
+  } finally {
+    coverBusy.value = false;
+  }
+}
+
+async function runSmartCropCover(): Promise<void> {
+  coverBusy.value = true;
+  try {
+    await apiRequest(`/api/v1/works/${workId.value}/cover/smart-crop?slot=${activeCoverSlot.value}`, {
+      method: 'POST',
+    });
+    toast.push('Smart Crop appliqué à la couverture', 'success');
+    await loadWork();
+  } catch (err) {
+    toast.push(err instanceof Error ? err.message : 'Erreur Smart Crop', 'danger');
+  } finally {
+    coverBusy.value = false;
+  }
+}
+
+async function saveCustomFields(): Promise<void> {
+  savingCustomFields.value = true;
+  try {
+    const payload = customFields.value.map((f) => {
+      const raw = (customDrafts.value[f.fieldId] ?? '').trim();
+      if (f.fieldType === 'BOOL') {
+        return { fieldId: f.fieldId, slug: f.slug, valueBool: raw === 'true' ? true : raw === 'false' ? false : null };
+      }
+      if (f.fieldType === 'INT' || f.fieldType === 'FLOAT' || f.fieldType === 'RATING') {
+        const parsed = raw === '' ? null : Number(raw);
+        return { fieldId: f.fieldId, slug: f.slug, valueNum: parsed !== null && Number.isFinite(parsed) ? parsed : null };
+      }
+      if (f.fieldType === 'MULTI_TEXT') {
+        const list = raw ? raw.split(',').map((x) => x.trim()).filter(Boolean) : [];
+        return { fieldId: f.fieldId, slug: f.slug, valueList: list };
+      }
+      return { fieldId: f.fieldId, slug: f.slug, valueText: raw || null };
+    });
+    customFields.value = await apiRequest<WorkCustomValueView[]>(`/api/v1/works/${workId.value}/custom-fields`, {
+      method: 'PUT',
+      body: payload,
+    });
+    toast.push(t('common.saved'), 'success');
+  } catch (err) {
+    toast.push(err instanceof Error ? err.message : 'Erreur champs personnalisés', 'danger');
+  } finally {
+    savingCustomFields.value = false;
+  }
+}
+
+async function runEpubFixer(mediaFileId: string): Promise<void> {
+  pipelineBusyId.value = mediaFileId;
+  try {
+    const res = await apiRequest<FixResultView>(`/api/v1/pipelines/epub-fixer/${mediaFileId}`, {
+      method: 'POST',
+      body: {},
+    });
+    toast.push(
+      res.modified
+        ? `EPUB Fixer appliqué (${res.notes.length} correction(s))`
+        : 'EPUB déjà conforme (aucune modification nécessaire)',
+      'success',
+    );
+    await loadWork();
+  } catch (err) {
+    toast.push(err instanceof Error ? err.message : 'Erreur EPUB Fixer', 'danger');
+  } finally {
+    pipelineBusyId.value = null;
+  }
+}
+
+async function runPolishFile(mediaFileId: string): Promise<void> {
+  pipelineBusyId.value = mediaFileId;
+  try {
+    const job = await apiRequest<ConversionJobView>('/api/v1/pipelines/polish', {
+      method: 'POST',
+      body: {
+        mediaFileId,
+        compressImages: true,
+        subsetFonts: true,
+        upgradeBook: true,
+        embedMetadata: true,
+        embedCover: true,
+      },
+    });
+    toast.push(`Polish mis en file (${job.status})`, 'success');
+  } catch (err) {
+    toast.push(err instanceof Error ? err.message : 'Erreur Polish', 'danger');
+  } finally {
+    pipelineBusyId.value = null;
+  }
+}
+
+function openConvertModal(mediaFileId: string): void {
+  convertTargetFileId.value = mediaFileId;
+  convertTargetFormat.value = 'EPUB';
+  convertModalOpen.value = true;
+}
+
+async function submitConvertFile(): Promise<void> {
+  if (!convertTargetFileId.value) return;
+  pipelineBusyId.value = convertTargetFileId.value;
+  try {
+    const job = await apiRequest<ConversionJobView>('/api/v1/pipelines/convert', {
+      method: 'POST',
+      body: {
+        mediaFileId: convertTargetFileId.value,
+        targetFormat: convertTargetFormat.value,
+      },
+    });
+    convertModalOpen.value = false;
+    toast.push(`Conversion vers ${job.targetFormat} en file (${job.status})`, 'success');
+  } catch (err) {
+    toast.push(err instanceof Error ? err.message : 'Erreur conversion', 'danger');
+  } finally {
+    pipelineBusyId.value = null;
+  }
+}
+
+async function detachMediaFile(mediaFileId: string): Promise<void> {
+  if (!window.confirm('Détacher ce fichier vers une nouvelle œuvre indépendante ?')) return;
+  pipelineBusyId.value = mediaFileId;
+  try {
+    await apiRequest(`/api/v1/duplicates/files/${mediaFileId}/detach`, { method: 'POST', body: {} });
+    toast.push('Fichier détaché vers une nouvelle œuvre', 'success');
+    await loadWork();
+  } catch (err) {
+    toast.push(err instanceof Error ? err.message : 'Erreur détachement', 'danger');
+  } finally {
+    pipelineBusyId.value = null;
+  }
 }
 
 async function onAttachFile(e: Event): Promise<void> {
@@ -468,6 +645,24 @@ async function triggerHardcoverSync(): Promise<void> {
             @click="coverUrlOpen = true"
           >
             URL
+          </button>
+          <button
+            type="button"
+            :disabled="coverBusy"
+            class="inline-flex items-center justify-center gap-1 rounded-lg border border-[var(--yolk-border)] bg-[var(--yolk-surface)] py-1.5 hover:bg-[var(--yolk-surface-subtle)] cursor-pointer disabled:opacity-50"
+            @click="generateProceduralCover"
+          >
+            <Palette class="h-3.5 w-3.5" />
+            {{ t('work.proceduralCover') }}
+          </button>
+          <button
+            type="button"
+            :disabled="coverBusy || !(activeCoverSlot === 'audio' ? detail.card.audioCoverHash : detail.card.bookCoverHash)"
+            class="inline-flex items-center justify-center gap-1 rounded-lg border border-[var(--yolk-border)] bg-[var(--yolk-surface)] py-1.5 hover:bg-[var(--yolk-surface-subtle)] cursor-pointer disabled:opacity-50"
+            @click="runSmartCropCover"
+          >
+            <Crop class="h-3.5 w-3.5" />
+            {{ t('work.smartCrop') }}
           </button>
         </div>
 
@@ -705,6 +900,75 @@ async function triggerHardcoverSync(): Promise<void> {
           </div>
         </section>
 
+        <!-- Phase 5: Custom Fields -->
+        <section v-if="customFields.length" class="rounded-xl yolk-surface p-4 space-y-3 text-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold flex items-center gap-1.5">
+              <Sliders class="h-4 w-4" :style="{ color: 'var(--yolk-accent-text)' }" />
+              {{ t('work.customFields') }}
+            </h2>
+            <YButton
+              v-if="auth.hasPermission('CAN_EDIT_METADATA')"
+              size="sm"
+              variant="secondary"
+              :loading="savingCustomFields"
+              @click="saveCustomFields"
+            >
+              {{ t('common.save') }}
+            </YButton>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div v-for="cf in customFields" :key="cf.fieldId" class="space-y-1">
+              <label class="block font-medium text-[var(--yolk-fg-muted)]">
+                {{ cf.label }}
+                <span class="font-mono text-[10px] opacity-75">({{ cf.fieldType }})</span>
+              </label>
+              <select
+                v-if="cf.fieldType === 'BOOL'"
+                v-model="customDrafts[cf.fieldId]"
+                :disabled="!auth.hasPermission('CAN_EDIT_METADATA')"
+                class="yolk-input w-full rounded-lg px-2.5 py-1.5 text-xs"
+              >
+                <option value="">—</option>
+                <option value="true">{{ t('common.yes') }}</option>
+                <option value="false">{{ t('common.no') }}</option>
+              </select>
+              <select
+                v-else-if="cf.fieldType === 'ENUM'"
+                v-model="customDrafts[cf.fieldId]"
+                :disabled="!auth.hasPermission('CAN_EDIT_METADATA')"
+                class="yolk-input w-full rounded-lg px-2.5 py-1.5 text-xs"
+              >
+                <option value="">—</option>
+                <option v-for="opt in cf.enumOptions" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+              <input
+                v-else-if="cf.fieldType === 'DATE'"
+                v-model="customDrafts[cf.fieldId]"
+                type="date"
+                :disabled="!auth.hasPermission('CAN_EDIT_METADATA')"
+                class="yolk-input w-full rounded-lg px-2.5 py-1.5 text-xs"
+              />
+              <input
+                v-else-if="cf.fieldType === 'INT' || cf.fieldType === 'FLOAT' || cf.fieldType === 'RATING'"
+                v-model="customDrafts[cf.fieldId]"
+                type="number"
+                :step="cf.fieldType === 'FLOAT' ? '0.1' : '1'"
+                :disabled="!auth.hasPermission('CAN_EDIT_METADATA')"
+                class="yolk-input w-full rounded-lg px-2.5 py-1.5 text-xs tabular-nums"
+              />
+              <input
+                v-else
+                v-model="customDrafts[cf.fieldId]"
+                type="text"
+                :placeholder="cf.fieldType === 'MULTI_TEXT' ? 'val1, val2…' : ''"
+                :disabled="!auth.hasPermission('CAN_EDIT_METADATA')"
+                class="yolk-input w-full rounded-lg px-2.5 py-1.5 text-xs"
+              />
+            </div>
+          </div>
+        </section>
+
         <!-- Files & Formats -->
         <section class="rounded-xl yolk-surface p-4 space-y-3">
           <div class="flex items-center justify-between">
@@ -727,16 +991,61 @@ async function triggerHardcoverSync(): Promise<void> {
                   <span v-if="f.missing" class="text-[var(--yolk-warning-text)]"> (Absent)</span>
                 </div>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
                 <RouterLink
                   v-if="!f.missing"
                   :to="libraryStore.readerRouteFor(f.fileType, f.id, detail.card.id)"
                 >
-                  <YButton variant="secondary">
+                  <YButton size="sm" variant="secondary">
                     <BookOpen class="h-3.5 w-3.5" />
                     Lire
                   </YButton>
                 </RouterLink>
+                <template v-if="!f.missing && (auth.hasPermission('CAN_EDIT_METADATA') || auth.isAdmin)">
+                  <YButton
+                    v-if="f.fileType === 'EPUB' || f.fileType === 'KEPUB'"
+                    size="sm"
+                    variant="secondary"
+                    :loading="pipelineBusyId === f.id"
+                    title="Kindle EPUB Fixer 2.0 (ADR-03)"
+                    @click="runEpubFixer(f.id)"
+                  >
+                    <Wand2 class="h-3.5 w-3.5" />
+                    Fixer
+                  </YButton>
+                  <YButton
+                    v-if="f.fileType === 'EPUB' || f.fileType === 'AZW3'"
+                    size="sm"
+                    variant="secondary"
+                    :loading="pipelineBusyId === f.id"
+                    title="Calibre ebook-polish (-c -o -U)"
+                    @click="runPolishFile(f.id)"
+                  >
+                    <Wrench class="h-3.5 w-3.5" />
+                    Polish
+                  </YButton>
+                  <YButton
+                    v-if="f.slot !== 'AUDIOBOOK'"
+                    size="sm"
+                    variant="secondary"
+                    :loading="pipelineBusyId === f.id"
+                    title="Convertir via Calibre CLI / kepubify"
+                    @click="openConvertModal(f.id)"
+                  >
+                    <Repeat class="h-3.5 w-3.5" />
+                    Convert
+                  </YButton>
+                  <YButton
+                    v-if="detail.files.length > 1"
+                    size="sm"
+                    variant="ghost"
+                    :loading="pipelineBusyId === f.id"
+                    title="Détacher ce fichier vers une nouvelle œuvre"
+                    @click="detachMediaFile(f.id)"
+                  >
+                    <Unlink class="h-3.5 w-3.5" />
+                  </YButton>
+                </template>
                 <a
                   v-if="!f.missing && auth.hasPermission('CAN_DOWNLOAD')"
                   :href="`/api/v1/reader/ebook/${f.id}/raw`"
@@ -936,6 +1245,22 @@ async function triggerHardcoverSync(): Promise<void> {
         <div class="flex justify-end gap-2 pt-2">
           <YButton variant="secondary" type="button" @click="shareModalOpen = false">{{ t('common.cancel') }}</YButton>
           <YButton type="submit">{{ t('common.create') }}</YButton>
+        </div>
+      </form>
+    </YDialog>
+
+    <!-- Phase 5: Convert File Modal -->
+    <YDialog v-model:open="convertModalOpen" title="Convertir le fichier (Calibre CLI / kepubify)" max-width-class="max-w-sm">
+      <form class="space-y-3" @submit.prevent="submitConvertFile">
+        <label class="block space-y-1 text-xs">
+          <span class="font-medium">Format cible</span>
+          <select v-model="convertTargetFormat" class="yolk-input w-full rounded-lg px-3 py-2 text-sm font-mono">
+            <option v-for="fmt in ['EPUB', 'KEPUB', 'AZW3', 'MOBI', 'PDF', 'FB2', 'DOCX', 'RTF', 'TXT']" :key="fmt" :value="fmt">{{ fmt }}</option>
+          </select>
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <YButton variant="secondary" type="button" @click="convertModalOpen = false">{{ t('common.cancel') }}</YButton>
+          <YButton type="submit">Lancer la conversion</YButton>
         </div>
       </form>
     </YDialog>

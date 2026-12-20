@@ -19,6 +19,9 @@ import {
   BookOpen,
   Moon,
   Sun,
+  BarChart3,
+  Wrench,
+  Tags,
 } from 'lucide-vue-next';
 import YDialog from '@/components/ui/YDialog.vue';
 import { useAuthStore } from '@/stores/auth';
@@ -61,6 +64,7 @@ const actions = computed<CommandAction[]>(() => {
     { id: 'shelves', label: t('nav.shelves'), hint: '/shelves', icon: Bookmark, run: () => void router.push({ name: 'shelves' }) },
     { id: 'magic-shelves', label: t('nav.magicShelves'), hint: '/magic-shelves', icon: Sparkles, run: () => void router.push({ name: 'magic-shelves' }) },
     { id: 'notebook', label: t('nav.notebook'), hint: '/notebook', icon: NotebookPen, run: () => void router.push({ name: 'notebook' }) },
+    { id: 'analytics', label: t('nav.analytics'), hint: '/analytics', icon: BarChart3, run: () => void router.push({ name: 'analytics' }) },
     { id: 'account', label: t('nav.account'), hint: '/account', icon: UserCircle, run: () => void router.push({ name: 'account' }) },
     {
       id: 'toggle-theme',
@@ -76,6 +80,8 @@ const actions = computed<CommandAction[]>(() => {
   if (auth.isAdmin) {
     list.push(
       { id: 'admin-libraries', label: t('nav.adminLibraries'), hint: '/admin/libraries', icon: FolderKanban, run: () => void router.push({ name: 'admin-libraries' }) },
+      { id: 'admin-pipelines', label: t('nav.adminPipelines'), hint: '/admin/pipelines', icon: Wrench, run: () => void router.push({ name: 'admin-pipelines' }) },
+      { id: 'admin-metadata-manager', label: t('nav.adminMetadataManager'), hint: '/admin/metadata-manager', icon: Tags, run: () => void router.push({ name: 'admin-metadata-manager' }) },
       { id: 'admin-users', label: t('nav.adminUsers'), hint: '/admin/users', icon: Users, run: () => void router.push({ name: 'admin-users' }) },
       { id: 'admin-settings', label: t('nav.adminSettings'), hint: '/admin/settings', icon: Settings, run: () => void router.push({ name: 'admin-settings' }) },
       { id: 'api-docs', label: t('nav.apiDocs'), hint: '/api/docs', icon: BookOpen, run: () => window.open('/api/docs', '_blank', 'noopener') },

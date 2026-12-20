@@ -27,12 +27,14 @@ import type {
   ApiKeyView,
   AuditQueryResult,
   BackupListResponse,
+  CacheBucketInfo,
   CreatedApiKey,
   DbCheckReport,
   GroupMappingView,
   LogsResponse,
   OidcConfigView,
   OidcDiagnosticResult,
+  PurgeCachesResult,
   RolePreset,
   SettingItemView,
   SystemHealthReport,
@@ -275,13 +277,37 @@ const filteredLogs = computed(() => {
   );
 });
 
-// 6. Health & DB Check
+// 6. Health, DB Check & Selective Caches
 const health = ref<SystemHealthReport | null>(null);
 const dbCheck = ref<DbCheckReport | null>(null);
 const checkingDb = ref(false);
+const cacheBuckets = ref<CacheBucketInfo[]>([]);
+const purgingCache = ref<string | null>(null);
 
 async function loadHealth(): Promise<void> {
-  health.value = await apiRequest<SystemHealthReport>('/api/v1/system/health');
+  const [h, caches] = await Promise.all([
+    apiRequest<SystemHealthReport>('/api/v1/system/health'),
+    apiRequest<CacheBucketInfo[]>('/api/v1/system/caches').catch(() => []),
+  ]);
+  health.value = h;
+  cacheBuckets.value = caches;
+}
+
+async function purgeCaches(categories: string[]): Promise<void> {
+  const key = categories.join(',');
+  purgingCache.value = key;
+  try {
+    const res = await apiRequest<PurgeCachesResult>('/api/v1/system/caches/purge', {
+      method: 'POST',
+      body: { categories },
+    });
+    toast.push(`Purge effectuée : ${res.itemsRemoved} élément(s) (${formatBytes(res.bytesFreed)})`, 'success');
+    cacheBuckets.value = await apiRequest<CacheBucketInfo[]>('/api/v1/system/caches').catch(() => []);
+  } catch (err) {
+    toast.push(err instanceof ApiError ? err.detail : String(err), 'danger');
+  } finally {
+    purgingCache.value = null;
+  }
 }
 
 async function runDbCheck(): Promise<void> {
@@ -726,6 +752,33 @@ function formatBytes(bytes: number): string {
             </ul>
           </div>
         </div>
+
+        <!-- Phase 5: Selective Cache Maintenance -->
+        <div v-if="cacheBuckets.length" class="rounded-xl yolk-surface p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">{{ t('admin.health.cachesTitle') }}</h3>
+            <YButton size="sm" variant="danger" :loading="purgingCache === 'ALL'" @click="purgeCaches(['ALL'])">
+              <Trash2 class="h-3.5 w-3.5" />
+              {{ t('admin.health.purgeAll') }}
+            </YButton>
+          </div>
+          <ul class="divide-y divide-[var(--yolk-border)] text-xs tabular-nums">
+            <li v-for="c in cacheBuckets" :key="c.key" class="py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-medium">{{ c.label }}</div>
+                <div class="font-mono text-[var(--yolk-fg-muted)] truncate">{{ c.location }}</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <YBadge tone="neutral">
+                  {{ c.itemCount }} · {{ formatBytes(c.sizeBytes) }}
+                </YBadge>
+                <YButton size="sm" variant="secondary" :loading="purgingCache === c.key" @click="purgeCaches([c.key])">
+                  Purger
+                </YButton>
+              </div>
+            </li>
+          </ul>
+        </div>
       </TabsContent>
 
       <!-- 7. Audit Log -->
@@ -766,7 +819,12 @@ function formatBytes(bytes: number): string {
                 <td class="px-3 py-2 font-mono text-[var(--yolk-fg-muted)]">
                   {{ item.targetType ? `${item.targetType}:${item.targetId ?? ''}` : '—' }}
                 </td>
-                <td class="px-3 py-2 font-mono text-[var(--yolk-fg-muted)]">{{ item.ipAddress ?? '—' }}</td>
+                <td class="px-3 py-2 font-mono text-[var(--yolk-fg-muted)]">
+                  <span>{{ item.ipAddress ?? '—' }}</span>
+                  <YBadge v-if="item.countryCode" tone="neutral" class="ml-1.5" :title="item.countryName ?? item.countryCode">
+                    {{ item.countryCode }}
+                  </YBadge>
+                </td>
               </tr>
             </tbody>
           </table>

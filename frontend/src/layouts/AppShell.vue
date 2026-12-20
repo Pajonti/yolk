@@ -33,6 +33,9 @@ import {
   MessageSquarePlus,
   Sliders,
   Tablet,
+  BarChart3,
+  Wrench,
+  Tags,
 } from 'lucide-vue-next';
 import { useAuthStore } from '@/stores/auth';
 import { useRealtimeStore } from '@/stores/realtime';
@@ -206,6 +209,9 @@ function navClass(active: boolean) {
             <RouterLink :to="{ name: 'protocols' }" :style="navStyle(isNavActive('protocols'))" :class="navClass(isNavActive('protocols'))">
               <span class="flex items-center gap-2.5 truncate"><Tablet class="h-4 w-4 shrink-0" />{{ t('nav.protocols') }}</span>
             </RouterLink>
+            <RouterLink :to="{ name: 'analytics' }" :style="navStyle(isNavActive('analytics'))" :class="navClass(isNavActive('analytics'))">
+              <span class="flex items-center gap-2.5 truncate"><BarChart3 class="h-4 w-4 shrink-0" />{{ t('nav.analytics') }}</span>
+            </RouterLink>
             <RouterLink
               v-if="auth.hasPermission('CAN_ACCESS_DROP')"
               :to="{ name: 'drop' }"
@@ -295,6 +301,12 @@ function navClass(active: boolean) {
             <template v-if="auth.hasPermission('CAN_MANAGE_LIBRARY') || auth.isAdmin">
               <RouterLink :to="{ name: 'admin-libraries' }" :style="navStyle(isNavActive('admin-libraries'))" :class="navClass(isNavActive('admin-libraries'))">
                 <span class="flex items-center gap-2.5 truncate"><FolderKanban class="h-4 w-4 shrink-0" />{{ t('nav.adminLibraries') }}</span>
+              </RouterLink>
+              <RouterLink :to="{ name: 'admin-pipelines' }" :style="navStyle(isNavActive('admin-pipelines'))" :class="navClass(isNavActive('admin-pipelines'))">
+                <span class="flex items-center gap-2.5 truncate"><Wrench class="h-4 w-4 shrink-0" />{{ t('nav.adminPipelines') }}</span>
+              </RouterLink>
+              <RouterLink :to="{ name: 'admin-metadata-manager' }" :style="navStyle(isNavActive('admin-metadata-manager'))" :class="navClass(isNavActive('admin-metadata-manager'))">
+                <span class="flex items-center gap-2.5 truncate"><Tags class="h-4 w-4 shrink-0" />{{ t('nav.adminMetadataManager') }}</span>
               </RouterLink>
             </template>
             <template v-if="auth.isAdmin">
@@ -415,8 +427,11 @@ function navClass(active: boolean) {
           <RouterLink :to="{ name: 'notebook' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.notebook') }}</RouterLink>
           <RouterLink :to="{ name: 'podcasts' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.podcasts') }}</RouterLink>
           <RouterLink :to="{ name: 'playlists' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.playlists') }}</RouterLink>
+          <RouterLink :to="{ name: 'analytics' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.analytics') }}</RouterLink>
           <RouterLink v-if="auth.hasPermission('CAN_ACCESS_DROP')" :to="{ name: 'drop' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.drop') }}</RouterLink>
           <RouterLink v-if="auth.isAdmin" :to="{ name: 'admin-libraries' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.adminLibraries') }}</RouterLink>
+          <RouterLink v-if="auth.isAdmin" :to="{ name: 'admin-pipelines' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.adminPipelines') }}</RouterLink>
+          <RouterLink v-if="auth.isAdmin" :to="{ name: 'admin-metadata-manager' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.adminMetadataManager') }}</RouterLink>
           <RouterLink :to="{ name: 'account' }" class="rounded-lg px-3 py-2 font-medium" @click="mobileMenuOpen = false">{{ t('nav.account') }}</RouterLink>
         </nav>
 

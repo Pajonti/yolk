@@ -24,9 +24,12 @@
     "podcasts": "Podcasts",
     "playlists": "Audio Playlists",
     "protocols": "E-Readers & Sharing",
+    "analytics": "Analytics & DNA",
     "upload": "Upload files",
     "account": "My Account",
     "adminLibraries": "Libraries & Import",
+    "adminPipelines": "Pipelines, Duplicates & Migrations",
+    "adminMetadataManager": "Metadata & Custom Fields",
     "adminUsers": "Users",
     "adminSettings": "Administration",
     "apiDocs": "Scalar API",
@@ -180,7 +183,10 @@
     "attachFormat": "Attach format",
     "rating": "Personal rating",
     "resetProgress": "Reset progress",
-    "backToCatalog": "Back to catalog"
+    "backToCatalog": "Back to catalog",
+    "proceduralCover": "Procedural HD",
+    "smartCrop": "Smart Crop",
+    "customFields": "Custom Fields"
   },
   "drop": {
     "title": "Yolk Drop",
@@ -323,7 +329,9 @@
       "integrityOk": "B-Tree integrity OK",
       "integrityFail": "Integrity issue detected",
       "fkOk": "Foreign keys clean",
-      "fkFail": "{count} foreign key violation(s)"
+      "fkFail": "{count} foreign key violation(s)",
+      "cachesTitle": "Selective Cache Maintenance",
+      "purgeAll": "Purge All"
     },
     "audit": {
       "searchPlaceholder": "Full-text search (FTS5) across audit logs…",
@@ -419,5 +427,26 @@
     "einkLite": "E-Ink Lite Mode (/lite)",
     "remoteApproveTitle": "Approve E-Reader Login (QR / Code)",
     "remoteApproveSubtitle": "Enter the 6-character code shown on your Kindle, Kobo, Tolino or Boox browser to sign it in without typing your password."
+  },
+  "analytics": {
+    "title": "Analytics Center & Reading DNA",
+    "subtitle": "Personal reading telemetry, annual goals, 8-axis Reading DNA radar, 800×800 Year-in-Review PNG card, and server analytics.",
+    "tabPersonal": "Personal Stats",
+    "tabYearInReview": "Year in Review (PNG)",
+    "tabAdmin": "Admin Analytics"
+  },
+  "pipelines": {
+    "title": "Pipelines, Duplicates & Migrations",
+    "subtitle": "Calibre CLI conversions (33 formats), Polish, Kindle EPUB Fixer 2.0, disk organizer, 5-signal deduplication and reversible migrations.",
+    "tabConversions": "Conversions & Polish",
+    "tabOrganizer": "Disk Organizer",
+    "tabDuplicates": "Duplicates",
+    "tabMigrations": "Migrations & Rollback"
+  },
+  "metadataManager": {
+    "title": "Metadata Manager & Custom Fields",
+    "subtitle": "Merge, rename and split catalog entities across 8 axes (Select Similar) and build typed custom fields for Magic Shelves.",
+    "tabAxes": "Metadata Axes (8)",
+    "tabCustomFields": "Custom Fields"
   }
 }

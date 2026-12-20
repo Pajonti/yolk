@@ -24,9 +24,12 @@
     "podcasts": "Podcasts",
     "playlists": "Playlists audio",
     "protocols": "Liseuses & Partages",
+    "analytics": "Analytique & DNA",
     "upload": "Importer des fichiers",
     "account": "Mon compte",
     "adminLibraries": "Bibliothèques & Import",
+    "adminPipelines": "Pipelines, Doublons & Migrations",
+    "adminMetadataManager": "Métadonnées & Champs Custom",
     "adminUsers": "Utilisateurs",
     "adminSettings": "Administration",
     "apiDocs": "API Scalar",
@@ -180,7 +183,10 @@
     "attachFormat": "Ajouter un format",
     "rating": "Note personnelle",
     "resetProgress": "Réinitialiser la progression",
-    "backToCatalog": "Retour au catalogue"
+    "backToCatalog": "Retour au catalogue",
+    "proceduralCover": "Procédurale HD",
+    "smartCrop": "Smart Crop",
+    "customFields": "Champs personnalisés"
   },
   "drop": {
     "title": "Yolk Drop",
@@ -323,7 +329,9 @@
       "integrityOk": "Intégrité B-Tree OK",
       "integrityFail": "Anomalie détectée",
       "fkOk": "Clés étrangères intègres",
-      "fkFail": "{count} violation(s) de clé étrangère"
+      "fkFail": "{count} violation(s) de clé étrangère",
+      "cachesTitle": "Maintenance sélective des caches",
+      "purgeAll": "Tout purger"
     },
     "audit": {
       "searchPlaceholder": "Recherche plein texte (FTS5) dans le journal d'audit…",
@@ -419,5 +427,26 @@
     "einkLite": "Mode E-Ink Lite (/lite)",
     "remoteApproveTitle": "Approuver une liseuse (QR / Code)",
     "remoteApproveSubtitle": "Saisissez le code à 6 caractères affiché sur votre Kindle, Kobo, Tolino ou Boox pour connecter sa session sans taper votre mot de passe."
+  },
+  "analytics": {
+    "title": "Centre Analytique & Reading DNA",
+    "subtitle": "Statistiques personnelles, objectifs annuels, radar 8 axes, carte Year-in-Review 800×800 PNG et télémétrie serveur.",
+    "tabPersonal": "Statistiques personnelles",
+    "tabYearInReview": "Year in Review (PNG)",
+    "tabAdmin": "Analytique Admin"
+  },
+  "pipelines": {
+    "title": "Pipelines, Doublons & Migrations",
+    "subtitle": "Conversions Calibre CLI (33 formats), Polish, Kindle EPUB Fixer 2.0, organisation disque, déduplication 5 signaux et imports réversibles.",
+    "tabConversions": "Conversions & Polish",
+    "tabOrganizer": "Organisation disque",
+    "tabDuplicates": "Doublons",
+    "tabMigrations": "Migrations & Rollback"
+  },
+  "metadataManager": {
+    "title": "Gestionnaire de Métadonnées & Champs personnalisés",
+    "subtitle": "Fusionnez, renommez et séparez vos taxonomies sur 8 axes (Select Similar) et définissez vos champs typés pour Magic Shelves.",
+    "tabAxes": "Axes de métadonnées (8)",
+    "tabCustomFields": "Champs personnalisés"
   }
 }

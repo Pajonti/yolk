@@ -252,6 +252,8 @@ export interface AuditLogEntry {
   ipAddress: string | null;
   userAgent: string | null;
   detailsJson: string | null;
+  countryCode?: string | null;
+  countryName?: string | null;
 }
 
 export interface AuditQueryResult {
@@ -1497,4 +1499,313 @@ export interface RemoteApproveResponse {
   status: string;
   deviceLabel: string | null;
   approvedAt: string;
+}
+
+// ==================== Phase 5: Pipelines, Duplicates, Migrations, Metadata Manager, Custom Fields, Analytics & Ops ====================
+
+export interface PipelineCapabilitiesView {
+  enabled: boolean;
+  ebookConvertAvailable: boolean;
+  ebookPolishAvailable: boolean;
+  ebookMetaAvailable: boolean;
+  kepubifyAvailable: boolean;
+  bsdtarAvailable: boolean;
+  sevenZipAvailable: boolean;
+  maxConcurrent: number;
+  supportedFormats: string[];
+  targetFormats: string[];
+}
+
+export interface ConversionJobView {
+  id: string;
+  batchId: string | null;
+  jobType: string;
+  workId: string;
+  workTitle: string | null;
+  mediaFileId: string | null;
+  sourceFormat: string;
+  targetFormat: string;
+  status: string;
+  progressPercent: number;
+  outputMediaFileId: string | null;
+  outputPath: string | null;
+  backupPath: string | null;
+  logOutput: string | null;
+  errorMessage: string | null;
+  startedAt: string | null;
+  finishedAt: string | null;
+  createdAt: string;
+}
+
+export interface FixResultView {
+  jobId: string;
+  workId: string;
+  mediaFileId: string;
+  modified: boolean;
+  brokeHardlink: boolean;
+  backupPath: string | null;
+  partialMd5Before: string;
+  partialMd5After: string;
+  utf8FixedCount: number;
+  bodyIdFixedCount: number;
+  duplicateEntriesRemoved: number;
+  languageNormalizedCount: number;
+  brokenImagesRemoved: number;
+  fontsStrippedCount: number;
+  scriptsRemovedCount: number;
+  amazonIdsRemovedCount: number;
+  notes: string[];
+}
+
+export interface PlannedMoveView {
+  workId: string;
+  workTitle: string;
+  mediaFileId: string;
+  currentRelPath: string;
+  targetRelPath: string;
+  changed: boolean;
+  conflict: boolean;
+  note: string;
+}
+
+export interface OrganizePlanView {
+  scope: string;
+  targetId: string;
+  template: string;
+  totalFiles: number;
+  plannedChanges: number;
+  conflicts: number;
+  items: PlannedMoveView[];
+}
+
+export interface DuplicateWorkItem {
+  workId: string;
+  libraryId: string;
+  title: string;
+  authors: string[];
+  formats: string[];
+  fileCount: number;
+  totalSizeBytes: number;
+  metadataScore: number;
+  primaryFileId: string | null;
+  bookCoverHash: string | null;
+  addedAt: string;
+}
+
+export interface DuplicateGroupView {
+  groupId: string;
+  signals: string[];
+  maxConfidence: number;
+  matchedKeys: string[];
+  dismissed: boolean;
+  members: DuplicateWorkItem[];
+}
+
+export interface DuplicateResolutionPreview {
+  strategy: string;
+  survivorWorkId: string;
+  survivorTitle: string;
+  removedWorkIds: string[];
+  filesReparented: number;
+  filesDeleted: number;
+  bytesToFree: number;
+  freeDiskBytes: number;
+  diskSpaceSufficient: boolean;
+  backupEnabled: boolean;
+  warnings: string[];
+}
+
+export interface MigrationRunView {
+  id: string;
+  sourceType: string;
+  status: string;
+  targetLibraryId: string | null;
+  sourceLabel: string | null;
+  preview: Record<string, unknown>;
+  stats: Record<string, unknown>;
+  errorMessage: string | null;
+  startedAt: string | null;
+  finishedAt: string | null;
+  rolledBackAt: string | null;
+  createdAt: string;
+}
+
+export interface RollbackPreviewView {
+  runId: string;
+  sourceType: string;
+  status: string;
+  totalEntries: number;
+  toDeleteCount: number;
+  toRestoreCount: number;
+  deletesByEntityType: Record<string, number>;
+  restoresByEntityType: Record<string, number>;
+}
+
+export interface UnmatchedUnitView {
+  id: string;
+  libraryId: string;
+  path: string;
+  mediaType: string;
+  guessedAuthor: string | null;
+  guessedTitle: string | null;
+  seriesHint: string | null;
+  ignored: boolean;
+  createdAt: string;
+}
+
+export interface MetadataEntityItemView {
+  id: string;
+  axis: string;
+  name: string;
+  normalizedName: string;
+  workCount: number;
+}
+
+export interface SimilarClusterView {
+  axis: string;
+  similarity: number;
+  suggestedTarget: MetadataEntityItemView;
+  members: MetadataEntityItemView[];
+}
+
+export interface CustomFieldDefView {
+  id: string;
+  slug: string;
+  label: string;
+  fieldType: 'TEXT' | 'INT' | 'FLOAT' | 'BOOL' | 'RATING' | 'ENUM' | 'DATE' | 'MULTI_TEXT';
+  description: string | null;
+  enumOptions: string[];
+  defaultValue: string | null;
+  showOnCard: boolean;
+  displayOrder: number;
+  createdAt: string;
+}
+
+export interface WorkCustomValueView {
+  fieldId: string;
+  slug: string;
+  label: string;
+  fieldType: string;
+  enumOptions: string[];
+  valueText: string | null;
+  valueNum: number | null;
+  valueBool: boolean | null;
+  valueList: string[];
+}
+
+export interface ReadingDnaView {
+  pace: number;
+  consistency: number;
+  genreDiversity: number;
+  completionRate: number;
+  audioMix: number;
+  nightOwl: number;
+  seriesOrderScore: number;
+  deepReader: number;
+  archetype: string;
+}
+
+export interface ReadingGoalView {
+  year: number;
+  targetBooks: number;
+  targetHours: number;
+  targetPages: number;
+  actualBooks: number;
+  actualHours: number;
+  actualPages: number;
+  expectedBooksByToday: number;
+  booksPaceDelta: number;
+  paceStatus: string;
+}
+
+export interface PersonalAnalyticsView {
+  year: number;
+  booksFinishedYear: number;
+  booksFinishedTotal: number;
+  booksReading: number;
+  totalHoursYear: number;
+  totalPagesYear: number;
+  avgRating: number;
+  currentStreakDays: number;
+  longestStreakDays: number;
+  tbrCount: number;
+  tbrEstimatedMonths: number;
+  avgDropOffPercent: number;
+  abandonedCount: number;
+  heatmap52Weeks: Array<{ dateYmd: string; minutes: number; sessions: number; intensity: number }>;
+  circadian24h: Array<{ hour: number; minutes: number; sessions: number }>;
+  preferredDays: Array<{ dayOfWeek: number; label: string; minutes: number; sessions: number }>;
+  monthlyVelocity: Array<{ month: number; booksFinished: number; hours: number; pages: number }>;
+  ratingDistribution: Array<{ stars: number; count: number }>;
+  dropOffBuckets: Array<{ range: string; count: number }>;
+  seriesProgress: Array<{ seriesId: string; title: string; totalOwned: number; readCount: number; percentComplete: number }>;
+  finishFunnel: { ownedTotal: number; startedCount: number; pastHalfwayCount: number; finishedCount: number; completionRatePercent: number };
+  readingDna: ReadingDnaView;
+  goal: ReadingGoalView;
+}
+
+export interface YearInReviewView {
+  year: number;
+  username: string;
+  booksFinished: number;
+  hoursConsumed: number;
+  pagesRead: number;
+  longestStreakDays: number;
+  avgRating: number;
+  favoriteHour: number;
+  dnaArchetype: string;
+  topAuthors: Array<{ label: string; count: number }>;
+  topGenres: Array<{ label: string; count: number }>;
+  highestRatedTitle: string | null;
+  coverWorkIds: string[];
+}
+
+export interface AdminAnalyticsView {
+  totalWorks: number;
+  totalFiles: number;
+  totalStorageBytes: number;
+  totalUsers: number;
+  catalogGrowth24m: Array<{ yearMonth: string; addedCount: number; cumulativeTotal: number }>;
+  storageByFormat: Array<{ format: string; fileCount: number; totalBytes: number }>;
+  storageByLibrary: Array<{ libraryId: string; libraryName: string; workCount: number; totalBytes: number }>;
+  languages: Array<{ label: string; count: number }>;
+  metadataHealth: {
+    overallScorePercent: number;
+    totalWorks: number;
+    missingCover: number;
+    missingDescription: number;
+    missingIsbn: number;
+    missingAuthor: number;
+    missingYear: number;
+  };
+  conversionSankey: Array<{ sourceFormat: string; targetFormat: string; totalCount: number; completedCount: number; failedCount: number }>;
+  searchSuccess: {
+    totalSearches: number;
+    successfulSearches: number;
+    zeroResultSearches: number;
+    successRatePercent: number;
+    topQueries: Array<{ label: string; count: number }>;
+    topZeroResultQueries: Array<{ label: string; count: number }>;
+  };
+  accessChannels: Array<{ channel: string; activeCount: number }>;
+  security: {
+    loginSuccess30d: number;
+    loginFailed30d: number;
+    topFailedIps: Array<{ label: string; count: number }>;
+    topCountries: Array<{ label: string; count: number }>;
+  };
+}
+
+export interface CacheBucketInfo {
+  key: string;
+  label: string;
+  itemCount: number;
+  sizeBytes: number;
+  location: string;
+}
+
+export interface PurgeCachesResult {
+  purgedCategories: string[];
+  itemsRemoved: number;
+  bytesFreed: number;
 }
