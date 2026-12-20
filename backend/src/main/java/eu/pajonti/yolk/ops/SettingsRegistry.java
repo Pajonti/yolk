@@ -154,6 +154,18 @@ public class SettingsRegistry {
         register("podcasts.default_max_episodes_to_keep", "PODCASTS", SettingType.INTEGER, "0", "Default rolling retention cap per podcast (0 = unlimited)", false, Set.of(), 0, 500);
 
         register("abs.adapter_enabled", "PROTOCOLS", SettingType.BOOLEAN, "true", "Enable Audiobookshelf-compatible REST adapter under /abs (Plappa, ShelfPlayer, Lissen, AudioBooth)", true, Set.of(), null, null);
+        register("kobo.sync_enabled", "PROTOCOLS", SettingType.BOOLEAN, "true", "Enable Kobo Sync server under /api/kobo/{token}/v1", true, Set.of(), null, null);
+        register("kobo.store_proxy_url", "PROTOCOLS", SettingType.STRING, "https://storeapi.kobo.com", "Upstream Kobo Store API base URL when store proxy mode is enabled", false, Set.of(), null, null);
+        register("koreader.sync_enabled", "PROTOCOLS", SettingType.BOOLEAN, "true", "Enable KOReader Sync server under /api/koreader", true, Set.of(), null, null);
+        register("opds.enabled", "PROTOCOLS", SettingType.BOOLEAN, "true", "Enable OPDS 1.2 & OpenSearch catalog server under /opds", true, Set.of(), null, null);
+        register("opds.page_size", "PROTOCOLS", SettingType.INTEGER, "40", "Default page size for OPDS Atom feeds", false, Set.of(), 10, 200);
+        register("komga.enabled", "PROTOCOLS", SettingType.BOOLEAN, "true", "Enable Komga-compatible API under /komga/api/v1 (Mihon, Tachiyomi, Komelia)", true, Set.of(), null, null);
+        register("email.allow_adhoc_recipient", "PROTOCOLS", SettingType.BOOLEAN, "true", "Allow users with CAN_SEND_EMAIL to send to ad-hoc e-reader addresses", false, Set.of(), null, null);
+        register("email.auto_convert_enabled", "PROTOCOLS", SettingType.BOOLEAN, "true", "Automatically convert incompatible ebook formats via Calibre CLI before emailing to e-readers", false, Set.of(), null, null);
+        register("shares.public_enabled", "PROTOCOLS", SettingType.BOOLEAN, "true", "Enable public share links under /share/{slug}", true, Set.of(), null, null);
+        register("rss.open_feeds_enabled", "PROTOCOLS", SettingType.BOOLEAN, "true", "Enable Open Podcasting 2.0 RSS feeds under /feed/{slug}", true, Set.of(), null, null);
+        register("hardcover.api_url", "PROTOCOLS", SettingType.STRING, "https://api.hardcover.app/v1/graphql", "Hardcover.app GraphQL API endpoint for progress and annotation sync", false, Set.of(), null, null);
+        register("eink.lite_enabled", "PROTOCOLS", SettingType.BOOLEAN, "true", "Enable E-Ink lightweight HTML interface under /lite and QR remote login", true, Set.of(), null, null);
 
         register("backup.enabled", "BACKUP", SettingType.BOOLEAN, "true", "Enable scheduled online SQLite VACUUM INTO backups", false, Set.of(), null, null);
         register("backup.retention_count", "BACKUP", SettingType.INTEGER, "7", "Number of scheduled backup files retained before pruning", false, Set.of(), 1, 100);
