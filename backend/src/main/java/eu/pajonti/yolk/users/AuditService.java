@@ -1,6 +1,7 @@
 package eu.pajonti.yolk.users;
 
 import eu.pajonti.yolk.jooq.tables.AuditLogs;
+import eu.pajonti.yolk.ops.GeoIpService;
 import eu.pajonti.yolk.security.SecretCryptoService;
 import eu.pajonti.yolk.security.YolkPrincipal;
 import org.jooq.Condition;
@@ -8,6 +9,7 @@ import org.jooq.DSLContext;
 import org.jooq.impl.DSL;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
@@ -33,7 +35,9 @@ public class AuditService {
             String targetId,
             String ipAddress,
             String userAgent,
-            String detailsJson
+            String detailsJson,
+            String countryCode,
+            String countryName
     ) {}
 
     public record AuditQueryResult(List<AuditLogEntry> items, long total) {}
@@ -42,17 +46,20 @@ public class AuditService {
     private final DSLContext readDsl;
     private final SecretCryptoService crypto;
     private final ObjectMapper objectMapper;
+    private final ObjectProvider<GeoIpService> geoIpProvider;
 
     public AuditService(
             @Qualifier("writeDsl") DSLContext writeDsl,
             @Qualifier("readDsl") DSLContext readDsl,
             SecretCryptoService crypto,
-            ObjectMapper objectMapper
+            ObjectMapper objectMapper,
+            ObjectProvider<GeoIpService> geoIpProvider
     ) {
         this.writeDsl = writeDsl;
         this.readDsl = readDsl;
         this.crypto = crypto;
         this.objectMapper = objectMapper;
+        this.geoIpProvider = geoIpProvider;
     }
 
     public void record(
@@ -108,6 +115,20 @@ public class AuditService {
                 log.debug("Failed to serialize audit details: {}", e.getMessage());
             }
         }
+        String countryCode = null;
+        String countryName = null;
+        try {
+            GeoIpService geo = geoIpProvider.getIfAvailable();
+            if (geo != null && ipAddress != null && !ipAddress.isBlank()) {
+                var loc = geo.lookup(ipAddress);
+                if (loc.isPresent()) {
+                    countryCode = loc.get().countryCode();
+                    countryName = loc.get().countryName();
+                }
+            }
+        } catch (Exception ignored) {
+            // Never block audit logging on GeoIP errors
+        }
         try {
             writeDsl.insertInto(AuditLogs.AUDIT_LOGS)
                     .set(AuditLogs.AUDIT_LOGS.TIMESTAMP, Instant.now().toString())
@@ -120,6 +141,8 @@ public class AuditService {
                     .set(AuditLogs.AUDIT_LOGS.IP_ADDRESS, ipAddress)
                     .set(AuditLogs.AUDIT_LOGS.USER_AGENT, userAgent)
                     .set(AuditLogs.AUDIT_LOGS.DETAILS_JSON, detailsJson)
+                    .set(AuditLogs.AUDIT_LOGS.COUNTRY_CODE, countryCode)
+                    .set(AuditLogs.AUDIT_LOGS.COUNTRY_NAME, countryName)
                     .execute();
         } catch (Exception e) {
             log.warn("Failed to persist audit entry {}: {}", action, e.getMessage());
@@ -165,7 +188,9 @@ public class AuditService {
                         r.getTargetId(),
                         r.getIpAddress(),
                         r.getUserAgent(),
-                        r.getDetailsJson()
+                        r.getDetailsJson(),
+                        r.getCountryCode(),
+                        r.getCountryName()
                 ));
         return new AuditQueryResult(items, total);
     }

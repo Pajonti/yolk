@@ -1,0 +1,98 @@
+{
+  "annotations": { "list": [] },
+  "description": "Yolk Unified Ebook, Comic, Audiobook & Podcast Platform — Domain, SQLite WAL & JVM Observability Dashboard",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Active Works",
+      "gridPos": { "x": 0, "y": 0, "w": 4, "h": 4 },
+      "targets": [{ "expr": "yolk_works_total", "legendFormat": "Works" }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Catalog Storage",
+      "gridPos": { "x": 4, "y": 0, "w": 4, "h": 4 },
+      "fieldConfig": { "defaults": { "unit": "bytes" } },
+      "targets": [{ "expr": "yolk_media_files_bytes_total", "legendFormat": "Storage" }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Registered Users",
+      "gridPos": { "x": 8, "y": 0, "w": 4, "h": 4 },
+      "targets": [{ "expr": "yolk_users_total", "legendFormat": "Users" }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Active Sessions (Audio + WS)",
+      "gridPos": { "x": 12, "y": 0, "w": 4, "h": 4 },
+      "targets": [{ "expr": "yolk_active_sessions", "legendFormat": "Sessions" }]
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Open Duplicate Groups",
+      "gridPos": { "x": 16, "y": 0, "w": 4, "h": 4 },
+      "targets": [{ "expr": "yolk_duplicates_groups_open", "legendFormat": "Duplicates" }]
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Yolk Drop Pending",
+      "gridPos": { "x": 20, "y": 0, "w": 4, "h": 4 },
+      "targets": [{ "expr": "yolk_drop_pending", "legendFormat": "Pending Drop" }]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Calibre / Fixer Pipeline Jobs by Status",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "targets": [{ "expr": "yolk_conversion_jobs_total", "legendFormat": "{{status}}" }]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "HTTP Request Latency p95",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket[5m])) by (le))", "legendFormat": "p95" }]
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "SQLite WAL Double-Pool Connections (HikariCP)",
+      "gridPos": { "x": 0, "y": 12, "w": 12, "h": 7 },
+      "targets": [
+        { "expr": "hikaricp_connections_active{pool=~\"yolk-sqlite-.*\"}", "legendFormat": "active {{pool}}" },
+        { "expr": "hikaricp_connections_pending{pool=~\"yolk-sqlite-.*\"}", "legendFormat": "pending {{pool}}" }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "JVM Heap Memory",
+      "gridPos": { "x": 12, "y": 12, "w": 12, "h": 7 },
+      "fieldConfig": { "defaults": { "unit": "bytes" } },
+      "targets": [
+        { "expr": "sum(jvm_memory_used_bytes{area=\"heap\"})", "legendFormat": "Used Heap" },
+        { "expr": "sum(jvm_memory_max_bytes{area=\"heap\"})", "legendFormat": "Max Heap" }
+      ]
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": ["yolk", "ebooks", "audiobooks", "sqlite", "spring-boot"],
+  "templating": { "list": [] },
+  "time": { "from": "now-6h", "to": "now" },
+  "title": "Yolk — Unified Reading & Listening Platform",
+  "uid": "yolk-observability-v1",
+  "version": 1
+}
