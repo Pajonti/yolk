@@ -31,6 +31,8 @@ public class SpaForwardController {
             "/podcasts",
             "/podcasts/{*rest}",
             "/playlists",
+            "/protocols",
+            "/protocols/{*rest}",
             "/acquisition",
             "/acquisition/{*rest}",
             "/calendar",

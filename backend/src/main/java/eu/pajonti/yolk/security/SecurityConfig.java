@@ -67,7 +67,11 @@ public class SecurityConfig {
             "/api/v1/auth/oidc/login",
             "/api/v1/auth/oidc/callback",
             "/api/v1/auth/oidc/backchannel-logout",
+            "/api/v1/auth/remote/init",
+            "/api/v1/auth/remote/poll",
+            "/api/v1/auth/remote/detect",
             "/api/v1/public-settings",
+            "/kosync",
             "/api/docs",
             "/api/openapi.json",
             "/scalar.html"
@@ -154,11 +158,13 @@ public class SecurityConfig {
                                 "/api/v1/auth/refresh", "/api/v1/auth/logout",
                                 "/api/v1/auth/oidc/login", "/api/v1/auth/oidc/callback",
                                 "/api/v1/auth/oidc/backchannel-logout",
-                                "/api/v1/public-settings", "/api/docs", "/api/openapi.json", "/scalar.html").permitAll()
+                                "/api/v1/auth/remote/init", "/api/v1/auth/remote/poll", "/api/v1/auth/remote/detect",
+                                "/api/v1/public-settings", "/kosync", "/lite", "/lite/**",
+                                "/api/docs", "/api/openapi.json", "/scalar.html").permitAll()
                         .requestMatchers("/", "/setup", "/login", "/account/**", "/admin/**",
                                 "/catalog", "/libraries/**", "/works/**", "/series/**", "/authors/**",
                                 "/shelves/**", "/magic-shelves/**", "/unshelved", "/drop", "/notebook",
-                                "/podcasts", "/podcasts/**", "/playlists",
+                                "/podcasts", "/podcasts/**", "/playlists", "/protocols", "/protocols/**",
                                 "/read/**", "/pdf-reader-frame", "/pdf-reader-frame/**",
                                 "/index.html", "/assets/**", "/theme-bootstrap.js", "/manifest.webmanifest",
                                 "/favicon.ico", "/favicon.svg", "/ws").permitAll()
@@ -423,6 +429,15 @@ public class SecurityConfig {
                 return;
             }
             String cookieCsrf = SessionService.extractCookie(req, SessionService.COOKIE_CSRF);
+            if (path.startsWith("/lite/")) {
+                String formCsrf = req.getParameter("_csrf");
+                if (cookieCsrf == null || cookieCsrf.isBlank() || !cookieCsrf.equals(formCsrf)) {
+                    writeJsonError(resp, HttpStatus.FORBIDDEN, "Invalid or missing CSRF token for Lite form");
+                    return;
+                }
+                chain.doFilter(req, resp);
+                return;
+            }
             String headerCsrf = req.getHeader("X-CSRF-Token");
             String requestedWith = req.getHeader("X-Requested-With");
 
