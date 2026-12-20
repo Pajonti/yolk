@@ -2,6 +2,7 @@ package eu.pajonti.yolk.shelves;
 
 import eu.pajonti.yolk.catalog.CatalogSecurityScope;
 import eu.pajonti.yolk.catalog.CatalogService;
+import eu.pajonti.yolk.jooq.tables.ShelfArchives;
 import eu.pajonti.yolk.jooq.tables.ShelfItems;
 import eu.pajonti.yolk.jooq.tables.Shelves;
 import eu.pajonti.yolk.jooq.tables.Works;
@@ -154,10 +155,19 @@ public class ShelfService {
 
     @Transactional
     public void removeWork(YolkPrincipal principal, String shelfId, String workId) {
-        requireWritableShelf(principal, shelfId);
-        writeDsl.deleteFrom(ShelfItems.SHELF_ITEMS)
+        ShelvesRecord shelf = requireWritableShelf(principal, shelfId);
+        int deleted = writeDsl.deleteFrom(ShelfItems.SHELF_ITEMS)
                 .where(ShelfItems.SHELF_ITEMS.SHELF_ID.eq(shelfId).and(ShelfItems.SHELF_ITEMS.WORK_ID.eq(workId)))
                 .execute();
+        if (deleted > 0 && shelf.getKoboSync() == 1) {
+            writeDsl.insertInto(ShelfArchives.SHELF_ARCHIVES)
+                    .set(ShelfArchives.SHELF_ARCHIVES.ID, UUID.randomUUID().toString())
+                    .set(ShelfArchives.SHELF_ARCHIVES.USER_ID, shelf.getUserId())
+                    .set(ShelfArchives.SHELF_ARCHIVES.SHELF_ID, shelfId)
+                    .set(ShelfArchives.SHELF_ARCHIVES.WORK_ID, workId)
+                    .set(ShelfArchives.SHELF_ARCHIVES.ARCHIVED_AT, Instant.now().toString())
+                    .execute();
+        }
         catalogService.invalidateMagicShelfCachesOn(writeDsl);
     }
 

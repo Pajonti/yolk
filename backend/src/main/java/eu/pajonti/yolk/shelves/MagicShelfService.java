@@ -187,6 +187,12 @@ public class MagicShelfService {
         }
     }
 
+    public List<String> evaluateWorkIds(YolkPrincipal principal, String shelfId) {
+        MagicShelvesRecord rec = readDsl.selectFrom(MagicShelves.MAGIC_SHELVES).where(MagicShelves.MAGIC_SHELVES.ID.eq(shelfId)).fetchOne();
+        if (rec == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Magic Shelf not found");
+        return resolveCachedWorkIdsOn(readDsl, principal, rec);
+    }
+
     public List<CatalogService.WorkCardView> evaluateMagicShelf(YolkPrincipal principal, String shelfId, int limit) {
         MagicShelvesRecord rec = readDsl.selectFrom(MagicShelves.MAGIC_SHELVES).where(MagicShelves.MAGIC_SHELVES.ID.eq(shelfId)).fetchOne();
         if (rec == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Magic Shelf not found");
