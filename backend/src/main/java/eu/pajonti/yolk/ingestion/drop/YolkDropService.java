@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
 import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -91,6 +92,7 @@ public class YolkDropService {
     private final DSLContext writeDsl;
     private final DSLContext readDsl;
     private final ObjectMapper objectMapper;
+    private final ApplicationEventPublisher eventPublisher;
 
     public YolkDropService(
             YolkProperties properties,
@@ -103,7 +105,8 @@ public class YolkDropService {
             RealtimeEventBus realtimeEventBus,
             @Qualifier("writeDsl") DSLContext writeDsl,
             @Qualifier("readDsl") DSLContext readDsl,
-            ObjectMapper objectMapper
+            ObjectMapper objectMapper,
+            ApplicationEventPublisher eventPublisher
     ) {
         this.properties = properties;
         this.settingsRegistry = settingsRegistry;
@@ -116,6 +119,7 @@ public class YolkDropService {
         this.writeDsl = writeDsl;
         this.readDsl = readDsl;
         this.objectMapper = objectMapper;
+        this.eventPublisher = eventPublisher;
     }
 
     @EventListener(ApplicationReadyEvent.class)
@@ -428,6 +432,9 @@ public class YolkDropService {
                     "pendingCount", countPending(),
                     "finalizedWorkId", workId
             ));
+            if (rec.getTargetUserId() != null && !rec.getTargetUserId().isBlank()) {
+                eventPublisher.publishEvent(new DropFinalizedEvent(id, workId, rec.getTargetUserId()));
+            }
             return toView(readDsl.selectFrom(DropFiles.DROP_FILES).where(DropFiles.DROP_FILES.ID.eq(id)).fetchOne());
         } catch (IOException e) {
             markFailed(id, e.getMessage());
