@@ -2,6 +2,7 @@ package eu.pajonti.yolk.catalog;
 
 import eu.pajonti.yolk.jooq.tables.WorkSeries;
 import eu.pajonti.yolk.jooq.tables.Works;
+import eu.pajonti.yolk.ops.SettingsRegistry;
 import eu.pajonti.yolk.security.AuthContext;
 import eu.pajonti.yolk.security.Permission;
 import eu.pajonti.yolk.security.YolkPrincipal;
@@ -45,10 +46,12 @@ public class CatalogController {
 
     public record BulkZipRequest(List<String> workIds) {}
     public record CoverUrlRequest(String url, String slot) {}
+    public record GenerateCoverRequest(String slot, String style) {}
 
     private final CatalogService catalogService;
     private final CatalogSecurityScope securityScope;
     private final CoverStorageService coverStorage;
+    private final SettingsRegistry settingsRegistry;
     private final AuditService auditService;
     private final DSLContext writeDsl;
     private final DSLContext readDsl;
@@ -57,6 +60,7 @@ public class CatalogController {
             CatalogService catalogService,
             CatalogSecurityScope securityScope,
             CoverStorageService coverStorage,
+            SettingsRegistry settingsRegistry,
             AuditService auditService,
             @Qualifier("writeDsl") DSLContext writeDsl,
             @Qualifier("readDsl") DSLContext readDsl
@@ -64,6 +68,7 @@ public class CatalogController {
         this.catalogService = catalogService;
         this.securityScope = securityScope;
         this.coverStorage = coverStorage;
+        this.settingsRegistry = settingsRegistry;
         this.auditService = auditService;
         this.writeDsl = writeDsl;
         this.readDsl = readDsl;
@@ -197,12 +202,45 @@ public class CatalogController {
     public Map<String, String> uploadCover(
             @PathVariable String workId,
             @RequestParam("file") MultipartFile file,
+            @RequestParam(defaultValue = "book") String slot,
+            @RequestParam(required = false) Boolean smartCrop
+    ) throws IOException {
+        AuthContext.requirePermission(Permission.CAN_EDIT_METADATA);
+        CoverStorageService.CoverSlot coverSlot = "audio".equalsIgnoreCase(slot)
+                ? CoverStorageService.CoverSlot.AUDIO : CoverStorageService.CoverSlot.BOOK;
+        boolean crop = smartCrop != null ? smartCrop : settingsRegistry.getBoolean("covers.smart_crop_enabled");
+        CoverStorageService.StoredCover stored = coverStorage.storeCoverBytes(workId, coverSlot, file.getBytes(), crop);
+        persistCoverHash(workId, coverSlot, stored);
+        return Map.of("hash", stored.hash(), "slot", coverSlot.prefix());
+    }
+
+    @PostMapping("/works/{workId}/cover/smart-crop")
+    public Map<String, String> smartCropCover(
+            @PathVariable String workId,
             @RequestParam(defaultValue = "book") String slot
     ) throws IOException {
         AuthContext.requirePermission(Permission.CAN_EDIT_METADATA);
         CoverStorageService.CoverSlot coverSlot = "audio".equalsIgnoreCase(slot)
                 ? CoverStorageService.CoverSlot.AUDIO : CoverStorageService.CoverSlot.BOOK;
-        CoverStorageService.StoredCover stored = coverStorage.storeCoverBytes(workId, coverSlot, file.getBytes());
+        CoverStorageService.StoredCover stored = coverStorage.smartCropExistingCover(workId, coverSlot);
+        persistCoverHash(workId, coverSlot, stored);
+        return Map.of("hash", stored.hash(), "slot", coverSlot.prefix());
+    }
+
+    @PostMapping("/works/{workId}/cover/generate")
+    public Map<String, String> generateProceduralCover(
+            @PathVariable String workId,
+            @RequestBody(required = false) GenerateCoverRequest req
+    ) throws IOException {
+        YolkPrincipal actor = AuthContext.requirePermission(Permission.CAN_EDIT_METADATA);
+        CatalogService.WorkDetailView detail = catalogService.getWorkDetail(actor, workId);
+        CoverStorageService.CoverSlot coverSlot = (req != null && "audio".equalsIgnoreCase(req.slot()))
+                ? CoverStorageService.CoverSlot.AUDIO : CoverStorageService.CoverSlot.BOOK;
+        String author = detail.card().authors().isEmpty() ? "" : String.join(", ", detail.card().authors());
+        String series = detail.series().isEmpty() ? "" : detail.series().getFirst().title();
+        CoverStorageService.StoredCover stored = coverStorage.generateProceduralCover(
+                workId, coverSlot, detail.card().title(), author, series, req != null ? req.style() : null
+        );
         persistCoverHash(workId, coverSlot, stored);
         return Map.of("hash", stored.hash(), "slot", coverSlot.prefix());
     }

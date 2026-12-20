@@ -1,12 +1,14 @@
 package eu.pajonti.yolk.shelves;
 
 import eu.pajonti.yolk.jooq.tables.Contributors;
+import eu.pajonti.yolk.jooq.tables.CustomFieldDefs;
 import eu.pajonti.yolk.jooq.tables.MediaFiles;
 import eu.pajonti.yolk.jooq.tables.Series;
 import eu.pajonti.yolk.jooq.tables.ShelfItems;
 import eu.pajonti.yolk.jooq.tables.Taxonomies;
 import eu.pajonti.yolk.jooq.tables.UserWorkProgress;
 import eu.pajonti.yolk.jooq.tables.WorkContributors;
+import eu.pajonti.yolk.jooq.tables.WorkCustomValues;
 import eu.pajonti.yolk.jooq.tables.WorkIdentifiers;
 import eu.pajonti.yolk.jooq.tables.WorkSeries;
 import eu.pajonti.yolk.jooq.tables.WorkTaxonomies;
@@ -136,8 +138,82 @@ public class MagicShelfRuleCompiler {
             case "series_position" -> seriesPositionCond(textVal(val), userId);
             case "series_gaps" -> seriesGapsCond(textVal(val));
             case "metadata_presence" -> metadataPresenceCond(op, textVal(val));
-            default -> DSL.trueCondition();
+            default -> field.startsWith("custom.") ? customFieldCond(field.substring("custom.".length()), op, val) : DSL.trueCondition();
         };
+    }
+
+    private Condition customFieldCond(String slug, String op, JsonNode val) {
+        if (slug == null || slug.isBlank()) return DSL.trueCondition();
+        var def = readDsl.selectFrom(CustomFieldDefs.CUSTOM_FIELD_DEFS)
+                .where(CustomFieldDefs.CUSTOM_FIELD_DEFS.SLUG.eq(slug.trim().toLowerCase(Locale.ROOT)))
+                .fetchOne();
+        if (def == null) {
+            return "is_empty".equals(op) || "missing".equals(op) ? DSL.trueCondition() : DSL.falseCondition();
+        }
+        String fieldId = def.getId();
+        if ("is_empty".equals(op) || "missing".equals(op)) {
+            return DSL.notExists(DSL.selectOne().from(WorkCustomValues.WORK_CUSTOM_VALUES)
+                    .where(WorkCustomValues.WORK_CUSTOM_VALUES.WORK_ID.eq(Works.WORKS.ID)
+                            .and(WorkCustomValues.WORK_CUSTOM_VALUES.FIELD_ID.eq(fieldId))));
+        }
+        if ("is_not_empty".equals(op) || "present".equals(op)) {
+            return DSL.exists(DSL.selectOne().from(WorkCustomValues.WORK_CUSTOM_VALUES)
+                    .where(WorkCustomValues.WORK_CUSTOM_VALUES.WORK_ID.eq(Works.WORKS.ID)
+                            .and(WorkCustomValues.WORK_CUSTOM_VALUES.FIELD_ID.eq(fieldId))));
+        }
+
+        String ft = def.getFieldType();
+        Condition valueCond;
+        if ("BOOL".equals(ft)) {
+            int expected = boolVal(val) ? 1 : 0;
+            valueCond = "neq".equals(op)
+                    ? WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_BOOL.ne(expected)
+                    : WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_BOOL.eq(expected);
+        } else if ("INT".equals(ft) || "FLOAT".equals(ft) || "RATING".equals(ft)) {
+            double num = val != null ? val.asDouble(0.0) : 0.0;
+            valueCond = switch (op) {
+                case "gt" -> WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_NUM.gt(num);
+                case "gte" -> WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_NUM.ge(num);
+                case "lt" -> WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_NUM.lt(num);
+                case "lte" -> WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_NUM.le(num);
+                case "neq" -> WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_NUM.ne(num);
+                default -> WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_NUM.eq(num);
+            };
+        } else {
+            List<String> lowerList = stringList(val).stream().map(s -> s.toLowerCase(Locale.ROOT)).toList();
+            String s = textVal(val).toLowerCase(Locale.ROOT);
+            valueCond = switch (op) {
+                case "contains" -> DSL.lower(WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_TEXT).like("%" + s + "%");
+                case "in" -> DSL.lower(WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_TEXT).in(lowerList);
+                case "gt" -> WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_TEXT.gt(textVal(val));
+                case "gte" -> WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_TEXT.ge(textVal(val));
+                case "lt" -> WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_TEXT.lt(textVal(val));
+                case "lte" -> WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_TEXT.le(textVal(val));
+                default -> DSL.lower(WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_TEXT).eq(s);
+            };
+        }
+
+        Condition ex = DSL.exists(DSL.selectOne().from(WorkCustomValues.WORK_CUSTOM_VALUES)
+                .where(WorkCustomValues.WORK_CUSTOM_VALUES.WORK_ID.eq(Works.WORKS.ID)
+                        .and(WorkCustomValues.WORK_CUSTOM_VALUES.FIELD_ID.eq(fieldId))
+                        .and(valueCond)));
+        if ("neq".equals(op) || "not_contains".equals(op) || "not_in".equals(op)) {
+            if ("not_contains".equals(op)) {
+                String s = textVal(val).toLowerCase(Locale.ROOT);
+                return DSL.notExists(DSL.selectOne().from(WorkCustomValues.WORK_CUSTOM_VALUES)
+                        .where(WorkCustomValues.WORK_CUSTOM_VALUES.WORK_ID.eq(Works.WORKS.ID)
+                                .and(WorkCustomValues.WORK_CUSTOM_VALUES.FIELD_ID.eq(fieldId))
+                                .and(DSL.lower(WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_TEXT).like("%" + s + "%"))));
+            }
+            if ("not_in".equals(op)) {
+                List<String> lowerList = stringList(val).stream().map(x -> x.toLowerCase(Locale.ROOT)).toList();
+                return DSL.notExists(DSL.selectOne().from(WorkCustomValues.WORK_CUSTOM_VALUES)
+                        .where(WorkCustomValues.WORK_CUSTOM_VALUES.WORK_ID.eq(Works.WORKS.ID)
+                                .and(WorkCustomValues.WORK_CUSTOM_VALUES.FIELD_ID.eq(fieldId))
+                                .and(DSL.lower(WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_TEXT).in(lowerList))));
+            }
+        }
+        return ex;
     }
 
     private Condition readStatusCond(String op, JsonNode val, String userId) {

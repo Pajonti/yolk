@@ -9,7 +9,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
 import javax.imageio.ImageIO;
+import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
+import java.awt.GradientPaint;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
@@ -19,7 +23,9 @@ import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 /**
@@ -85,6 +91,10 @@ public class CoverStorageService {
     }
 
     public StoredCover storeCoverBytes(String workId, CoverSlot slot, byte[] rawBytes) throws IOException {
+        return storeCoverBytes(workId, slot, rawBytes, false);
+    }
+
+    public StoredCover storeCoverBytes(String workId, CoverSlot slot, byte[] rawBytes, boolean applySmartCrop) throws IOException {
         if (rawBytes == null || rawBytes.length == 0) {
             throw new IllegalArgumentException("Cover image data is empty");
         }
@@ -97,6 +107,9 @@ public class CoverStorageService {
         Files.createDirectories(workDir);
 
         BufferedImage rgb = toRgb(source);
+        if (applySmartCrop) {
+            rgb = smartCrop(rgb);
+        }
         byte[] ogBytes = encodeJpeg(rgb, CoverSize.OG.maxWidth(), 0.90f);
         String hash = KoReaderPartialMd5.computeSha256(ogBytes).substring(0, 16);
 
@@ -107,6 +120,197 @@ public class CoverStorageService {
 
         String relPath = sanitizeId(workId) + "/" + slot.prefix() + "_og.jpg";
         return new StoredCover(relPath, hash);
+    }
+
+    /**
+     * Smart Cover Cropping (REQ-03-06): trims solid/near-uniform letterbox bands (webtoon/scan borders)
+     * while clamping safely so at least 55% of original dimensions are preserved.
+     */
+    public BufferedImage smartCrop(BufferedImage img) {
+        int w = img.getWidth();
+        int h = img.getHeight();
+        if (w < 40 || h < 40) return img;
+
+        int tol = 18;
+        int topColor = img.getRGB(0, 0);
+        int botColor = img.getRGB(0, h - 1);
+        int leftColor = img.getRGB(0, h / 2);
+        int rightColor = img.getRGB(w - 1, h / 2);
+
+        int maxTrimY = (int) (h * 0.22);
+        int maxTrimX = (int) (w * 0.22);
+
+        int top = 0;
+        while (top < maxTrimY && isRowUniform(img, top, w, topColor, tol)) top++;
+
+        int bottom = h - 1;
+        while (bottom > h - 1 - maxTrimY && isRowUniform(img, bottom, w, botColor, tol)) bottom--;
+
+        int left = 0;
+        while (left < maxTrimX && isColUniform(img, left, top, bottom, leftColor, tol)) left++;
+
+        int right = w - 1;
+        while (right > w - 1 - maxTrimX && isColUniform(img, right, top, bottom, rightColor, tol)) right--;
+
+        int newW = right - left + 1;
+        int newH = bottom - top + 1;
+        if (newW < (int) (w * 0.55) || newH < (int) (h * 0.55) || (top == 0 && bottom == h - 1 && left == 0 && right == w - 1)) {
+            return img;
+        }
+        BufferedImage sub = img.getSubimage(left, top, newW, newH);
+        BufferedImage copy = new BufferedImage(newW, newH, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = copy.createGraphics();
+        g.drawImage(sub, 0, 0, null);
+        g.dispose();
+        return copy;
+    }
+
+    public StoredCover smartCropExistingCover(String workId, CoverSlot slot) throws IOException {
+        Path existing = resolveCoverVariant(workId, slot, CoverSize.OG)
+                .orElseThrow(() -> new IllegalArgumentException("No cover found to crop for work " + workId));
+        return storeCoverBytes(workId, slot, Files.readAllBytes(existing), true);
+    }
+
+    /**
+     * Procedural HD Cover Generator (600x900 book / 600x600 audio, REQ-03-06):
+     * Renders editorial-grade typographic covers with deterministic or user-selected literary palettes.
+     */
+    public StoredCover generateProceduralCover(
+            String workId,
+            CoverSlot slot,
+            String title,
+            String author,
+            String series,
+            String style
+    ) throws IOException {
+        int w = 600;
+        int h = slot == CoverSlot.AUDIO ? 600 : 900;
+
+        Color[][] palettes = {
+                {new Color(14, 58, 52), new Color(24, 98, 84), new Color(236, 200, 122), new Color(246, 245, 240)},     // emerald
+                {new Color(28, 25, 23), new Color(58, 49, 44), new Color(217, 152, 82), new Color(250, 246, 238)},     // editorial
+                {new Color(15, 23, 42), new Color(30, 41, 82), new Color(147, 197, 253), new Color(248, 250, 252)},    // midnight
+                {new Color(102, 41, 29), new Color(154, 62, 42), new Color(247, 214, 160), new Color(253, 248, 242)},  // terracotta
+                {new Color(23, 37, 84), new Color(37, 74, 156), new Color(191, 219, 254), new Color(248, 250, 252)}    // cobalt
+        };
+        int idx = switch (style == null ? "" : style.trim().toLowerCase(Locale.ROOT)) {
+            case "emerald" -> 0;
+            case "editorial" -> 1;
+            case "midnight" -> 2;
+            case "terracotta" -> 3;
+            case "cobalt" -> 4;
+            default -> Math.abs((workId + ":" + title).hashCode()) % palettes.length;
+        };
+        Color bgTop = palettes[idx][0];
+        Color bgBot = palettes[idx][1];
+        Color accent = palettes[idx][2];
+        Color ink = palettes[idx][3];
+
+        BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = img.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+
+        g.setPaint(new GradientPaint(0, 0, bgTop, w, h, bgBot));
+        g.fillRect(0, 0, w, h);
+
+        // Ornamental geometric frame & spine rule
+        g.setColor(new Color(accent.getRed(), accent.getGreen(), accent.getBlue(), 45));
+        g.fillRect(0, 0, 28, h);
+        g.setStroke(new BasicStroke(2f));
+        g.setColor(new Color(accent.getRed(), accent.getGreen(), accent.getBlue(), 140));
+        g.drawRect(44, 44, w - 88, h - 88);
+        g.setColor(new Color(accent.getRed(), accent.getGreen(), accent.getBlue(), 38));
+        g.drawOval(w - 260, h - 260, 320, 320);
+        g.drawOval(w - 220, h - 220, 240, 240);
+
+        // Series badge at top
+        int cursorY = 120;
+        if (series != null && !series.isBlank()) {
+            g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 19));
+            g.setColor(accent);
+            g.drawString(series.toUpperCase(Locale.ROOT), 76, cursorY);
+            cursorY += 26;
+            g.fillRect(76, cursorY, 72, 3);
+            cursorY += 56;
+        } else {
+            g.setColor(accent);
+            g.fillRect(76, cursorY - 12, 64, 3);
+            cursorY += 42;
+        }
+
+        // Wrapped Title
+        String safeTitle = (title == null || title.isBlank()) ? "Untitled" : title.trim();
+        int fontSize = safeTitle.length() > 42 ? 36 : (safeTitle.length() > 24 ? 44 : 52);
+        g.setFont(new Font(Font.SERIF, Font.BOLD, fontSize));
+        g.setColor(ink);
+        FontMetrics fm = g.getFontMetrics();
+        List<String> lines = wrapText(safeTitle, fm, w - 152, 5);
+        for (String line : lines) {
+            g.drawString(line, 76, cursorY);
+            cursorY += fm.getHeight() + 4;
+        }
+
+        // Author footer
+        String safeAuthor = (author == null || author.isBlank()) ? "Yolk Library" : author.trim();
+        g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 24));
+        g.setColor(new Color(ink.getRed(), ink.getGreen(), ink.getBlue(), 220));
+        g.drawString(safeAuthor, 76, h - 96);
+
+        g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
+        g.setColor(new Color(accent.getRed(), accent.getGreen(), accent.getBlue(), 180));
+        g.drawString("YOLK EDITION", 76, h - 64);
+
+        g.dispose();
+
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        ImageIO.write(img, "jpg", baos);
+        return storeCoverBytes(workId, slot, baos.toByteArray(), false);
+    }
+
+    private boolean isRowUniform(BufferedImage img, int y, int w, int refRgb, int tol) {
+        int step = Math.max(1, w / 64);
+        for (int x = 0; x < w; x += step) {
+            if (!colorWithin(img.getRGB(x, y), refRgb, tol)) return false;
+        }
+        return true;
+    }
+
+    private boolean isColUniform(BufferedImage img, int x, int top, int bottom, int refRgb, int tol) {
+        int step = Math.max(1, (bottom - top + 1) / 64);
+        for (int y = top; y <= bottom; y += step) {
+            if (!colorWithin(img.getRGB(x, y), refRgb, tol)) return false;
+        }
+        return true;
+    }
+
+    private boolean colorWithin(int rgb1, int rgb2, int tol) {
+        int r = Math.abs(((rgb1 >> 16) & 0xFF) - ((rgb2 >> 16) & 0xFF));
+        int g = Math.abs(((rgb1 >> 8) & 0xFF) - ((rgb2 >> 8) & 0xFF));
+        int b = Math.abs((rgb1 & 0xFF) - (rgb2 & 0xFF));
+        return r <= tol && g <= tol && b <= tol;
+    }
+
+    private List<String> wrapText(String text, FontMetrics fm, int maxWidth, int maxLines) {
+        List<String> lines = new ArrayList<>();
+        String[] words = text.split("\\s+");
+        StringBuilder current = new StringBuilder();
+        for (String w : words) {
+            String candidate = current.isEmpty() ? w : current + " " + w;
+            if (fm.stringWidth(candidate) <= maxWidth) {
+                current = new StringBuilder(candidate);
+            } else {
+                if (!current.isEmpty()) {
+                    lines.add(current.toString());
+                    if (lines.size() >= maxLines) return lines;
+                }
+                current = new StringBuilder(w);
+            }
+        }
+        if (!current.isEmpty() && lines.size() < maxLines) {
+            lines.add(current.toString());
+        }
+        return lines;
     }
 
     public StoredCover downloadAndStoreCover(String workId, CoverSlot slot, String url) throws IOException {

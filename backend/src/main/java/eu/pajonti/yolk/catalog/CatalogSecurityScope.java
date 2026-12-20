@@ -1,6 +1,8 @@
 package eu.pajonti.yolk.catalog;
 
+import eu.pajonti.yolk.jooq.tables.CustomFieldDefs;
 import eu.pajonti.yolk.jooq.tables.Taxonomies;
+import eu.pajonti.yolk.jooq.tables.WorkCustomValues;
 import eu.pajonti.yolk.jooq.tables.WorkTaxonomies;
 import eu.pajonti.yolk.jooq.tables.Works;
 import eu.pajonti.yolk.security.ContentRestrictionService;
@@ -60,6 +62,8 @@ public class CatalogSecurityScope {
         List<String> excludeTags = new ArrayList<>();
         List<String> allowMoods = new ArrayList<>();
         List<String> excludeMoods = new ArrayList<>();
+        List<String> allowCustom = new ArrayList<>();
+        List<String> excludeCustom = new ArrayList<>();
         boolean blockExplicit = false;
         Integer maxAgeRating = null;
 
@@ -85,9 +89,7 @@ public class CatalogSecurityScope {
                         // ignore non-numeric
                     }
                 }
-                case CUSTOM_FIELD -> {
-                    // Reserved for Phase 5 custom fields
-                }
+                case CUSTOM_FIELD -> (allowOnly ? allowCustom : excludeCustom).add(val);
             }
         }
 
@@ -107,7 +109,51 @@ public class CatalogSecurityScope {
         cond = applyTaxonomyRestriction(cond, "CATEGORY", allowCategories, excludeCategories);
         cond = applyTaxonomyRestriction(cond, "TAG", allowTags, excludeTags);
         cond = applyTaxonomyRestriction(cond, "MOOD", allowMoods, excludeMoods);
+        cond = applyCustomFieldRestrictions(cond, allowCustom, excludeCustom);
         return cond;
+    }
+
+    private Condition applyCustomFieldRestrictions(Condition base, List<String> allow, List<String> exclude) {
+        Condition c = base;
+        if (!allow.isEmpty()) {
+            List<Condition> allowMatches = new ArrayList<>();
+            for (String expr : allow) {
+                allowMatches.add(customFieldMatchCondition(expr));
+            }
+            c = c.and(DSL.or(allowMatches));
+        }
+        for (String expr : exclude) {
+            c = c.and(DSL.not(customFieldMatchCondition(expr)));
+        }
+        return c;
+    }
+
+    private Condition customFieldMatchCondition(String expr) {
+        int eq = expr.indexOf('=');
+        String slug = (eq > 0 ? expr.substring(0, eq) : expr).trim().toLowerCase();
+        String expected = eq > 0 ? expr.substring(eq + 1).trim().toLowerCase() : null;
+        Condition inner = WorkCustomValues.WORK_CUSTOM_VALUES.WORK_ID.eq(Works.WORKS.ID)
+                .and(CustomFieldDefs.CUSTOM_FIELD_DEFS.SLUG.eq(slug));
+        if (expected != null && !expected.isEmpty()) {
+            if ("true".equals(expected) || "false".equals(expected)) {
+                int b = "true".equals(expected) ? 1 : 0;
+                inner = inner.and(WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_BOOL.eq(b)
+                        .or(DSL.lower(WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_TEXT).eq(expected)));
+            } else {
+                inner = inner.and(DSL.lower(WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_TEXT).eq(expected)
+                        .or(DSL.lower(WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_TEXT).like("%" + expected + "%")));
+            }
+        } else {
+            inner = inner.and(WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_BOOL.eq(1)
+                    .or(WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_TEXT.isNotNull().and(WorkCustomValues.WORK_CUSTOM_VALUES.VALUE_TEXT.ne(""))));
+        }
+        return DSL.exists(
+                DSL.selectOne()
+                        .from(WorkCustomValues.WORK_CUSTOM_VALUES)
+                        .join(CustomFieldDefs.CUSTOM_FIELD_DEFS)
+                        .on(CustomFieldDefs.CUSTOM_FIELD_DEFS.ID.eq(WorkCustomValues.WORK_CUSTOM_VALUES.FIELD_ID))
+                        .where(inner)
+        );
     }
 
     private Condition applyTaxonomyRestriction(Condition base, String kind, List<String> allow, List<String> exclude) {
