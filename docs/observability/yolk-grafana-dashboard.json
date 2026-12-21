@@ -12,7 +12,7 @@
       "type": "stat",
       "title": "Active Works",
       "gridPos": { "x": 0, "y": 0, "w": 4, "h": 4 },
-      "targets": [{ "expr": "yolk_works_total", "legendFormat": "Works" }]
+      "targets": [{ "expr": "yolk_works", "legendFormat": "Works" }]
     },
     {
       "id": 2,
@@ -20,14 +20,14 @@
       "title": "Catalog Storage",
       "gridPos": { "x": 4, "y": 0, "w": 4, "h": 4 },
       "fieldConfig": { "defaults": { "unit": "bytes" } },
-      "targets": [{ "expr": "yolk_media_files_bytes_total", "legendFormat": "Storage" }]
+      "targets": [{ "expr": "yolk_media_files_bytes", "legendFormat": "Storage" }]
     },
     {
       "id": 3,
       "type": "stat",
       "title": "Registered Users",
       "gridPos": { "x": 8, "y": 0, "w": 4, "h": 4 },
-      "targets": [{ "expr": "yolk_users_total", "legendFormat": "Users" }]
+      "targets": [{ "expr": "yolk_users", "legendFormat": "Users" }]
     },
     {
       "id": 4,
@@ -55,7 +55,7 @@
       "type": "timeseries",
       "title": "Calibre / Fixer Pipeline Jobs by Status",
       "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
-      "targets": [{ "expr": "yolk_conversion_jobs_total", "legendFormat": "{{status}}" }]
+      "targets": [{ "expr": "yolk_conversion_jobs", "legendFormat": "{{status}}" }]
     },
     {
       "id": 8,

@@ -20,6 +20,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/works/{workId}/custom-fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all custom field values for a work */
+        get: operations["getWorkValues"];
+        /** Set or clear custom field values for a work */
+        put: operations["setWorkValues"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/{id}/restrictions": {
         parameters: {
             query?: never;
@@ -272,6 +290,24 @@ export interface paths {
         get: operations["getChapters"];
         /** Save chapters, apply shift times, bulk pattern rename, regenerate from tracks or re-parse OverDrive markers */
         put: operations["updateChapters"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analytics/goals/{year}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get user annual reading goal and current pace delta (ahead/behind) */
+        get: operations["getGoal"];
+        /** Create or update user annual reading goal (target books, hours, pages) */
+        put: operations["upsertGoal"];
         post?: never;
         delete?: never;
         options?: never;
@@ -548,6 +584,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/works/{workId}/cover/smart-crop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["smartCropCover"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/works/{workId}/cover/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["generateProceduralCover"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/works/{workId}/cover-url": {
         parameters: {
             query?: never;
@@ -686,6 +754,23 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["cancelTask"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/system/caches/purge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Selectively purge one or more cache categories (or ALL) */
+        post: operations["purge"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1160,6 +1245,142 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/pipelines/polish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run Calibre ebook-polish (-c -o -U) and/or embed metadata/cover under ADR-03 SAFE_COPY_ON_WRITE */
+        post: operations["polish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pipelines/organize/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview disk file reorganization & renaming plan (dry-run) for a Work, Author or Library */
+        post: operations["previewOrganize"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pipelines/organize/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Atomically apply disk file reorganization & renaming and update SQLite paths */
+        post: operations["applyOrganize"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pipelines/jobs/{jobId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel a pending or running pipeline job and terminate its active subprocess */
+        post: operations["cancelJob"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pipelines/epub-fixer/{mediaFileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run clean-room Kindle EPUB Fixer 2.0 under ADR-03 SAFE_COPY_ON_WRITE preserving partialMD5 history */
+        post: operations["fixEpub"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pipelines/convert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Convert an ebook media file to one of the supported target formats via Calibre CLI / kepubify */
+        post: operations["convert"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pipelines/convert-library": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Queue a persistent bulk Convert Library batch across eligible works in a library */
+        post: operations["convertLibrary"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pipelines/cbr-to-cbz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Convert a CBR/CB7/CBT comic archive into a clean CBZ ZIP archive */
+        post: operations["cbrToCbz"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notifications/deliveries/{id}/retry": {
         parameters: {
             query?: never;
@@ -1224,6 +1445,176 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/migrations/{runId}/rollback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Atomically roll back a migration run in reverse provenance order (delete CREATED, restore UPDATED snapshots) */
+        post: operations["executeRollback"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/migrations/unmatched/{unitId}/ignore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Toggle ignored flag on an unmatched disk unit */
+        post: operations["ignoreUnmatched"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/migrations/unmatched/{unitId}/adopt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Adopt an unmatched unit into a catalog work (returns a reversible runId for Undo) */
+        post: operations["adoptUnmatched"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/migrations/readarr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview or import monitored authors, indexers, download clients and blocklist from Readarr readarr.db (read-only) */
+        post: operations["importReadarr"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/migrations/grimmory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview or import a Grimmory / BookLore JSON export (works, shelves, progress, notes) */
+        post: operations["importGrimmory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/migrations/goodreads/{runId}/commit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Phase 2: Commit a previewed Goodreads CSV migration run with full provenance tracking */
+        post: operations["commitGoodreads"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/migrations/goodreads/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Phase 1: Parse Goodreads CSV (UTF-8 BOM, ="ISBN" cleanup, shelf filters) and create preview run */
+        post: operations["previewGoodreads"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/migrations/calibre": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview or import a Calibre metadata.db SQLite library (read-only) including custom columns and covers */
+        post: operations["importCalibre"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/migrations/authors-csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Import monitored authors from a CSV list with provenance tracking */
+        post: operations["importAuthorsCsv"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/migrations/audiobookshelf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview or import libraries, podcasts and progress from an Audiobookshelf server with path remapping */
+        post: operations["importAudiobookshelf"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/metadata/review-queue/{id}/resolve": {
         parameters: {
             query?: never;
@@ -1250,6 +1641,74 @@ export interface paths {
         get: operations["listCustomProviders"];
         put?: never;
         post: operations["createCustomProvider"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/metadata-manager/{axis}/split": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Split a combined metadata entity (e.g. 'A & B') into distinct entities across all linked works */
+        post: operations["split"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/metadata-manager/{axis}/rename": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rename a metadata entity (automatically merging if normalized name collides) */
+        post: operations["rename"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/metadata-manager/{axis}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Merge multiple metadata entities into a target entity and refresh FTS5 */
+        post: operations["merge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/metadata-manager/authors/{contributorId}/relink": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Relink works from an author to another existing or newly created author */
+        post: operations["relinkAuthor"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1512,6 +1971,109 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/duplicates/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rebuild incremental 5-signal duplicate index (ISBN, EXTERNAL_ID, TITLE_AUTHOR, SAME_FOLDER, FILENAME) */
+        post: operations["scan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/duplicates/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Execute duplicate resolution with free disk space check, automatic backup & pipeline job cancellation */
+        post: operations["executeResolve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/duplicates/resolve/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview (dry-run) duplicate resolution plan across any of the 6 strategies */
+        post: operations["previewResolve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/duplicates/files/{mediaFileId}/detach": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Detach a media file from a multi-file work into a new independent work */
+        post: operations["detachFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/duplicates/files/{mediaFileId}/attach": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Attach an existing media file onto another work (multi-format / dual-slot) */
+        post: operations["attachFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/duplicates/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dismiss a duplicate group/pair for the current user */
+        post: operations["dismiss"];
+        /** Restore a previously dismissed duplicate pair for the current user */
+        delete: operations["undismiss"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/drop/scan": {
         parameters: {
             query?: never;
@@ -1602,6 +2164,24 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["bulkEdit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/custom-fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List all custom field schema definitions */
+        get: operations["listDefs"];
+        put?: never;
+        /** Create a new typed custom field definition */
+        post: operations["createDef"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1799,7 +2379,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Cancel a running FFmpeg audio tool job */
-        post: operations["cancelJob"];
+        post: operations["cancelJob_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2298,7 +2878,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Dismiss a book or author from Discover recommendations */
-        post: operations["dismiss"];
+        post: operations["dismiss_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2681,6 +3261,24 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["updateFile"];
+        trace?: never;
+    };
+    "/api/v1/custom-fields/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a custom field definition and its values */
+        delete: operations["deleteDef"];
+        options?: never;
+        head?: never;
+        /** Update a custom field definition */
+        patch: operations["updateDef"];
         trace?: never;
     };
     "/api/v1/api-keys/{id}": {
@@ -3723,6 +4321,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/system/caches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inspect disk and SQLite cache buckets (KEPUB, HLS, Komga PDF, Series Mosaics, Magic Shelves, Kobo Span Maps) */
+        get: operations["listCaches"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/system/backups/{fileName}/download": {
         parameters: {
             query?: never;
@@ -4034,6 +4649,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/pipelines/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List persistent conversion, polish, fixer and CBR->CBZ pipeline jobs */
+        get: operations["listJobs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pipelines/jobs/{jobId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get detailed status and log output of a pipeline job */
+        get: operations["getJob"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pipelines/capabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inspect available CLI binaries (ebook-convert, ebook-polish, kepubify, bsdtar/7zz) and 33 supported formats */
+        get: operations["capabilities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notifications/deliveries": {
         parameters: {
             query?: never;
@@ -4058,6 +4724,57 @@ export interface paths {
             cookie?: never;
         };
         get: operations["export"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/migrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List migration runs and their preview/execution/rollback status */
+        get: operations["listRuns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/migrations/{runId}/rollback-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preview exact entities to be deleted or restored when rolling back a migration run */
+        get: operations["previewRollback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/migrations/unmatched": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List unmatched library disk units pending adoption */
+        get: operations["listUnmatched"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4122,6 +4839,40 @@ export interface paths {
             cookie?: never;
         };
         get: operations["listProviders_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/metadata-manager/{axis}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List metadata entities on one of the 8 axes (AUTHORS, NARRATORS, SERIES, CATEGORIES, TAGS, MOODS, PUBLISHERS, LANGUAGES) */
+        get: operations["list_10"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/metadata-manager/{axis}/similar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Select Similar: find fuzzy Levenshtein & diacritic-folded duplicate entity clusters */
+        get: operations["findSimilar"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4217,7 +4968,41 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["capabilities"];
+        get: operations["capabilities_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List detected Union-Find duplicate work groups (excluding user-dismissed pairs by default) */
+        get: operations["listGroups"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/duplicates/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List recent duplicate resolution audit records */
+        get: operations["history"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4393,7 +5178,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_10"];
+        get: operations["list_11"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4427,7 +5212,7 @@ export interface paths {
             cookie?: never;
         };
         /** List active FFmpeg audio tool jobs */
-        get: operations["listJobs"];
+        get: operations["listJobs_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4513,6 +5298,91 @@ export interface paths {
         };
         /** Download audiobook: direct single file or on-the-fly uncompressed STORED ZIP for multi-track folders */
         get: operations["downloadAudiobook"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analytics/year-in-review/{year}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get structured Year-in-Review summary for a given year */
+        get: operations["yearInReview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analytics/year-in-review/{year}/card.png": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Render shareable 800x800 PNG Year-in-Review card (emerald | editorial | midnight) with server-side cover mosaic */
+        get: operations["yearInReviewPng"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analytics/personal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Compute personal reading & listening analytics, 52w heatmap, 24h clock, drop-off, funnel & 8-axis Reading DNA */
+        get: operations["personal"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analytics/admin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get admin library analytics: 24m growth, storage, metadata health, conversion Sankey, search success & channels */
+        get: operations["admin"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analytics/admin/export.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export admin library & conversion analytics as RFC-4180 UTF-8 CSV */
+        get: operations["exportAdminCsv"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4931,6 +5801,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/metadata-manager/{axis}/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a metadata entity or clear scalar publisher/language values */
+        delete: operations["delete_10"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/sessions/{sessionId}": {
         parameters: {
             query?: never;
@@ -5177,6 +6064,27 @@ export interface components {
             timesStarted?: number;
             lastReadAt?: string;
             files?: components["schemas"]["FileProgressView"][];
+        };
+        SetWorkCustomValueInput: {
+            fieldId?: string;
+            slug?: string;
+            valueText?: string;
+            /** Format: double */
+            valueNum?: number;
+            valueBool?: boolean;
+            valueList?: string[];
+        };
+        WorkCustomValueView: {
+            fieldId?: string;
+            slug?: string;
+            label?: string;
+            fieldType?: string;
+            enumOptions?: string[];
+            valueText?: string;
+            /** Format: double */
+            valueNum?: number;
+            valueBool?: boolean;
+            valueList?: string[];
         };
         RestrictionRule: {
             id?: string;
@@ -5451,6 +6359,35 @@ export interface components {
             tracks?: components["schemas"]["AudioTrackView"][];
             chapters?: components["schemas"]["ChapterEditorItem"][];
         };
+        UpsertReadingGoalRequest: {
+            /** Format: int32 */
+            targetBooks?: number;
+            /** Format: double */
+            targetHours?: number;
+            /** Format: int32 */
+            targetPages?: number;
+        };
+        ReadingGoalView: {
+            /** Format: int32 */
+            year?: number;
+            /** Format: int32 */
+            targetBooks?: number;
+            /** Format: double */
+            targetHours?: number;
+            /** Format: int32 */
+            targetPages?: number;
+            /** Format: int32 */
+            actualBooks?: number;
+            /** Format: double */
+            actualHours?: number;
+            /** Format: int32 */
+            actualPages?: number;
+            /** Format: double */
+            expectedBooksByToday?: number;
+            /** Format: double */
+            booksPaceDelta?: number;
+            paceStatus?: string;
+        };
         WorkMonitoringInput: {
             monitored?: boolean;
             excluded?: boolean;
@@ -5712,6 +6649,10 @@ export interface components {
             /** Format: double */
             durationSeconds?: number;
         };
+        GenerateCoverRequest: {
+            slot?: string;
+            style?: string;
+        };
         CoverUrlRequest: {
             url?: string;
             slot?: string;
@@ -5799,6 +6740,16 @@ export interface components {
             /** @enum {string} */
             rolePreset?: "ROOT" | "ADMIN" | "USER" | "REQUESTER" | "GUEST";
             permissions?: ("IS_ADMIN" | "CAN_READ" | "CAN_LISTEN" | "CAN_DOWNLOAD" | "CAN_SEND_EMAIL" | "CAN_SHARE_PUBLIC" | "CAN_CREATE_RSS" | "CAN_UPLOAD" | "CAN_EDIT_METADATA" | "CAN_BULK_EDIT" | "CAN_DELETE_BOOK" | "CAN_MANAGE_LIBRARY" | "CAN_ACCESS_DROP" | "CAN_ORGANIZE_FILES" | "CAN_RUN_TOOLS" | "CAN_MANAGE_PUBLIC_SHELVES" | "CAN_REQUEST" | "CAN_AUTO_APPROVE_REQUEST" | "CAN_MANAGE_REQUESTS" | "CAN_MANAGE_ACQUISITION" | "CAN_SYNC_KOBO" | "CAN_SYNC_KOREADER" | "CAN_ACCESS_OPDS" | "CAN_ACCESS_KOMGA" | "CAN_VIEW_OWN_STATS" | "CAN_VIEW_LIBRARY_STATS" | "CAN_MANAGE_FONTS_ICONS" | "CAN_ACCESS_TASKS" | "CAN_MANAGE_METADATA_CONFIG" | "CAN_MANAGE_GLOBAL_SETTINGS")[];
+        };
+        PurgeCachesRequest: {
+            categories?: string[];
+        };
+        PurgeCachesResult: {
+            purgedCategories?: string[];
+            /** Format: int64 */
+            itemsRemoved?: number;
+            /** Format: int64 */
+            bytesFreed?: number;
         };
         CreateBackupRequest: {
             label?: string;
@@ -6157,6 +7108,143 @@ export interface components {
             itemType?: string;
             itemId?: string;
         };
+        PolishRequest: {
+            mediaFileId?: string;
+            compressImages?: boolean;
+            subsetFonts?: boolean;
+            upgradeBook?: boolean;
+            embedMetadata?: boolean;
+            embedCover?: boolean;
+            keepBackup?: boolean;
+            waitForCompletion?: boolean;
+        };
+        ConversionJobView: {
+            id?: string;
+            batchId?: string;
+            jobType?: string;
+            workId?: string;
+            workTitle?: string;
+            mediaFileId?: string;
+            sourceFormat?: string;
+            targetFormat?: string;
+            status?: string;
+            /** Format: int32 */
+            progressPercent?: number;
+            outputMediaFileId?: string;
+            outputPath?: string;
+            backupPath?: string;
+            logOutput?: string;
+            errorMessage?: string;
+            startedAt?: string;
+            finishedAt?: string;
+            createdAt?: string;
+        };
+        OrganizeRequest: {
+            scope?: string;
+            targetId?: string;
+            template?: string;
+            flattenMultiDisc?: boolean;
+            /** Format: int32 */
+            maxFilenameBytes?: number;
+        };
+        OrganizePlan: {
+            scope?: string;
+            targetId?: string;
+            template?: string;
+            /** Format: int32 */
+            totalFiles?: number;
+            /** Format: int32 */
+            plannedChanges?: number;
+            /** Format: int32 */
+            conflicts?: number;
+            items?: components["schemas"]["PlannedMove"][];
+        };
+        PlannedMove: {
+            workId?: string;
+            workTitle?: string;
+            mediaFileId?: string;
+            currentRelPath?: string;
+            targetRelPath?: string;
+            changed?: boolean;
+            conflict?: boolean;
+            note?: string;
+        };
+        OrganizeApplyResult: {
+            scope?: string;
+            targetId?: string;
+            /** Format: int32 */
+            movedCount?: number;
+            /** Format: int32 */
+            skippedCount?: number;
+            /** Format: int32 */
+            errorCount?: number;
+            results?: components["schemas"]["PlannedMove"][];
+        };
+        FixOptions: {
+            stripEmbeddedFonts?: boolean;
+            removeJavascript?: boolean;
+            stripAmazonIdentifiers?: boolean;
+            keepBackup?: boolean;
+        };
+        FixResult: {
+            jobId?: string;
+            workId?: string;
+            mediaFileId?: string;
+            modified?: boolean;
+            brokeHardlink?: boolean;
+            backupPath?: string;
+            partialMd5Before?: string;
+            partialMd5After?: string;
+            /** Format: int32 */
+            utf8FixedCount?: number;
+            /** Format: int32 */
+            bodyIdFixedCount?: number;
+            /** Format: int32 */
+            duplicateEntriesRemoved?: number;
+            /** Format: int32 */
+            languageNormalizedCount?: number;
+            /** Format: int32 */
+            brokenImagesRemoved?: number;
+            /** Format: int32 */
+            fontsStrippedCount?: number;
+            /** Format: int32 */
+            scriptsRemovedCount?: number;
+            /** Format: int32 */
+            amazonIdsRemovedCount?: number;
+            notes?: string[];
+        };
+        ConvertRequest: {
+            mediaFileId?: string;
+            targetFormat?: string;
+            keepBackup?: boolean;
+            waitForCompletion?: boolean;
+            extraArgs?: {
+                [key: string]: string;
+            };
+        };
+        ConvertLibraryRequest: {
+            libraryId?: string;
+            sourceFormats?: string[];
+            targetFormat?: string;
+            skipIfTargetExists?: boolean;
+            keepBackup?: boolean;
+        };
+        ConvertLibraryResult: {
+            batchId?: string;
+            libraryId?: string;
+            targetFormat?: string;
+            /** Format: int32 */
+            queuedCount?: number;
+            /** Format: int32 */
+            skippedCount?: number;
+            jobIds?: string[];
+        };
+        CbrToCbzRequest: {
+            mediaFileId?: string;
+            deleteOriginal?: boolean;
+            keepBackup?: boolean;
+            waitForCompletion?: boolean;
+        };
         UpsertChannelInput: {
             name?: string;
             channelType?: string;
@@ -6249,6 +7337,97 @@ export interface components {
             createdAt?: string;
             updatedAt?: string;
         };
+        RollbackResult: {
+            runId?: string;
+            status?: string;
+            /** Format: int32 */
+            deletedCount?: number;
+            /** Format: int32 */
+            restoredCount?: number;
+            rolledBackAt?: string;
+        };
+        AdoptUnmatchedRequest: {
+            title?: string;
+            author?: string;
+            seriesName?: string;
+            seriesPosition?: string;
+        };
+        AdoptUnmatchedResult: {
+            runId?: string;
+            unitId?: string;
+            workId?: string;
+            title?: string;
+        };
+        ReadarrImportRequest: {
+            readarrDbPath?: string;
+            importAuthors?: boolean;
+            importIndexers?: boolean;
+            importDownloadClients?: boolean;
+            importBlocklist?: boolean;
+            dryRun?: boolean;
+        };
+        MigrationRunView: {
+            id?: string;
+            sourceType?: string;
+            status?: string;
+            targetLibraryId?: string;
+            sourceLabel?: string;
+            preview?: {
+                [key: string]: unknown;
+            };
+            stats?: {
+                [key: string]: unknown;
+            };
+            errorMessage?: string;
+            startedAt?: string;
+            finishedAt?: string;
+            rolledBackAt?: string;
+            createdAt?: string;
+        };
+        GrimmoryImportRequest: {
+            targetLibraryId?: string;
+            payloadJson?: string;
+            dryRun?: boolean;
+        };
+        GoodreadsCommitRequest: {
+            createMissingWorks?: boolean;
+            importShelves?: boolean;
+            importReviews?: boolean;
+        };
+        GoodreadsPreviewRequest: {
+            targetLibraryId?: string;
+            csvContent?: string;
+            includeShelves?: string[];
+            excludeShelves?: string[];
+            createMissingWorks?: boolean;
+        };
+        CalibreImportRequest: {
+            metadataDbPath?: string;
+            calibreLibraryDir?: string;
+            targetLibraryId?: string;
+            importFiles?: boolean;
+            importCovers?: boolean;
+            importCustomColumns?: boolean;
+            dryRun?: boolean;
+        };
+        AuthorsCsvImportRequest: {
+            csvContent?: string;
+            defaultMonitorMode?: string;
+            defaultMediaMode?: string;
+        };
+        AudiobookshelfImportRequest: {
+            baseUrl?: string;
+            apiToken?: string;
+            targetLibraryId?: string;
+            pathRemaps?: components["schemas"]["PathRemap"][];
+            importPodcasts?: boolean;
+            importProgress?: boolean;
+            dryRun?: boolean;
+        };
+        PathRemap: {
+            remotePrefix?: string;
+            localPrefix?: string;
+        };
         ResolveReviewRequest: {
             approve?: boolean;
             /** Format: int32 */
@@ -6273,6 +7452,32 @@ export interface components {
             enabled?: boolean;
             /** Format: int32 */
             priority?: number;
+        };
+        SplitRequest: {
+            id?: string;
+            newNames?: string[];
+            delimiter?: string;
+        };
+        MutationResult: {
+            axis?: string;
+            action?: string;
+            /** Format: int32 */
+            affectedEntities?: number;
+            /** Format: int32 */
+            affectedWorks?: number;
+        };
+        RenameRequest: {
+            id?: string;
+            newName?: string;
+        };
+        MergeRequest: {
+            targetId?: string;
+            sourceIds?: string[];
+        };
+        RelinkAuthorRequest: {
+            targetContributorId?: string;
+            newAuthorName?: string;
+            workIds?: string[];
         };
         ChangePasswordRequest: {
             currentPassword?: string;
@@ -6428,6 +7633,70 @@ export interface components {
             sentAt?: string;
             createdAt?: string;
         };
+        ScanSummary: {
+            /** Format: int32 */
+            worksIndexed?: number;
+            /** Format: int32 */
+            keysGenerated?: number;
+            /** Format: int32 */
+            openGroupsCount?: number;
+        };
+        ResolveRequest: {
+            workIds?: string[];
+            strategy?: string;
+            survivorWorkId?: string;
+            deleteDiskFiles?: boolean;
+            createBackup?: boolean;
+        };
+        ResolutionResult: {
+            resolutionId?: string;
+            strategy?: string;
+            survivorWorkId?: string;
+            removedWorkIds?: string[];
+            /** Format: int32 */
+            filesReparented?: number;
+            /** Format: int32 */
+            filesDeleted?: number;
+            /** Format: int32 */
+            jobsCancelled?: number;
+            /** Format: int64 */
+            bytesFreed?: number;
+            backupDir?: string;
+        };
+        ResolutionPreview: {
+            strategy?: string;
+            survivorWorkId?: string;
+            survivorTitle?: string;
+            removedWorkIds?: string[];
+            /** Format: int32 */
+            filesReparented?: number;
+            /** Format: int32 */
+            filesDeleted?: number;
+            /** Format: int64 */
+            bytesToFree?: number;
+            /** Format: int64 */
+            freeDiskBytes?: number;
+            diskSpaceSufficient?: boolean;
+            backupEnabled?: boolean;
+            warnings?: string[];
+        };
+        DetachFileRequest: {
+            newWorkTitle?: string;
+        };
+        FileReparentResult: {
+            mediaFileId?: string;
+            sourceWorkId?: string;
+            targetWorkId?: string;
+            sourceWorkDeleted?: boolean;
+        };
+        AttachFileRequest: {
+            targetWorkId?: string;
+            deleteEmptySourceWork?: boolean;
+        };
+        DismissRequest: {
+            workIds?: string[];
+            reason?: string;
+        };
         RegexPatternRequest: {
             regex?: string;
             ids?: string[];
@@ -6478,6 +7747,30 @@ export interface components {
             metadata?: {
                 [key: string]: unknown;
             };
+        };
+        UpsertFieldDefRequest: {
+            slug?: string;
+            label?: string;
+            fieldType?: string;
+            description?: string;
+            enumOptions?: string[];
+            defaultValue?: string;
+            showOnCard?: boolean;
+            /** Format: int32 */
+            displayOrder?: number;
+        };
+        CustomFieldDefView: {
+            id?: string;
+            slug?: string;
+            label?: string;
+            fieldType?: string;
+            description?: string;
+            enumOptions?: string[];
+            defaultValue?: string;
+            showOnCard?: boolean;
+            /** Format: int32 */
+            displayOrder?: number;
+            createdAt?: string;
         };
         PollRequest: {
             code?: string;
@@ -7268,6 +8561,15 @@ export interface components {
             /** Format: int32 */
             fkId?: number;
         };
+        CacheBucketInfo: {
+            key?: string;
+            label?: string;
+            /** Format: int64 */
+            itemCount?: number;
+            /** Format: int64 */
+            sizeBytes?: number;
+            location?: string;
+        };
         OidcConfigView: {
             enabled?: boolean;
             forceDisableEnvActive?: boolean;
@@ -7373,6 +8675,47 @@ export interface components {
             explicit?: boolean;
             alreadyInLibrary?: boolean;
         };
+        CapabilitiesView: {
+            enabled?: boolean;
+            ebookConvertAvailable?: boolean;
+            ebookPolishAvailable?: boolean;
+            ebookMetaAvailable?: boolean;
+            kepubifyAvailable?: boolean;
+            bsdtarAvailable?: boolean;
+            sevenZipAvailable?: boolean;
+            /** Format: int32 */
+            maxConcurrent?: number;
+            supportedFormats?: string[];
+            targetFormats?: string[];
+        };
+        RollbackPreview: {
+            runId?: string;
+            sourceType?: string;
+            status?: string;
+            /** Format: int32 */
+            totalEntries?: number;
+            /** Format: int32 */
+            toDeleteCount?: number;
+            /** Format: int32 */
+            toRestoreCount?: number;
+            deletesByEntityType?: {
+                [key: string]: number;
+            };
+            restoresByEntityType?: {
+                [key: string]: number;
+            };
+        };
+        UnmatchedUnitView: {
+            id?: string;
+            libraryId?: string;
+            path?: string;
+            mediaType?: string;
+            guessedAuthor?: string;
+            guessedTitle?: string;
+            seriesHint?: string;
+            ignored?: boolean;
+            createdAt?: string;
+        };
         SseEmitter: {
             /** Format: int64 */
             timeout?: number;
@@ -7393,6 +8736,21 @@ export interface components {
             builtIn?: boolean;
             enabled?: boolean;
         };
+        EntityItemView: {
+            id?: string;
+            axis?: string;
+            name?: string;
+            normalizedName?: string;
+            /** Format: int64 */
+            workCount?: number;
+        };
+        SimilarClusterView: {
+            axis?: string;
+            /** Format: double */
+            similarity?: number;
+            suggestedTarget?: components["schemas"]["EntityItemView"];
+            members?: components["schemas"]["EntityItemView"][];
+        };
         SessionView: {
             id?: string;
             deviceLabel?: string;
@@ -7409,6 +8767,42 @@ export interface components {
             path?: string;
             directory?: boolean;
             readable?: boolean;
+        };
+        DuplicateGroupView: {
+            groupId?: string;
+            signals?: string[];
+            /** Format: double */
+            maxConfidence?: number;
+            matchedKeys?: string[];
+            dismissed?: boolean;
+            members?: components["schemas"]["DuplicateWorkItem"][];
+        };
+        DuplicateWorkItem: {
+            workId?: string;
+            libraryId?: string;
+            title?: string;
+            authors?: string[];
+            formats?: string[];
+            /** Format: int32 */
+            fileCount?: number;
+            /** Format: int64 */
+            totalSizeBytes?: number;
+            /** Format: int32 */
+            metadataScore?: number;
+            primaryFileId?: string;
+            bookCoverHash?: string;
+            addedAt?: string;
+        };
+        ResolutionHistoryView: {
+            id?: string;
+            strategy?: string;
+            survivorWorkId?: string;
+            removedWorkIdsJson?: string;
+            backupDir?: string;
+            /** Format: int64 */
+            bytesFreed?: number;
+            summaryJson?: string;
+            createdAt?: string;
         };
         ContributorSummaryView: {
             id?: string;
@@ -7439,6 +8833,8 @@ export interface components {
             ipAddress?: string;
             userAgent?: string;
             detailsJson?: string;
+            countryCode?: string;
+            countryName?: string;
         };
         AuditQueryResult: {
             items?: components["schemas"]["AuditLogEntry"][];
@@ -7470,6 +8866,251 @@ export interface components {
             progressPercent?: number;
             message?: string;
             startedAt?: string;
+        };
+        TopCountItem: {
+            label?: string;
+            /** Format: int64 */
+            count?: number;
+        };
+        YearInReviewView: {
+            /** Format: int32 */
+            year?: number;
+            username?: string;
+            /** Format: int64 */
+            booksFinished?: number;
+            /** Format: double */
+            hoursConsumed?: number;
+            /** Format: int64 */
+            pagesRead?: number;
+            /** Format: int32 */
+            longestStreakDays?: number;
+            /** Format: double */
+            avgRating?: number;
+            /** Format: int32 */
+            favoriteHour?: number;
+            dnaArchetype?: string;
+            topAuthors?: components["schemas"]["TopCountItem"][];
+            topGenres?: components["schemas"]["TopCountItem"][];
+            highestRatedTitle?: string;
+            coverWorkIds?: string[];
+        };
+        DayOfWeekBucket: {
+            /** Format: int32 */
+            dayOfWeek?: number;
+            label?: string;
+            /** Format: int32 */
+            minutes?: number;
+            /** Format: int32 */
+            sessions?: number;
+        };
+        DropOffBucket: {
+            range?: string;
+            /** Format: int64 */
+            count?: number;
+        };
+        FinishFunnel: {
+            /** Format: int64 */
+            ownedTotal?: number;
+            /** Format: int64 */
+            startedCount?: number;
+            /** Format: int64 */
+            pastHalfwayCount?: number;
+            /** Format: int64 */
+            finishedCount?: number;
+            /** Format: double */
+            completionRatePercent?: number;
+        };
+        HeatmapDay: {
+            dateYmd?: string;
+            /** Format: int32 */
+            minutes?: number;
+            /** Format: int32 */
+            sessions?: number;
+            /** Format: int32 */
+            intensity?: number;
+        };
+        HourBucket: {
+            /** Format: int32 */
+            hour?: number;
+            /** Format: int32 */
+            minutes?: number;
+            /** Format: int32 */
+            sessions?: number;
+        };
+        MonthlyVelocity: {
+            /** Format: int32 */
+            month?: number;
+            /** Format: int32 */
+            booksFinished?: number;
+            /** Format: double */
+            hours?: number;
+            /** Format: int32 */
+            pages?: number;
+        };
+        PersonalAnalyticsView: {
+            /** Format: int32 */
+            year?: number;
+            /** Format: int64 */
+            booksFinishedYear?: number;
+            /** Format: int64 */
+            booksFinishedTotal?: number;
+            /** Format: int64 */
+            booksReading?: number;
+            /** Format: double */
+            totalHoursYear?: number;
+            /** Format: int64 */
+            totalPagesYear?: number;
+            /** Format: double */
+            avgRating?: number;
+            /** Format: int32 */
+            currentStreakDays?: number;
+            /** Format: int32 */
+            longestStreakDays?: number;
+            /** Format: int64 */
+            tbrCount?: number;
+            /** Format: double */
+            tbrEstimatedMonths?: number;
+            /** Format: double */
+            avgDropOffPercent?: number;
+            /** Format: int64 */
+            abandonedCount?: number;
+            heatmap52Weeks?: components["schemas"]["HeatmapDay"][];
+            circadian24h?: components["schemas"]["HourBucket"][];
+            preferredDays?: components["schemas"]["DayOfWeekBucket"][];
+            monthlyVelocity?: components["schemas"]["MonthlyVelocity"][];
+            ratingDistribution?: components["schemas"]["RatingBucket"][];
+            dropOffBuckets?: components["schemas"]["DropOffBucket"][];
+            seriesProgress?: components["schemas"]["SeriesProgressItem"][];
+            finishFunnel?: components["schemas"]["FinishFunnel"];
+            readingDna?: components["schemas"]["ReadingDnaView"];
+            goal?: components["schemas"]["ReadingGoalView"];
+        };
+        RatingBucket: {
+            /** Format: int32 */
+            stars?: number;
+            /** Format: int64 */
+            count?: number;
+        };
+        ReadingDnaView: {
+            /** Format: int32 */
+            pace?: number;
+            /** Format: int32 */
+            consistency?: number;
+            /** Format: int32 */
+            genreDiversity?: number;
+            /** Format: int32 */
+            completionRate?: number;
+            /** Format: int32 */
+            audioMix?: number;
+            /** Format: int32 */
+            nightOwl?: number;
+            /** Format: int32 */
+            seriesOrderScore?: number;
+            /** Format: int32 */
+            deepReader?: number;
+            archetype?: string;
+        };
+        SeriesProgressItem: {
+            seriesId?: string;
+            title?: string;
+            /** Format: int32 */
+            totalOwned?: number;
+            /** Format: int32 */
+            readCount?: number;
+            /** Format: double */
+            percentComplete?: number;
+        };
+        AdminAnalyticsView: {
+            /** Format: int64 */
+            totalWorks?: number;
+            /** Format: int64 */
+            totalFiles?: number;
+            /** Format: int64 */
+            totalStorageBytes?: number;
+            /** Format: int64 */
+            totalUsers?: number;
+            catalogGrowth24m?: components["schemas"]["GrowthPoint"][];
+            storageByFormat?: components["schemas"]["FormatStorageItem"][];
+            storageByLibrary?: components["schemas"]["LibraryStorageItem"][];
+            languages?: components["schemas"]["TopCountItem"][];
+            metadataHealth?: components["schemas"]["MetadataHealthView"];
+            conversionSankey?: components["schemas"]["SankeyFlowItem"][];
+            searchSuccess?: components["schemas"]["SearchSuccessView"];
+            accessChannels?: components["schemas"]["ChannelUsageItem"][];
+            security?: components["schemas"]["SecurityAnalyticsView"];
+        };
+        ChannelUsageItem: {
+            channel?: string;
+            /** Format: int64 */
+            activeCount?: number;
+        };
+        FormatStorageItem: {
+            format?: string;
+            /** Format: int64 */
+            fileCount?: number;
+            /** Format: int64 */
+            totalBytes?: number;
+        };
+        GrowthPoint: {
+            yearMonth?: string;
+            /** Format: int64 */
+            addedCount?: number;
+            /** Format: int64 */
+            cumulativeTotal?: number;
+        };
+        LibraryStorageItem: {
+            libraryId?: string;
+            libraryName?: string;
+            /** Format: int64 */
+            workCount?: number;
+            /** Format: int64 */
+            totalBytes?: number;
+        };
+        MetadataHealthView: {
+            /** Format: double */
+            overallScorePercent?: number;
+            /** Format: int64 */
+            totalWorks?: number;
+            /** Format: int64 */
+            missingCover?: number;
+            /** Format: int64 */
+            missingDescription?: number;
+            /** Format: int64 */
+            missingIsbn?: number;
+            /** Format: int64 */
+            missingAuthor?: number;
+            /** Format: int64 */
+            missingYear?: number;
+        };
+        SankeyFlowItem: {
+            sourceFormat?: string;
+            targetFormat?: string;
+            /** Format: int64 */
+            totalCount?: number;
+            /** Format: int64 */
+            completedCount?: number;
+            /** Format: int64 */
+            failedCount?: number;
+        };
+        SearchSuccessView: {
+            /** Format: int64 */
+            totalSearches?: number;
+            /** Format: int64 */
+            successfulSearches?: number;
+            /** Format: int64 */
+            zeroResultSearches?: number;
+            /** Format: double */
+            successRatePercent?: number;
+            topQueries?: components["schemas"]["TopCountItem"][];
+            topZeroResultQueries?: components["schemas"]["TopCountItem"][];
+        };
+        SecurityAnalyticsView: {
+            /** Format: int64 */
+            loginSuccess30d?: number;
+            /** Format: int64 */
+            loginFailed30d?: number;
+            topFailedIps?: components["schemas"]["TopCountItem"][];
+            topCountries?: components["schemas"]["TopCountItem"][];
         };
         PendingReleaseView: {
             id?: string;
@@ -7627,6 +9268,54 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["WorkProgressView"];
+                };
+            };
+        };
+    };
+    getWorkValues: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkCustomValueView"][];
+                };
+            };
+        };
+    };
+    setWorkValues: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetWorkCustomValueInput"][];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WorkCustomValueView"][];
                 };
             };
         };
@@ -8235,6 +9924,54 @@ export interface operations {
             };
         };
     };
+    getGoal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                year: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ReadingGoalView"];
+                };
+            };
+        };
+    };
+    upsertGoal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                year: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertReadingGoalRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ReadingGoalView"];
+                };
+            };
+        };
+    };
     updateWorkMonitoring: {
         parameters: {
             query?: never;
@@ -8770,6 +10507,7 @@ export interface operations {
         parameters: {
             query?: {
                 slot?: string;
+                smartCrop?: boolean;
             };
             header?: never;
             path: {
@@ -8783,6 +10521,60 @@ export interface operations {
                     /** Format: binary */
                     file: string;
                 };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
+    };
+    smartCropCover: {
+        parameters: {
+            query?: {
+                slot?: string;
+            };
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
+    };
+    generateProceduralCover: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["GenerateCoverRequest"];
             };
         };
         responses: {
@@ -9048,6 +10840,30 @@ export interface operations {
                     "*/*": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    purge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PurgeCachesRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PurgeCachesResult"];
                 };
             };
         };
@@ -9966,6 +11782,198 @@ export interface operations {
             };
         };
     };
+    polish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PolishRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConversionJobView"];
+                };
+            };
+        };
+    };
+    previewOrganize: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrganizeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrganizePlan"];
+                };
+            };
+        };
+    };
+    applyOrganize: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrganizeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrganizeApplyResult"];
+                };
+            };
+        };
+    };
+    cancelJob: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConversionJobView"];
+                };
+            };
+        };
+    };
+    fixEpub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mediaFileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["FixOptions"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FixResult"];
+                };
+            };
+        };
+    };
+    convert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConvertRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConversionJobView"];
+                };
+            };
+        };
+    };
+    convertLibrary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConvertLibraryRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConvertLibraryResult"];
+                };
+            };
+        };
+    };
+    cbrToCbz: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CbrToCbzRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConversionJobView"];
+                };
+            };
+        };
+    };
     retryDelivery: {
         parameters: {
             query?: never;
@@ -10100,6 +12108,246 @@ export interface operations {
             };
         };
     };
+    executeRollback: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                runId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RollbackResult"];
+                };
+            };
+        };
+    };
+    ignoreUnmatched: {
+        parameters: {
+            query?: {
+                ignored?: boolean;
+            };
+            header?: never;
+            path: {
+                unitId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    adoptUnmatched: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                unitId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AdoptUnmatchedRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdoptUnmatchedResult"];
+                };
+            };
+        };
+    };
+    importReadarr: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadarrImportRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MigrationRunView"];
+                };
+            };
+        };
+    };
+    importGrimmory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GrimmoryImportRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MigrationRunView"];
+                };
+            };
+        };
+    };
+    commitGoodreads: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                runId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["GoodreadsCommitRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MigrationRunView"];
+                };
+            };
+        };
+    };
+    previewGoodreads: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GoodreadsPreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MigrationRunView"];
+                };
+            };
+        };
+    };
+    importCalibre: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CalibreImportRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MigrationRunView"];
+                };
+            };
+        };
+    };
+    importAuthorsCsv: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuthorsCsvImportRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MigrationRunView"];
+                };
+            };
+        };
+    };
+    importAudiobookshelf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AudiobookshelfImportRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MigrationRunView"];
+                };
+            };
+        };
+    };
     resolveReview: {
         parameters: {
             query?: never;
@@ -10168,6 +12416,110 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CustomProviderView"];
+                };
+            };
+        };
+    };
+    split: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                axis: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SplitRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MutationResult"];
+                };
+            };
+        };
+    };
+    rename: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                axis: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenameRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MutationResult"];
+                };
+            };
+        };
+    };
+    merge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                axis: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MergeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MutationResult"];
+                };
+            };
+        };
+    };
+    relinkAuthor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contributorId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RelinkAuthorRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MutationResult"];
                 };
             };
         };
@@ -10672,6 +13024,171 @@ export interface operations {
             };
         };
     };
+    scan: {
+        parameters: {
+            query?: {
+                libraryId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ScanSummary"];
+                };
+            };
+        };
+    };
+    executeResolve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResolutionResult"];
+                };
+            };
+        };
+    };
+    previewResolve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResolutionPreview"];
+                };
+            };
+        };
+    };
+    detachFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mediaFileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DetachFileRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FileReparentResult"];
+                };
+            };
+        };
+    };
+    attachFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mediaFileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttachFileRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FileReparentResult"];
+                };
+            };
+        };
+    };
+    dismiss: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DismissRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    undismiss: {
+        parameters: {
+            query: {
+                workIdA: string;
+                workIdB: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     scanNow: {
         parameters: {
             query?: never;
@@ -10814,6 +13331,50 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["DropFileView"][];
+                };
+            };
+        };
+    };
+    listDefs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CustomFieldDefView"][];
+                };
+            };
+        };
+    };
+    createDef: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertFieldDefRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CustomFieldDefView"];
                 };
             };
         };
@@ -11110,7 +13671,7 @@ export interface operations {
             };
         };
     };
-    cancelJob: {
+    cancelJob_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -11961,7 +14522,7 @@ export interface operations {
             };
         };
     };
-    dismiss: {
+    dismiss_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -13005,6 +15566,52 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["DropFileView"];
+                };
+            };
+        };
+    };
+    deleteDef: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateDef: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertFieldDefRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CustomFieldDefView"];
                 };
             };
         };
@@ -14545,6 +17152,26 @@ export interface operations {
             };
         };
     };
+    listCaches: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CacheBucketInfo"][];
+                };
+            };
+        };
+    };
     downloadBackup: {
         parameters: {
             query?: never;
@@ -14967,6 +17594,72 @@ export interface operations {
             };
         };
     };
+    listJobs: {
+        parameters: {
+            query?: {
+                status?: string;
+                batchId?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConversionJobView"][];
+                };
+            };
+        };
+    };
+    getJob: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConversionJobView"];
+                };
+            };
+        };
+    };
+    capabilities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CapabilitiesView"];
+                };
+            };
+        };
+    };
     listDeliveries: {
         parameters: {
             query?: {
@@ -15009,6 +17702,73 @@ export interface operations {
                 };
                 content: {
                     "*/*": string;
+                };
+            };
+        };
+    };
+    listRuns: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MigrationRunView"][];
+                };
+            };
+        };
+    };
+    previewRollback: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                runId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RollbackPreview"];
+                };
+            };
+        };
+    };
+    listUnmatched: {
+        parameters: {
+            query?: {
+                libraryId?: string;
+                includeIgnored?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["UnmatchedUnitView"][];
                 };
             };
         };
@@ -15107,6 +17867,54 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ProviderInfo"][];
+                };
+            };
+        };
+    };
+    list_10: {
+        parameters: {
+            query?: {
+                q?: string;
+            };
+            header?: never;
+            path: {
+                axis: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EntityItemView"][];
+                };
+            };
+        };
+    };
+    findSimilar: {
+        parameters: {
+            query?: {
+                threshold?: number;
+            };
+            header?: never;
+            path: {
+                axis: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SimilarClusterView"][];
                 };
             };
         };
@@ -15221,7 +18029,7 @@ export interface operations {
             };
         };
     };
-    capabilities: {
+    capabilities_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -15239,6 +18047,52 @@ export interface operations {
                     "*/*": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    listGroups: {
+        parameters: {
+            query?: {
+                libraryId?: string;
+                signal?: string;
+                includeDismissed?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DuplicateGroupView"][];
+                };
+            };
+        };
+    };
+    history: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResolutionHistoryView"][];
                 };
             };
         };
@@ -15463,7 +18317,7 @@ export interface operations {
             };
         };
     };
-    list_10: {
+    list_11: {
         parameters: {
             query?: {
                 action?: string;
@@ -15511,7 +18365,7 @@ export interface operations {
             };
         };
     };
-    listJobs: {
+    listJobs_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -15632,6 +18486,114 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    yearInReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                year: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["YearInReviewView"];
+                };
+            };
+        };
+    };
+    yearInReviewPng: {
+        parameters: {
+            query?: {
+                variant?: string;
+            };
+            header?: never;
+            path: {
+                year: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
+                };
+            };
+        };
+    };
+    personal: {
+        parameters: {
+            query?: {
+                year?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PersonalAnalyticsView"];
+                };
+            };
+        };
+    };
+    admin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminAnalyticsView"];
+                };
+            };
+        };
+    };
+    exportAdminCsv: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
             };
         };
     };
@@ -16173,6 +19135,29 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    delete_10: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                axis: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MutationResult"];
+                };
             };
         };
     };

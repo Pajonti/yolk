@@ -104,14 +104,14 @@ class ObservabilityAndGeoIpIntegrationTest {
 
     @Test
     void exposesYolkPrometheusGaugesAndPurgesCachesSelectively() throws Exception {
-        assertThat(meterRegistry.find("yolk_works_total").gauge()).isNotNull();
-        assertThat(meterRegistry.find("yolk_media_files_bytes_total").gauge()).isNotNull();
-        assertThat(meterRegistry.find("yolk_users_total").gauge()).isNotNull();
-        assertThat(meterRegistry.find("yolk_users_total").gauge().value()).isGreaterThanOrEqualTo(1.0);
-        assertThat(meterRegistry.find("yolk_active_sessions").gauge()).isNotNull();
-        assertThat(meterRegistry.find("yolk_duplicates_groups_open").gauge()).isNotNull();
-        assertThat(meterRegistry.find("yolk_drop_pending").gauge()).isNotNull();
-        assertThat(meterRegistry.find("yolk_conversion_jobs_total").tag("status", "COMPLETED").gauge()).isNotNull();
+        assertThat(meterRegistry.find("yolk.works").gauge()).isNotNull();
+        assertThat(meterRegistry.find("yolk.media.files").gauge()).isNotNull();
+        assertThat(meterRegistry.find("yolk.users").gauge()).isNotNull();
+        assertThat(meterRegistry.find("yolk.users").gauge().value()).isGreaterThanOrEqualTo(1.0);
+        assertThat(meterRegistry.find("yolk.active.sessions").gauge()).isNotNull();
+        assertThat(meterRegistry.find("yolk.duplicates.groups.open").gauge()).isNotNull();
+        assertThat(meterRegistry.find("yolk.drop.pending").gauge()).isNotNull();
+        assertThat(meterRegistry.find("yolk.conversion.jobs").tag("status", "COMPLETED").gauge()).isNotNull();
 
         // Populate dummy kepub & hls cache files and verify selective purge
         Path kepubFile = TEMP_ROOT.resolve("config/cache/kepub/sample.kepub.epub");

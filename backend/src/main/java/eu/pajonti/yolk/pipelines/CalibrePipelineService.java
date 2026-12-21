@@ -735,9 +735,9 @@ public class CalibrePipelineService {
                 String polishBin = settings.getString("convert.polish_bin");
                 List<String> cmd = new ArrayList<>();
                 cmd.add(polishBin);
-                if (Boolean.TRUE.equals(opts.get("compressImages"))) cmd.add("-c");
-                if (Boolean.TRUE.equals(opts.get("subsetFonts"))) cmd.add("-o");
-                if (Boolean.TRUE.equals(opts.get("upgradeBook"))) cmd.add("-U");
+                if (Boolean.TRUE.equals(opts.get("compressImages"))) cmd.add("--compress-images");
+                if (Boolean.TRUE.equals(opts.get("subsetFonts"))) cmd.add("--subset-fonts");
+                if (Boolean.TRUE.equals(opts.get("upgradeBook"))) cmd.add("--upgrade-book");
                 if (Boolean.TRUE.equals(opts.get("embedCover"))) {
                     coverStorage.resolveCoverVariant(ctx.work().getId(), CoverStorageService.CoverSlot.BOOK, CoverStorageService.CoverSize.OG)
                             .ifPresent(coverPath -> {

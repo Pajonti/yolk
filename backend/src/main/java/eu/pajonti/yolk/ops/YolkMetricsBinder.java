@@ -41,33 +41,33 @@ public class YolkMetricsBinder implements MeterBinder {
 
     @Override
     public void bindTo(MeterRegistry registry) {
-        Gauge.builder("yolk_works_total", this, YolkMetricsBinder::countWorks)
+        Gauge.builder("yolk.works", this, YolkMetricsBinder::countWorks)
                 .description("Total active works in Yolk catalog")
                 .register(registry);
 
-        Gauge.builder("yolk_media_files_bytes_total", this, YolkMetricsBinder::sumMediaBytes)
+        Gauge.builder("yolk.media.files", this, YolkMetricsBinder::sumMediaBytes)
                 .description("Total bytes occupied by indexed media files")
                 .baseUnit("bytes")
                 .register(registry);
 
-        Gauge.builder("yolk_users_total", this, YolkMetricsBinder::countUsers)
+        Gauge.builder("yolk.users", this, YolkMetricsBinder::countUsers)
                 .description("Total user accounts")
                 .register(registry);
 
-        Gauge.builder("yolk_active_sessions", this, YolkMetricsBinder::countActiveSessions)
+        Gauge.builder("yolk.active.sessions", this, YolkMetricsBinder::countActiveSessions)
                 .description("Active audio playback sessions and WebSocket connections")
                 .register(registry);
 
-        Gauge.builder("yolk_duplicates_groups_open", this, YolkMetricsBinder::countDuplicateGroups)
+        Gauge.builder("yolk.duplicates.groups.open", this, YolkMetricsBinder::countDuplicateGroups)
                 .description("Open Union-Find duplicate work groups")
                 .register(registry);
 
-        Gauge.builder("yolk_drop_pending", this, YolkMetricsBinder::countDropPending)
+        Gauge.builder("yolk.drop.pending", this, YolkMetricsBinder::countDropPending)
                 .description("Pending files in Yolk Drop review queue")
                 .register(registry);
 
         for (String status : List.of("PENDING", "RUNNING", "COMPLETED", "FAILED", "CANCELLED")) {
-            Gauge.builder("yolk_conversion_jobs_total", this, m -> m.countConversionJobs(status))
+            Gauge.builder("yolk.conversion.jobs", this, m -> m.countConversionJobs(status))
                     .description("Conversion/polish/fixer pipeline jobs by status")
                     .tag("status", status)
                     .register(registry);
