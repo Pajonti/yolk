@@ -16,6 +16,12 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
+      - name: Install native media & archive CLI tools (ffmpeg, ffprobe, bsdtar, 7zip, fonts)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libarchive-tools 7zip fonts-dejavu-core
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
       - name: Run Maven verify (Flyway, jOOQ, unit & integration tests, license gate)
         run: mvn -f backend/pom.xml -B verify
       - name: Upload OpenAPI contract & reports
